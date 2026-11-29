@@ -16,6 +16,7 @@ import folienMitKi from "./folien.json";
 import { WISSENSCHECK } from "./wissenscheck";
 import { TAGE_MIT_KI } from "./tage";
 import fahrplanIntensiv from "./intensiv/fahrplan.json";
+import folienIntensiv from "./intensiv/folien.json";
 import { TAGE_INTENSIV } from "./intensiv/tage";
 import { WISSENSCHECK_INTENSIV } from "./intensiv/wissenscheck";
 
@@ -130,8 +131,8 @@ export const KURSE: Record<KursId, KursDef> = {
     padlet: "",
     fahrplan: alsFahrplan(fahrplanIntensiv),
     tage: TAGE_INTENSIV,
-    // Foliensatz folgt mit S6 (folien.py export --kurs intensiv → ./intensiv/folien.json).
-    folien: { version: "", folien: [] },
+    // Bis zum ersten `folien.py export --kurs intensiv` ein leerer Platzhalter (Bauplan: docs/kurs-intensiv-folienliste.md).
+    folien: folienIntensiv as KursDef["folien"],
     folienBasis: "/folien/intensiv",
     faden: [
       { id: "fragen", nr: 1, name: "Fragen", text: "präzise mit ACTA", tag: 1 },

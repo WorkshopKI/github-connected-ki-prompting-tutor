@@ -1,22 +1,31 @@
 #!/usr/bin/env python3
-"""Folien-Werkzeug für den Kurs „Mit KI arbeiten“.
+"""Folien-Werkzeug für die Kurse im Kurs-Auftritt.
 
-Eine Quelle, zwei Ausgaben: Der Fahrplan (src/data/kurs/fahrplan.json) und der
-schrittweise Aufbau (scripts/folien/aufbau.json) steuern sowohl die PPTX als auch
-den Präsentationsmodus der App.
+Eine Quelle, zwei Ausgaben: Der Fahrplan (fahrplan.json) und der schrittweise Aufbau
+(aufbau*.json) steuern sowohl die PPTX als auch den Präsentationsmodus der App.
 
   bauen   PPTX → neue PPTX mit Fußzeile (Tag · Block · Als Nächstes), QR-Codes und
           Klick-Animationen für den schrittweisen Aufbau (Rückfallebene ohne App).
-  export  PPTX → Folienbilder je Aufbauschritt (public/folien/*.webp), Folien-Daten
-          (src/data/kurs/folien.json, Sprechernotizen in folien-notizen.json), optional PDF.
+  export  PPTX → Folienbilder je Aufbauschritt (.webp), Folien-Daten (folien.json,
+          Sprechernotizen in folien-notizen.json), optional PDF.
+
+Kurse (--kurs, Standard mit-ki-arbeiten):
+  mit-ki-arbeiten  2-Tage-Kurs: src/data/kurs/fahrplan.json, scripts/folien/aufbau.json,
+                   src/data/kurs/folien*.json, Bilder in public/folien/
+  intensiv         3-Tage-Kurs: src/data/kurs/intensiv/fahrplan.json,
+                   scripts/folien/aufbau-intensiv.json, src/data/kurs/intensiv/folien*.json,
+                   Bilder in public/folien/intensiv/ (ohne QR-Codes: "qr" ist leer)
+
+Jede Folie ab Nummer 2 muss in genau einer Station liegen ("folien": [von, bis] im Fahrplan).
 
 Voraussetzungen: Python 3.10+, `pip install python-pptx qrcode pillow`, LibreOffice
 (`soffice`) und Poppler (`pdftoppm`) im PATH. Beispiel (im Repo-Ordner):
 
   python scripts/folien/folien.py bauen  --ein v26.pptx --aus v27.pptx
   python scripts/folien/folien.py export --pptx v27.pptx --pdf Kursfolien_v27.pdf
+  python scripts/folien/folien.py export --kurs intensiv --pptx Intensiv_v1.pptx
 
-Spec: docs/specs/2026-11-22-kurs-fahrplan-live.md
+Specs: docs/specs/2026-11-22-kurs-fahrplan-live.md, docs/specs/2026-11-29-kurs-intensiv.md
 """
 from __future__ import annotations
 
@@ -41,11 +50,34 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
-FAHRPLAN = ROOT / "src" / "data" / "kurs" / "fahrplan.json"
-AUFBAU = ROOT / "scripts" / "folien" / "aufbau.json"
-FOLIEN_JSON = ROOT / "src" / "data" / "kurs" / "folien.json"
-NOTIZEN_JSON = ROOT / "src" / "data" / "kurs" / "folien-notizen.json"
-BILDER = ROOT / "public" / "folien"
+DATEN = ROOT / "src" / "data" / "kurs"
+# Dateien je Kurs; der 2-Tage-Kurs behält seine alten Orte.
+KURSE = {
+    "mit-ki-arbeiten": {
+        "fahrplan": DATEN / "fahrplan.json",
+        "aufbau": ROOT / "scripts" / "folien" / "aufbau.json",
+        "folien": DATEN / "folien.json",
+        "notizen": DATEN / "folien-notizen.json",
+        "bilder": ROOT / "public" / "folien",
+    },
+    "intensiv": {
+        "fahrplan": DATEN / "intensiv" / "fahrplan.json",
+        "aufbau": ROOT / "scripts" / "folien" / "aufbau-intensiv.json",
+        "folien": DATEN / "intensiv" / "folien.json",
+        "notizen": DATEN / "intensiv" / "folien-notizen.json",
+        "bilder": ROOT / "public" / "folien" / "intensiv",
+    },
+}
+FAHRPLAN = AUFBAU = FOLIEN_JSON = NOTIZEN_JSON = BILDER = Path()
+
+
+def kurs_waehlen(name: str):
+    global FAHRPLAN, AUFBAU, FOLIEN_JSON, NOTIZEN_JSON, BILDER
+    k = KURSE[name]
+    FAHRPLAN, AUFBAU, FOLIEN_JSON, NOTIZEN_JSON, BILDER = k["fahrplan"], k["aufbau"], k["folien"], k["notizen"], k["bilder"]
+
+
+kurs_waehlen("mit-ki-arbeiten")
 
 E = 914400  # EMU je Zoll
 P = "http://schemas.openxmlformats.org/presentationml/2006/main"
@@ -130,9 +162,10 @@ def aufbau_fuer(prs, aufbau: dict) -> dict[int, list[dict]]:
 
 def station_fuer(fp: dict, nr: int) -> dict:
     for st in fp["stationen"]:
-        if st["folien"][0] <= nr <= st["folien"][1]:
+        bereich = st.get("folien")
+        if bereich and bereich[0] <= nr <= bereich[1]:
             return st
-    raise ValueError(f"Folie {nr} gehört zu keiner Station")
+    raise ValueError(f"Folie {nr} gehört zu keiner Station — Folienbereich im Fahrplan ({FAHRPLAN.relative_to(ROOT)}) eintragen")
 
 
 def block(fp: dict, bid: str) -> dict:
@@ -305,7 +338,8 @@ def abschnitte_setzen(prs, fp: dict):
     lst = etree.SubElement(ext, f"{{{P14}}}sectionLst", nsmap={"p14": P14})
     ids = [s.slide_id for s in prs.slides]
     for b in fp["bloecke"]:
-        folien = [n for st in fp["stationen"] if st["block"] == b["id"] for n in range(st["folien"][0], st["folien"][1] + 1)]
+        folien = [n for st in fp["stationen"] if st["block"] == b["id"] and st.get("folien")
+                  for n in range(st["folien"][0], st["folien"][1] + 1)]
         if not folien:
             continue
         sec = etree.SubElement(lst, f"{{{P14}}}section", name=f"Tag {b['tag']} · {b['nr']} {b['titel']}", id="{" + str(uuid.uuid4()).upper() + "}")
@@ -331,7 +365,7 @@ def bauen(args):
         grau = RGBColor(0xC9, 0xC2, 0xB8) if dunkel else RGBColor(0x76, 0x6E, 0x64)
         if nr > 1:
             textfeld(folie, "Fahrplan", 3.75 * E, 6.9 * E, 6.9 * E, 0.33 * E, fusszeile_text(fp, nr), 10, grau)
-        if nr in fp["qr"]:
+        if nr in fp.get("qr", []):
             # Die Kursübersicht (Folie 2) bekommt eine Adresse zum Abtippen, alle anderen den Kurzlink /f/<nr>
             start = fp["links"].get(str(nr)) == "/kurs"
             ziel = f"{basis}/kurs" if start else f"{basis}/f/{nr}"
@@ -453,16 +487,19 @@ def daten_schreiben(prs, pptx: Path, anzahl: dict[int, int]):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="befehl", required=True)
-    b = sub.add_parser("bauen", help="Fußzeile, QR-Codes und Klick-Animationen in die PPTX schreiben")
+    kurs = argparse.ArgumentParser(add_help=False)
+    kurs.add_argument("--kurs", choices=list(KURSE), default="mit-ki-arbeiten", help="welcher Kurs (Standard: mit-ki-arbeiten)")
+    b = sub.add_parser("bauen", parents=[kurs], help="Fußzeile, QR-Codes und Klick-Animationen in die PPTX schreiben")
     b.add_argument("--ein", required=True)
     b.add_argument("--aus", required=True)
     b.add_argument("--basis-url", default="https://prompting-studio.kilab.org", help="Adresse der Lern-App für die QR-Codes")
     b.set_defaults(f=bauen)
-    x = sub.add_parser("export", help="Folienbilder je Aufbauschritt und folien.json erzeugen")
+    x = sub.add_parser("export", parents=[kurs], help="Folienbilder je Aufbauschritt und folien.json erzeugen")
     x.add_argument("--pptx", required=True)
     x.add_argument("--pdf", help="zusätzlich das vollständige PDF hierhin schreiben")
     x.set_defaults(f=export)
     args = ap.parse_args()
+    kurs_waehlen(args.kurs)
     args.f(args)
 
 
