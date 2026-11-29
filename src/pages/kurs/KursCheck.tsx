@@ -19,7 +19,9 @@ function Check1Tag({ tag, fragen }: { tag: number; fragen: CheckFrage[] }) {
 
   const auswerten = () => {
     setFertig(true);
-    const neu = { ...best, [`tag${tag}`]: Math.max(best[`tag${tag}`] ?? 0, punkte) };
+    // Frisch lesen: Die anderen Tage auf derselben Seite haben inzwischen vielleicht gespeichert.
+    const aktuell = loadFromStorage<Bestwerte>(key, {});
+    const neu = { ...aktuell, [`tag${tag}`]: Math.max(aktuell[`tag${tag}`] ?? 0, punkte) };
     setBest(neu);
     saveToStorage(key, neu);
   };
@@ -73,6 +75,15 @@ function Check1Tag({ tag, fragen }: { tag: number; fragen: CheckFrage[] }) {
   );
 }
 
+const ZAHLWORT = ["Keine", "Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn"];
+
+/** „Sechs Fragen“ oder „Sechs bis sieben Fragen“, je nach Kurs. */
+function anzahlFragen(zahlen: number[]): string {
+  const wort = (n: number) => ZAHLWORT[n] ?? String(n);
+  const min = Math.min(...zahlen), max = Math.max(...zahlen);
+  return min === max ? `${wort(min)} Fragen` : `${wort(min)} bis ${wort(max).toLowerCase()} Fragen`;
+}
+
 export default function KursCheck() {
   const { kurs } = useKurs();
   const tage = kurs.tage.map((t) => t.tag).filter((t) => kurs.wissenscheck[t]?.length);
@@ -82,7 +93,7 @@ export default function KursCheck() {
         className="mb-8"
         eyebrow="Wissenscheck"
         title="Was ist hängen geblieben?"
-        description="Sechs Fragen pro Kurstag. Dein Ergebnis bleibt nur in deinem Browser."
+        description={`${anzahlFragen(tage.map((t) => kurs.wissenscheck[t].length))} pro Kurstag. Dein Ergebnis bleibt nur in deinem Browser.`}
       />
       {tage.map((t) => (
         <Check1Tag key={t} tag={t} fragen={kurs.wissenscheck[t]} />

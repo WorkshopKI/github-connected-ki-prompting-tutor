@@ -101,8 +101,9 @@ const StandaloneApp = () => (
 const PublicApp = () => (
   <Suspense fallback={null}>
     <Routes>
-      <Route path="/kurs/*" element={<KursRoutes kurs="mit-ki-arbeiten" />} />
-      <Route path="/intensiv/*" element={<KursRoutes kurs="intensiv" />} />
+      {/* key je Kurs: Beim Wechsel zwischen den Kursen baut React die Seiten neu auf, kein Zustand des anderen Kurses bleibt stehen. */}
+      <Route path="/kurs/*" element={<KursRoutes key="mit-ki-arbeiten" kurs="mit-ki-arbeiten" />} />
+      <Route path="/intensiv/*" element={<KursRoutes key="intensiv" kurs="intensiv" />} />
       {/* Live-Beitritt entfernt (26.11.2026); gedruckte QR-Codes auf Folie 2 führen zur Kursübersicht. */}
       <Route path="/live" element={<Navigate to={ROUTES.KURS} replace />} />
       <Route path="/live/:code" element={<Navigate to={ROUTES.KURS} replace />} />

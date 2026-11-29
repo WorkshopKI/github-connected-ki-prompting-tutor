@@ -1,6 +1,6 @@
 # Zweiter Kurs: „Generative KI in Beruf und Alltag“ (3 Tage, `/intensiv`)
 
-Stand: freigegeben (29.11.2026) · Ausgangspunkt: Grill-Runde vom 29.11.2026 zum 3-Tage-Intensivkurs der VHS Potsdam (drei Runden, Q1–Q20).
+Stand: umgesetzt (29.11.2026) bis auf den Foliensatz: Folienbereiche und Folienbilder folgen, sobald der Satz nach `docs/kurs-intensiv-folienliste.md` steht (S6, Kriterium 16) · Ausgangspunkt: Grill-Runde vom 29.11.2026 zum 3-Tage-Intensivkurs der VHS Potsdam (drei Runden, Q1–Q20).
 
 ## 0. Anlass
 
@@ -122,6 +122,7 @@ Eine Kopie für den 3-Tage-Kurs würde jede Aktualisierung (Modelle, Klickpfade,
 
 - **Für beide Kurse:** `KURS_UEBUNGEN` und `KURS_KONTO`. Wer ein Modul in beiden Kursen öffnet, sieht denselben Stand.
 - **Je Kurs** über `kursSchluessel`: `KURS_POSITION`, `KURS_CHECK` und neu `KURS_PROJEKT` (Projekt-Steckbrief, nur im 3-Tage-Kurs).
+  - *Umsetzung:* dazu `KURS_TRANSFER` für den Transferplan „Meine nächsten 30 Tage“; beide über `useKursNotiz`.
 - **Ohne gespeicherten Stand** gelten die Vorgaben. Es gibt keine Supabase-Tabelle und keinen Abgleich.
 - **Fensternamen:** App-Tab und Folien-Tab (`kursPosition.ts`, `TAB`) tragen je Kurs ein eigenes Suffix, damit sich die Tabs beider Kurse nicht gegenseitig ersetzen.
 
@@ -131,10 +132,12 @@ Eine Kopie für den 3-Tage-Kurs würde jede Aktualisierung (Modelle, Klickpfade,
   - `KursPraesentation` ruft `starteLeitung()` nicht auf.
   - `PraesentationStart` blendet Leitstand und Live-Code aus.
   - Die Pfeiltasten blättern wie bisher.
+  - *Umsetzung:* `starteLeitung()` läuft doch, aber ohne Verbindung (`verbindung: "aus"`, kein Token). Gespeichert wird nur lokal die aktuelle Folie, damit Taste L und „Zurück dorthin“ funktionieren.
 - **`kurzlinks: false`:** keine Route `/i/:nr` und keine QR-Codes.
 - **`folien.py`:** `--kurs intensiv` setzt alle fünf Pfade auf `src/data/kurs/intensiv/`, `scripts/folien/aufbau-intensiv.json` und `public/folien/intensiv/`. Ohne `--kurs` bleibt alles wie bisher. `bauen` setzt die Fußzeile „Tag · Block · Als Nächstes“, aber keinen QR-Code, wenn `qr` im Fahrplan leer ist.
 - **Folienliste:** In `docs/kurs-intensiv-folienliste.md` steht je Station, woher die Folien kommen: v33 Folie n, v11 Folie m, oder „neu“ mit Inhalt in Stichpunkten. Der Nutzer stellt danach den Satz in PowerPoint zusammen. Die Folienbereiche der Stationen werden erst danach eingetragen; bis dahin zeigt `/intensiv/folien` „Folien folgen“.
 - **„KI erklärt“:** Neu ist `/intensiv/erklaert`, gruppiert nach den Blöcken des 3-Tage-Fahrplans (`animationen` in dessen `fahrplan.json`). `/erklaert/:slug` bleibt für beide Kurse gleich.
+  - *Abweichung in der Umsetzung:* Der 3-Tage-Kurs öffnet die Animationen unter `/intensiv/erklaert/:slug`, damit Kopf, Navigation und „Zurück“ im Kurs bleiben. `/erklaert/:slug` funktioniert weiter für alle.
 
 ### 3.5 Fahrplan des 3-Tage-Kurses
 
@@ -201,38 +204,39 @@ Je Tag 4 Blöcke zu 90 Minuten. Stationen sind entweder vorhanden oder **neu**.
 
 Voraussetzung: `feat/kurs-titel-folien-ruhiger` ist gemergt, `feat/kurs-intensiv` von `main` angelegt (Q17). Vor jedem Schritt `git pull`, falls Lovable mitgeändert hat.
 
-- [ ] **S0 Gerüst:**
+- [x] **S0 Gerüst:**
   - `kurse.ts`, `KursContext.tsx`, `KursRoutes`, `src/data/kurs/intensiv/fahrplan.json` (Blöcke und Stationen ohne Folien), `tage.ts` je Kurs.
   - Neue Dateien mit Kopfkommentar: `lernpfadErweitert.ts`, `tools.ts`, `intensiv/wissenscheck.ts`, `BildPromptBaukasten.tsx`, `ProjektSteckbrief.tsx`, `PruefKnoepfe.tsx`, `KursTools.tsx`, `KursSkript.tsx`.
   - Typen `ModulId` und `GruppenId`.
   - Rümpfe enden mit `throw new Error('Gerüst')`.
   - Weil es keinen Testrunner gibt, dient der typecheck als Prüfung: Ein Fahrplan mit unbekannter Modul-ID scheitert.
   - Der Nutzer sieht den Gerüst-Diff; S0 wird mit S1 committet.
-- [ ] **S1 Module ohne festen Kurs, Routing:**
+- [x] **S1 Module ohne festen Kurs, Routing:**
   - `tag` raus aus Modulen und Gruppenaufgaben; Texte neutral formulieren.
   - `kursPfad` an den 41 Stellen, `kursSchluessel` für Position und Check.
   - `KursHome`, `KursGruppen`, `KursCheck`, `RoterFaden` und `KursAblauf` für beliebig viele Tage.
   - Fensternamen je Kurs.
   - Der 2-Tage-Kurs verhält sich unverändert (Kriterium 1).
-- [ ] **S2 3-Tage-Kurs sichtbar:**
+- [x] **S2 3-Tage-Kurs sichtbar:**
   - Fahrplan mit den vorhandenen Modulen.
   - Übersicht, Gruppenarbeit, Wissenscheck Tag 1, Wortmarke, roter Faden, Padlet, Navigation.
   - Präsentation ohne Leitstand.
   - `/intensiv/erklaert`.
-- [ ] **S3 Für beide Kurse:** Tool-Atlas mit den Daten aus §7, Prüf-Knöpfe, Kursskript.
-- [ ] **S4 Tag 2:**
+- [x] **S3 Für beide Kurse:** Tool-Atlas mit den Daten aus §7, Prüf-Knöpfe, Kursskript.
+- [x] **S4 Tag 2:**
   - Module `bilder-gezielt` mit Baukasten, `video` und `musik-und-stimme`.
   - Gruppen `ki-assistent`, `tools-kombinieren` und `ergebnisse-bewerten`.
   - Übungen, Wissenscheck Tag 2.
-- [ ] **S5 Tag 3:**
+- [x] **S5 Tag 3:**
   - Module `mini-app`, `automatisieren` (optional), `projekt` mit Steckbrief und `transfer`.
   - Gruppe `projektphase`.
   - Übungen, Wissenscheck Tag 3.
-- [ ] **S6 Folien:**
-  - Folienliste anlegen, der Nutzer baut den Satz.
-  - `folien.py --kurs` einbauen, `bauen` und `export` laufen lassen.
-  - Folienbereiche in den Fahrplan eintragen; Folienseite und Präsentation mit echten Bildern.
-- [ ] **S7 Doku:**
+- [ ] **S6 Folien** (zur Hälfte: Folienliste und `--kurs` stehen, der Satz fehlt):
+  - [x] Folienliste anlegen, der Nutzer baut den Satz.
+  - [x] `folien.py --kurs` einbauen; `intensiv/folien.json` als Platzhalter.
+  - [ ] `bauen` und `export` mit dem Satz laufen lassen.
+  - [ ] Folienbereiche in den Fahrplan eintragen; Folienseite und Präsentation mit echten Bildern; danach `animationen` auf Foliennummern umstellen (§7).
+- [x] **S7 Doku:**
   - CLAUDE.md, Abschnitt „Kurs-Auftritt“: zwei Kurse, Register, neue Seiten.
   - `CONTEXT.md` prüfen: Widerspruch `KursModul.tag` streichen.
   - Diese Spec auf `umgesetzt` setzen.
@@ -284,4 +288,4 @@ Verifikation:
 - **Folienliste und Foliensatz:** S6 wartet auf den Satz, den der Nutzer zusammenstellt.
 - **Padlet des 3-Tage-Kurses:** Der Link fehlt; `KURSE.intensiv.padlet` ist bis dahin leer. Weder die Kursbeschreibung noch die Linkliste im Materialordner nennt ihn.
 - **„KI erklärt“ ohne Folien:** Im 2-Tage-Kurs ordnet `animationen` jede Animation einer Foliennummer zu, daraus folgt der Block. Bis der 3-Tage-Satz steht (S6), gibt es keine Foliennummern; S2 ordnet die Animationen deshalb vorerst den Stationen zu.
-- **Minuten je Station:** Im Gerüst grob verteilt (je Block 90). Sie werden mit den Inhalten in S4 und S5 geprüft.
+- **Minuten je Station:** In S4 und S5 an die Inhalte angeglichen; die Phasen der Gruppenaufgaben ergeben die Minuten ihrer Station, jeder Block hat 90 Minuten.
