@@ -1,6 +1,6 @@
 # Zweiter Kurs: „Generative KI in Beruf und Alltag“ (3 Tage, `/intensiv`)
 
-Stand: umgesetzt (29.11.2026). Foliensatz `KI Kurs 3 Tage Intensiv-v12.pptx` gebaut, Folienbereiche eingetragen; die Folienbilder fehlen bis zum Export (Kriterium 16) · Ausgangspunkt: Grill-Runde vom 29.11.2026 zum 3-Tage-Intensivkurs der VHS Potsdam (drei Runden, Q1–Q20).
+Stand: umgesetzt (29.11.2026). Foliensatz `KI Kurs 3 Tage Intensiv-v13.pptx` gebaut, Folienbereiche eingetragen, Folienbilder exportiert (Kriterium 16) · Ausgangspunkt: Grill-Runde vom 29.11.2026 zum 3-Tage-Intensivkurs der VHS Potsdam (drei Runden, Q1–Q20).
 
 ## 0. Anlass
 
@@ -285,8 +285,8 @@ Verifikation:
 ## 7. Offene Fakten
 
 - **Tool-Stand:** Er ist mit Quellen geklärt (Anhang). Unklar bleiben die Punkte in Abschnitt 4 des Anhangs, etwa Gratis-Limits für Bilder, Kling und Hedra, NotebookLM-Tageslimits und einige Preise. Im Tool-Atlas stehen sie als „ohne feste Zahl“ und mit Stand-Datum. Gepflegt wird monatlich, wie `stand.ts`.
-- **Foliensatz:** gebaut (v12, 76 Folien). Für die Folienbilder fehlt Poppler (`pdftoppm`) für `folien.py export`.
+- **Foliensatz:** gebaut (v13, 77 Folien). Ohne Poppler rendert `folien.py export` die Bilder mit PowerPoint.
 - **Agenten-Aufgabe:** Die Phasen in `gruppenarbeit.ts` ergeben 70 Minuten, die Station `agenten-aufgabe` im 3-Tage-Fahrplan hat 60.
-- **Padlet des 3-Tage-Kurses:** Der Link fehlt; `KURSE.intensiv.padlet` ist bis dahin leer. Weder die Kursbeschreibung noch die Linkliste im Materialordner nennt ihn.
+- **Padlet des 3-Tage-Kurses:** geklärt, `t1p.de/ki-pad` (`KURS_PADLET_INTENSIV`, Folie 2).
 - **„KI erklärt“ ohne Folien:** Im 2-Tage-Kurs ordnet `animationen` jede Animation einer Foliennummer zu, daraus folgt der Block. Bis der 3-Tage-Satz steht (S6), gibt es keine Foliennummern; S2 ordnet die Animationen deshalb vorerst den Stationen zu. Erledigt: Seit dem Foliensatz stehen dort Foliennummern; `diffusion` wandert dabei von den Grundlagen zu `bilder` (Tag 2).
 - **Minuten je Station:** In S4 und S5 an die Inhalte angeglichen; die Phasen der Gruppenaufgaben ergeben die Minuten ihrer Station, jeder Block hat 90 Minuten.

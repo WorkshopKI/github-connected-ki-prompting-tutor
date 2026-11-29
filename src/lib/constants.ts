@@ -23,6 +23,8 @@ export const ROUTES = {
 
 /* ── Kurs-Adressen (auf Folien, Spickzettel und im Padlet gleich halten) ── */
 export const KURS_PADLET = "t1p.de/chat-kurs";
+/** Padlet des 3-Tage-Kurses (Folie 2 im Foliensatz Intensiv). */
+export const KURS_PADLET_INTENSIV = "t1p.de/ki-pad";
 export const KURS_APP = "prompting-studio.kilab.org/kurs";
 
 /* ── localStorage Keys ── */

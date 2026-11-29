@@ -2,6 +2,24 @@
   "_hinweis": "Schrittweiser Aufbau je Folie für den 3-Tage-Kurs (folien.py --kurs intensiv). Format wie aufbau.json: Schlüssel = Foliennummer, 'titel' = Anfang des Folientitels zur Kontrolle, 'schritte'[0] ist beim Aufrufen sichtbar, jeder weitere Eintrag kommt mit einem Klick dazu. Selektoren: 'r:x0,y0,x1,y1' (Zoll), 'i:3,4' (Formindex), 'p:3:0-1' (Absätze). Folien ohne Eintrag erscheinen auf einmal. Die Schritte stammen aus aufbau.json (Quell- bzw. Musterfolie in v33); bei neuen Folien nach Muster passen nur Bereichs-Selektoren ('r:'), darum dort keine Formindizes verwenden.",
   "folien": {
     "2": {
+      "titel": "Alles, was du",
+      "schritte": [
+        [
+          "p:2:0",
+          "r:7.9,1.8,13.4,4.2"
+        ],
+        [
+          "p:2:1"
+        ],
+        [
+          "p:2:2"
+        ],
+        [
+          "p:2:3"
+        ]
+      ]
+    },
+    "3": {
       "titel": "Drei Tage: verstehen,",
       "schritte": [
         [
@@ -15,7 +33,7 @@
         ]
       ]
     },
-    "3": {
+    "4": {
       "titel": "16 Animationen zum",
       "schritte": [
         [
@@ -29,7 +47,7 @@
         ]
       ]
     },
-    "4": {
+    "5": {
       "titel": "Üben und wiederholen,",
       "schritte": [
         [
@@ -40,7 +58,7 @@
         ]
       ]
     },
-    "5": {
+    "6": {
       "titel": "Was bringst du",
       "schritte": [
         [
@@ -60,7 +78,7 @@
         ]
       ]
     },
-    "6": {
+    "7": {
       "titel": "Richte dein Konto",
       "schritte": [
         [
@@ -77,7 +95,7 @@
         ]
       ]
     },
-    "8": {
+    "9": {
       "titel": "Von Chatbots zu",
       "schritte": [
         [
@@ -103,7 +121,7 @@
         ]
       ]
     },
-    "9": {
+    "10": {
       "titel": "Generative KI ist",
       "schritte": [
         [
@@ -120,7 +138,7 @@
         ]
       ]
     },
-    "10": {
+    "11": {
       "titel": "Ein Sprachmodell schreibt",
       "schritte": [
         [
@@ -137,7 +155,7 @@
         ]
       ]
     },
-    "11": {
+    "12": {
       "titel": "Ein Modell rechnet",
       "schritte": [
         [
@@ -148,7 +166,7 @@
         ]
       ]
     },
-    "12": {
+    "13": {
       "titel": "Der Kontext entscheidet,",
       "schritte": [
         [
@@ -168,7 +186,7 @@
         ]
       ]
     },
-    "13": {
+    "14": {
       "titel": "Freundlich heißt nicht",
       "schritte": [
         [
@@ -188,7 +206,7 @@
         ]
       ]
     },
-    "14": {
+    "15": {
       "titel": "Nie zweimal dieselbe",
       "schritte": [
         [
@@ -205,7 +223,7 @@
         ]
       ]
     },
-    "15": {
+    "16": {
       "titel": "Nachdenken macht Rechnen",
       "schritte": [
         [
@@ -222,7 +240,7 @@
         ]
       ]
     },
-    "16": {
+    "17": {
       "titel": "Deep Research spart",
       "schritte": [
         [
@@ -239,7 +257,7 @@
         ]
       ]
     },
-    "17": {
+    "18": {
       "titel": "Der Forschungsstand in",
       "schritte": [
         [
@@ -259,7 +277,7 @@
         ]
       ]
     },
-    "18": {
+    "19": {
       "titel": "Alle können viel,",
       "schritte": [
         [
@@ -282,7 +300,7 @@
         ]
       ]
     },
-    "19": {
+    "20": {
       "titel": "Merk dir drei",
       "schritte": [
         [
@@ -299,7 +317,7 @@
         ]
       ]
     },
-    "20": {
+    "21": {
       "titel": "Tool-Vergleich: Drei Assistenten,",
       "schritte": [
         [
@@ -313,7 +331,7 @@
         ]
       ]
     },
-    "22": {
+    "23": {
       "titel": "ACTA macht aus",
       "schritte": [
         [
@@ -330,7 +348,7 @@
         ]
       ]
     },
-    "23": {
+    "24": {
       "titel": "Aus einer Bitte",
       "schritte": [
         [
@@ -341,7 +359,7 @@
         ]
       ]
     },
-    "25": {
+    "26": {
       "titel": "Prompt-Labor: Welcher Baustein",
       "schritte": [
         [
@@ -358,7 +376,7 @@
         ]
       ]
     },
-    "26": {
+    "27": {
       "titel": "Wahrscheinlich ist nicht",
       "schritte": [
         [
@@ -375,7 +393,7 @@
         ]
       ]
     },
-    "27": {
+    "28": {
       "titel": "Ohne Wissen klingt",
       "schritte": [
         [
@@ -389,7 +407,7 @@
         ]
       ]
     },
-    "28": {
+    "29": {
       "titel": "Was du eintippst,",
       "schritte": [
         [
@@ -406,7 +424,7 @@
         ]
       ]
     },
-    "29": {
+    "30": {
       "titel": "Was 2026 für",
       "schritte": [
         [
@@ -424,7 +442,7 @@
         ]
       ]
     },
-    "30": {
+    "31": {
       "titel": "Mein Anwendungsfall",
       "schritte": [
         [
@@ -438,7 +456,7 @@
         ]
       ]
     },
-    "31": {
+    "32": {
       "titel": "Was bleibt von",
       "schritte": [
         [
@@ -458,7 +476,7 @@
         ]
       ]
     },
-    "33": {
+    "34": {
       "titel": "Vier S machen",
       "schritte": [
         [
@@ -478,7 +496,7 @@
         ]
       ]
     },
-    "34": {
+    "35": {
       "titel": "Aus Rauschen wird",
       "schritte": [
         [
@@ -496,7 +514,7 @@
         ]
       ]
     },
-    "35": {
+    "36": {
       "titel": "Genaue Prompts, überraschende",
       "schritte": [
         [
@@ -510,7 +528,7 @@
         ]
       ]
     },
-    "36": {
+    "37": {
       "titel": "Alte Muster tauchen",
       "schritte": [
         [
@@ -527,7 +545,7 @@
         ]
       ]
     },
-    "37": {
+    "38": {
       "titel": "Vier Angaben steuern,",
       "schritte": [
         [
@@ -547,7 +565,7 @@
         ]
       ]
     },
-    "38": {
+    "39": {
       "titel": "Immer nur einen",
       "schritte": [
         [
@@ -564,7 +582,7 @@
         ]
       ]
     },
-    "39": {
+    "40": {
       "titel": "Ein Clip entsteht",
       "schritte": [
         [
@@ -581,7 +599,7 @@
         ]
       ]
     },
-    "40": {
+    "41": {
       "titel": "Was gratis geht,",
       "schritte": [
         [
@@ -599,7 +617,7 @@
         ]
       ]
     },
-    "41": {
+    "42": {
       "titel": "Realistische KI-Videos müssen",
       "schritte": [
         [
@@ -619,7 +637,7 @@
         ]
       ]
     },
-    "43": {
+    "44": {
       "titel": "Song und Stimme:",
       "schritte": [
         [
@@ -637,7 +655,7 @@
         ]
       ]
     },
-    "44": {
+    "45": {
       "titel": "Erst die Bedingungen",
       "schritte": [
         [
@@ -654,7 +672,7 @@
         ]
       ]
     },
-    "45": {
+    "46": {
       "titel": "Vier Disziplinen vom",
       "schritte": [
         [
@@ -674,7 +692,7 @@
         ]
       ]
     },
-    "46": {
+    "47": {
       "titel": "Richte die KI",
       "schritte": [
         [
@@ -691,7 +709,7 @@
         ]
       ]
     },
-    "47": {
+    "48": {
       "titel": "Lange Chats vergessen",
       "schritte": [
         [
@@ -705,7 +723,7 @@
         ]
       ]
     },
-    "48": {
+    "49": {
       "titel": "Assistenten baust du",
       "schritte": [
         [
@@ -722,7 +740,7 @@
         ]
       ]
     },
-    "49": {
+    "50": {
       "titel": "Mein KI-Assistent",
       "schritte": [
         [
@@ -739,7 +757,7 @@
         ]
       ]
     },
-    "50": {
+    "51": {
       "titel": "Ergebnisse als Dokument,",
       "schritte": [
         [
@@ -756,7 +774,7 @@
         ]
       ]
     },
-    "51": {
+    "52": {
       "titel": "Vom Chat zum",
       "schritte": [
         [
@@ -770,7 +788,7 @@
         ]
       ]
     },
-    "52": {
+    "53": {
       "titel": "Eine Werkzeugkette, ein",
       "schritte": [
         [
@@ -784,7 +802,7 @@
         ]
       ]
     },
-    "53": {
+    "54": {
       "titel": "Tools kombinieren: so",
       "schritte": [
         [
@@ -801,7 +819,7 @@
         ]
       ]
     },
-    "55": {
+    "56": {
       "titel": "Ein klares Ziel",
       "schritte": [
         [
@@ -812,7 +830,7 @@
         ]
       ]
     },
-    "56": {
+    "57": {
       "titel": "Ergebnisse bewerten: Fakten",
       "schritte": [
         [
@@ -829,7 +847,7 @@
         ]
       ]
     },
-    "57": {
+    "58": {
       "titel": "Welcher Prompt hat",
       "schritte": [
         [
@@ -849,7 +867,7 @@
         ]
       ]
     },
-    "58": {
+    "59": {
       "titel": "Was bleibt von",
       "schritte": [
         [
@@ -869,7 +887,7 @@
         ]
       ]
     },
-    "60": {
+    "61": {
       "titel": "Agenten arbeiten allein,",
       "schritte": [
         [
@@ -886,7 +904,7 @@
         ]
       ]
     },
-    "61": {
+    "62": {
       "titel": "Webseiten können Agenten",
       "schritte": [
         [
@@ -897,7 +915,7 @@
         ]
       ]
     },
-    "63": {
+    "64": {
       "titel": "Aus einer Beschreibung",
       "schritte": [
         [
@@ -914,7 +932,7 @@
         ]
       ]
     },
-    "65": {
+    "66": {
       "titel": "Fester Ablauf oder",
       "schritte": [
         [
@@ -931,7 +949,7 @@
         ]
       ]
     },
-    "66": {
+    "67": {
       "titel": "Auslöser, KI-Schritt, Prüfung,",
       "schritte": [
         [
@@ -951,7 +969,7 @@
         ]
       ]
     },
-    "67": {
+    "68": {
       "titel": "Dein KI-Projekt auf",
       "schritte": [
         [
@@ -968,7 +986,7 @@
         ]
       ]
     },
-    "68": {
+    "69": {
       "titel": "Ein Steckbrief für",
       "schritte": [
         [
@@ -985,7 +1003,7 @@
         ]
       ]
     },
-    "69": {
+    "70": {
       "titel": "Agenten-Aufgabe: eine Aufgabe",
       "schritte": [
         [
@@ -1002,7 +1020,7 @@
         ]
       ]
     },
-    "70": {
+    "71": {
       "titel": "Projektphase: vom Steckbrief",
       "schritte": [
         [
@@ -1019,7 +1037,7 @@
         ]
       ]
     },
-    "71": {
+    "72": {
       "titel": "Drei Minuten für",
       "schritte": [
         [
@@ -1039,7 +1057,7 @@
         ]
       ]
     },
-    "72": {
+    "73": {
       "titel": "Mehr als die",
       "schritte": [
         [
@@ -1066,7 +1084,7 @@
         ]
       ]
     },
-    "73": {
+    "74": {
       "titel": "Drei Vorhaben, eine",
       "schritte": [
         [
@@ -1083,7 +1101,7 @@
         ]
       ]
     },
-    "74": {
+    "75": {
       "titel": "Was bleibt von",
       "schritte": [
         [
@@ -1103,7 +1121,7 @@
         ]
       ]
     },
-    "75": {
+    "76": {
       "titel": "Was nimmst du",
       "schritte": [
         [
@@ -1123,7 +1141,7 @@
         ]
       ]
     },
-    "76": {
+    "77": {
       "titel": "Probier es diese",
       "schritte": [
         [
