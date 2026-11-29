@@ -1,23 +1,13 @@
 import { useState } from "react";
-import { Check, ClipboardCopy, Eye } from "lucide-react";
+import { Eye } from "lucide-react";
 import { pruefPrompt, type VerbessernUebung } from "@/data/kurs/uebungen";
+import { PruefKnoepfe } from "./PruefKnoepfe";
 
 /** Schwachen Prompt verbessern: Selbstcheck, Musterlösung, Prüfprompt für jeden Chatbot. */
 export function Verbessern({ u, onErledigt }: { u: VerbessernUebung; onErledigt: () => void }) {
   const [text, setText] = useState("");
   const [haken, setHaken] = useState<boolean[]>(u.kriterien.map(() => false));
   const [zeigen, setZeigen] = useState(false);
-  const [kopiert, setKopiert] = useState(false);
-
-  const kopieren = async () => {
-    try {
-      await navigator.clipboard.writeText(pruefPrompt(u, text));
-      setKopiert(true);
-      setTimeout(() => setKopiert(false), 1800);
-    } catch {
-      setKopiert(false);
-    }
-  };
 
   return (
     <div className="grid gap-4">
@@ -49,22 +39,19 @@ export function Verbessern({ u, onErledigt }: { u: VerbessernUebung; onErledigt:
           </label>
         ))}
       </fieldset>
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={() => {
-            setZeigen(true);
-            onErledigt();
-          }}
-          className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-deep"
-        >
-          <Eye className="h-4 w-4" strokeWidth={1.75} /> Musterlösung zeigen
-        </button>
-        <button onClick={kopieren} className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-semibold hover:bg-accent">
-          {kopiert ? <Check className="h-4 w-4" /> : <ClipboardCopy className="h-4 w-4" strokeWidth={1.75} />}
-          {kopiert ? "Kopiert, jetzt im Chatbot einfügen" : "Von einer KI prüfen lassen"}
-        </button>
+      <div>
+        <div className="mb-1.5 text-sm font-semibold">Von einer KI prüfen lassen</div>
+        <PruefKnoepfe prompt={() => pruefPrompt(u, text)} deaktiviert={!text.trim()} />
       </div>
-      <p className="text-xs text-muted-foreground">„Von einer KI prüfen lassen“ kopiert deinen Prompt mit den Kriterien. Füge ihn in ChatGPT, Claude, Gemini oder Mistral ein. Klappt auch, wenn die Lern-App offline ist.</p>
+      <button
+        onClick={() => {
+          setZeigen(true);
+          onErledigt();
+        }}
+        className="inline-flex h-9 w-fit items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-deep"
+      >
+        <Eye className="h-4 w-4" strokeWidth={1.75} /> Musterlösung zeigen
+      </button>
       {zeigen && (
         <div className="rounded-md border border-border bg-brand-soft p-4">
           <div className="eyebrow mb-2">Musterlösung</div>

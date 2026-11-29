@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { BookOpen, LayoutDashboard, Map as MapIcon, MonitorPlay, PlayCircle, Users, Layers } from "lucide-react";
+import { BookOpen, LayoutDashboard, Map as MapIcon, MonitorPlay, PlayCircle, Users, Layers, Wrench } from "lucide-react";
 import { FahrplanLeiste } from "@/components/kurs/live/FahrplanLeiste";
 import { LeitungZurueck } from "@/components/kurs/live/LeitungZurueck";
 import { KursLogo } from "@/components/kurs/KursLogo";
@@ -26,6 +26,7 @@ const navFuer = ({ kursPfad }: KursKontext) => [
   { to: kursPfad("/erklaert"), label: "KI erklärt", icon: PlayCircle },
   { to: kursPfad("vorlagen"), label: "Prompt-Vorlagen", icon: BookOpen },
   { to: kursPfad("gruppen"), label: "Gruppenarbeit", icon: Users },
+  { to: kursPfad("tools"), label: "Tool-Atlas", icon: Wrench },
   { to: kursPfad("stand"), label: "Aktuelle Modelle", icon: Layers },
 ];
 

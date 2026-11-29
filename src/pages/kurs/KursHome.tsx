@@ -9,7 +9,7 @@ import { moduleImKurs, type ModulImKurs } from "@/data/kurs/kursInhalt";
 import { useKurs } from "@/contexts/KursContext";
 import { useZuletzt } from "@/lib/kursPosition";
 import { cn } from "@/lib/utils";
-import { ArrowRight, ClipboardCheck, FileText, GraduationCap, MonitorPlay } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, FileText, GraduationCap, MonitorPlay } from "lucide-react";
 import { OptionalBadge } from "@/components/kurs/OptionalBadge";
 import { RoterFaden } from "@/components/kurs/RoterFaden";
 import { UebungsFortschritt, UebungsKnopf, UebungsPanel } from "@/components/kurs/uebung/UebungenAufUebersicht";
@@ -17,6 +17,7 @@ import { UebungsFortschritt, UebungsKnopf, UebungsPanel } from "@/components/kur
 const KACHELN = [
   { to: "check", icon: ClipboardCheck, titel: "Wissenscheck", text: "sechs Fragen je Kurstag" },
   { to: "spickzettel", icon: FileText, titel: "Spickzettel", text: "eine Seite zum Ausdrucken" },
+  { to: "skript", icon: BookOpen, titel: "Kursskript", text: "alle Module zum Nachlesen" },
 ];
 
 /**
@@ -151,10 +152,10 @@ export default function KursHome() {
           ))}
         </div>
 
-        {/* Kacheln in der Sprache der Tageskarten: Stand der Übungen, Wissenscheck, Spickzettel. */}
+        {/* Kacheln in der Sprache der Tageskarten: Stand der Übungen, Wissenscheck, Spickzettel, Skript. */}
         <section aria-labelledby="mehr" className="space-y-2">
           <h2 id="mehr" className="eyebrow">Üben und wiederholen</h2>
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <li className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3">
               <GraduationCap className="h-5 w-5 shrink-0 text-brand-ink" strokeWidth={1.75} />
               <UebungsFortschritt className="flex-1" />

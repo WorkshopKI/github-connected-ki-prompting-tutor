@@ -24,6 +24,8 @@ const KursLeitstand = lazy(() => import("@/pages/kurs/KursLeitstand"));
 const KursUebungen = lazy(() => import("@/pages/kurs/KursUebungen"));
 const KursCheck = lazy(() => import("@/pages/kurs/KursCheck"));
 const KursSpickzettel = lazy(() => import("@/pages/kurs/KursSpickzettel"));
+const KursTools = lazy(() => import("@/pages/kurs/KursTools"));
+const KursSkript = lazy(() => import("@/pages/kurs/KursSkript"));
 const ErklaertIndex = lazy(() => import("@/pages/kurs/Erklaert").then((m) => ({ default: m.ErklaertIndex })));
 const ErklaertDetail = lazy(() => import("@/pages/kurs/Erklaert").then((m) => ({ default: m.ErklaertDetail })));
 
@@ -41,6 +43,8 @@ export default function KursRoutes({ kurs }: { kurs: KursId }) {
           <Route path="uebungen" element={<KursUebungen />} />
           <Route path="check" element={<KursCheck />} />
           <Route path="spickzettel" element={<KursSpickzettel />} />
+          <Route path="tools" element={<KursTools />} />
+          <Route path="skript" element={<KursSkript />} />
           <Route path="folien" element={<KursFolien />} />
           <Route path="praesentation" element={<KursPraesentation />} />
           {def.leitstand && <Route path="leitstand" element={<KursLeitstand />} />}
