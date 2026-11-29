@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { KursLayout } from "@/components/kurs/KursLayout";
 import { Button } from "@/components/ui/button";
 import { FolieBild, useVorladen } from "@/components/kurs/live/FolieBild";
@@ -10,14 +10,15 @@ import { TabLink } from "@/components/kurs/TabLink";
 import { ROUTES } from "@/lib/constants";
 import { merkePosition, useZuletzt } from "@/lib/kursPosition";
 import { FOLIEN_ANZAHL } from "@/data/kurs/folien";
-import { TYP_LABEL, folienLabel, ist_mitmach, linkFuerFolie, naechsteStation, stationById, stationFuerFolie, stationKurztitel, themaLabel } from "@/data/kurs/fahrplan";
+import { TYP_LABEL, ist_mitmach, linkFuerFolie, stationById, stationFuerFolie, stationKurztitel } from "@/data/kurs/fahrplan";
 
 const begrenzt = (n: number) => Math.min(FOLIEN_ANZAHL, Math.max(1, n));
 
 /**
  * Folien für Teilnehmende, meist in einem eigenen Tab neben der App. Sie blättern selbst
- * (der Live-Sync ist seit 26.11.2026 entfernt). Über der Folie steht dieselbe Lage wie in der
- * Fußzeile am Beamer; „Zur Übung“ öffnet die Übung im App-Tab, die Folien bleiben stehen.
+ * (der Live-Sync ist seit 26.11.2026 entfernt). Die Lage (Tag, Block, Als Nächstes) zeigt die
+ * Fußzeile der Folie selbst; darunter nur blättern, die Station und „Zur Übung“ bzw. „In der App
+ * öffnen“ (App-Tab, die Folien bleiben stehen).
  */
 export default function KursFolien() {
   const zuletzt = useZuletzt();
@@ -32,7 +33,6 @@ export default function KursFolien() {
   }, [ausLink]);
 
   const station = stationFuerFolie(nr);
-  const naechste = naechsteStation(station);
   const link = linkFuerFolie(nr);
   const mitmach = ist_mitmach(station);
   useVorladen(nr, 0, 1);
@@ -61,44 +61,32 @@ export default function KursFolien() {
   return (
     <KursLayout>
       <div className="space-y-4">
-        {/* Kompakter Kopf: Lage wie am Beamer, damit die Folie möglichst groß ist */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="font-serif text-2xl font-semibold">Folien</h1>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
-            <MapPin className="h-4 w-4 text-brand-ink" strokeWidth={1.75} />
-            {themaLabel(station)}
-          </span>
-          <span className="inline-flex flex-wrap items-center gap-1.5 text-sm">
-            <span className="rounded bg-brand-soft px-1.5 py-0.5 text-xs font-semibold text-brand-soft-ink">{TYP_LABEL[station.typ]}</span>
-            {stationKurztitel(station)}
-            {station.optional && <OptionalBadge />}
-          </span>
-        </div>
+        {/* Kein sichtbarer Kopf: Tag, Block und „Als Nächstes“ stehen schon in der Fußzeile der Folie. */}
+        <h1 className="sr-only">Folien</h1>
 
-        <div className="grid gap-3">
+        {/* Block statt einspaltigem Grid: sonst setzt der ungekürzte Stationstitel die Spaltenbreite und die Seite läuft auf dem Handy über. */}
+        <div className="space-y-3">
           <div className="overflow-hidden rounded-lg border border-border">
             <FolieBild nr={nr} wichtig />
           </div>
-          {/* Steuerleiste in einer Zeile: blättern · Position · Als Nächstes · zur Übung */}
+          {/* Steuerleiste in einer Zeile: blättern · Position · Station · zur Übung */}
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <Button variant="outline" size="icon" onClick={() => gehe(nr - 1)} disabled={nr <= 1} aria-label="Vorherige Folie">
+            <Button variant="outline" size="icon" onClick={() => gehe(nr - 1)} disabled={nr <= 1} aria-label="Vorherige Folie" title="Vorherige Folie (←)">
               <ChevronLeft className="h-4 w-4" />
             </Button>
             <span className="min-w-[3.5rem] text-center tabular-nums text-muted-foreground" aria-label={`Folie ${nr} von ${FOLIEN_ANZAHL}`}>
               {nr} / {FOLIEN_ANZAHL}
             </span>
-            <Button variant="outline" size="icon" onClick={() => gehe(nr + 1)} disabled={nr >= FOLIEN_ANZAHL} aria-label="Nächste Folie">
+            <Button variant="outline" size="icon" onClick={() => gehe(nr + 1)} disabled={nr >= FOLIEN_ANZAHL} aria-label="Nächste Folie" title="Nächste Folie (→)">
               <ChevronRight className="h-4 w-4" />
             </Button>
-            {naechste && (
-              <button
-                onClick={() => gehe(naechste.folien[0])}
-                className="min-w-0 flex-1 truncate-safe px-2 text-left text-muted-foreground hover:text-foreground"
-                title={`Zu Folie ${naechste.folien[0]}`}
-              >
-                Als Nächstes: {stationKurztitel(naechste)} · ab Folie {naechste.folien[0]}
-              </button>
-            )}
+            {/* Auf dem Handy eigene Zeile unter den Knöpfen, sonst bliebe nur „Übu…“ */}
+            <span className="flex min-w-0 flex-1 items-center gap-1.5 px-2 text-muted-foreground max-sm:order-last max-sm:basis-full max-sm:px-1">
+              <span className="truncate-safe" title={`${TYP_LABEL[station.typ]}: ${stationKurztitel(station)}`}>
+                {TYP_LABEL[station.typ]}: {stationKurztitel(station)}
+              </span>
+              {station.optional && <OptionalBadge />}
+            </span>
             <TabLink
               to={mitmach ? station.pfad : link}
               tab="app"
@@ -113,9 +101,6 @@ export default function KursFolien() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </TabLink>
           </div>
-          <p className="text-xs text-ink-subtle">
-            {folienLabel(station)} gehören zu „{stationKurztitel(station)}“. Links öffnen den App-Tab, die Folien bleiben hier stehen. Blättern auch mit ← →.
-          </p>
         </div>
 
         <section aria-labelledby="ablauf" className="space-y-3">

@@ -43,7 +43,7 @@ export default function KursSpickzettel() {
     <KursLayout>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 print:mb-3">
         <div>
-          <div className="eyebrow mb-1">Spickzettel · KI-Werkstatt</div>
+          <div className="eyebrow mb-1">Spickzettel · KI-Kurs</div>
           <h1 className="page-title print:text-3xl">Mit KI arbeiten auf einer Seite</h1>
         </div>
         <button onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-semibold hover:bg-accent print:hidden">

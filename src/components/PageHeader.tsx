@@ -21,6 +21,7 @@ export const PageHeader = ({ title, description, eyebrow, actions, className }: 
       <h1 className="page-title">{title}</h1>
       {description && <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{description}</p>}
     </div>
-    {actions && <div className="flex shrink-0 gap-2">{actions}</div>}
+    {/* max-w-full + flex-wrap: Auf schmalen Schirmen brechen lange Aktionen um, statt die Seite zu verbreitern. */}
+    {actions && <div className="flex max-w-full shrink-0 flex-wrap gap-2">{actions}</div>}
   </header>
 );

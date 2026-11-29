@@ -1,8 +1,9 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { BookOpen, GraduationCap, LayoutDashboard, Map as MapIcon, MonitorPlay, PlayCircle, Users, Layers, Wrench } from "lucide-react";
+import { BookOpen, LayoutDashboard, Map as MapIcon, MonitorPlay, PlayCircle, Users, Layers } from "lucide-react";
 import { FahrplanLeiste } from "@/components/kurs/live/FahrplanLeiste";
 import { LeitungZurueck } from "@/components/kurs/live/LeitungZurueck";
+import { KursLogo } from "@/components/kurs/KursLogo";
 import { isKursEdition } from "@/lib/edition";
 import { ROUTES } from "@/lib/constants";
 import { tabBenennen } from "@/lib/kursPosition";
@@ -10,12 +11,13 @@ import { tabBenennen } from "@/lib/kursPosition";
 /**
  * Schlanker Rahmen für den öffentlichen Kursbereich (/kurs, /erklaert).
  * Bewusst ohne Auth-, Sync- und Org-Kontext: läuft auch, wenn Login oder KI-Schnittstelle ausfallen.
- * Design-System „KI-Werkstatt“: typografische Wortmarke, ruhige Navigation, eine Primäraktion.
+ * Design-System „KI-Werkstatt“: typografische Wortmarke („KI-Kurs“), ruhige Navigation, eine Primäraktion.
  */
 const KURS = isKursEdition();
 
 /* Im Organisations-Auftritt kommt man aus der App hierher (z. B. über „KI erklärt“):
- * „Start“ führt zurück zur App-Startseite. Die Werkstatt ist in beiden Auftritten verlinkt. */
+ * „Start“ führt zurück zur App-Startseite. Die Werkstatt (/playground) ist hier nicht verlinkt, der Kurs nutzt sie derzeit nicht.
+ * Kein eigener Knopf „Übungen“ mehr: Die Übungen klappen auf der Kursübersicht direkt am Modul auf. */
 const NAV = [
   ...(KURS ? [] : [{ to: "/", label: "Start", icon: LayoutDashboard, end: true }]),
   { to: ROUTES.KURS, label: "Kurs", icon: MapIcon, end: true },
@@ -24,7 +26,6 @@ const NAV = [
   { to: ROUTES.KURS_VORLAGEN, label: "Prompt-Vorlagen", icon: BookOpen },
   { to: ROUTES.KURS_GRUPPEN, label: "Gruppenarbeit", icon: Users },
   { to: "/kurs/stand", label: "Aktuelle Modelle", icon: Layers },
-  { to: "/playground", label: "Werkstatt", icon: Wrench },
 ];
 
 export function KursLayout({ children }: { children: ReactNode }) {
@@ -37,9 +38,8 @@ export function KursLayout({ children }: { children: ReactNode }) {
       <LeitungZurueck />
       <header className="z-20 border-b border-border bg-card md:sticky md:top-0 print:hidden">
         <div className="mx-auto flex max-w-[70rem] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 max-md:gap-x-3 lg:px-8">
-          <Link to={KURS ? ROUTES.KURS : "/"} className="leading-tight" aria-label={KURS ? "KI-Werkstatt, zur Kursübersicht" : "KI-Werkstatt, zur Startseite"}>
-            <span className="block font-serif text-xl font-semibold">KI-Werkstatt</span>
-            <span className="block text-xs text-muted-foreground">Kurs · Mit KI arbeiten</span>
+          <Link to={KURS ? ROUTES.KURS : "/"} className="leading-tight" aria-label={KURS ? "KI-Kurs, zur Kursübersicht" : "KI-Kurs, zur Startseite"}>
+            <KursLogo />
           </Link>
           <nav className="-mx-1 flex gap-0.5 overflow-x-auto whitespace-nowrap max-md:order-last max-md:w-full md:flex-wrap" aria-label="Kursbereich">
             {NAV.map((n) => {
@@ -61,14 +61,6 @@ export function KursLayout({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
-          <Link
-            to="/kurs/uebungen"
-            className="ml-auto inline-flex items-center gap-2 rounded-md border border-input px-3 py-1.5 text-sm font-semibold hover:bg-accent"
-          >
-            <GraduationCap className="h-4 w-4" strokeWidth={1.75} />
-            <span className="max-sm:hidden">Übungen</span>
-            <span className="sm:hidden">Üben</span>
-          </Link>
         </div>
         {/* Du bist hier: im mitlaufenden Kopf, damit Thema und Übung beim Scrollen sichtbar bleiben */}
         <FahrplanLeiste />

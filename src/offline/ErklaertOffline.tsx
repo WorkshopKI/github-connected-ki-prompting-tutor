@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { KursLogo } from "@/components/kurs/KursLogo";
 import { ErklaertNachLektion, lektionEyebrow } from "@/components/erklaert/ErklaertLektion";
 import { erklaertBySlug } from "@/data/kurs/erklaert";
 import { imKurs } from "@/data/kurs/erklaertImKurs";
@@ -26,8 +27,8 @@ export default function ErklaertOffline() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-[70rem] items-center justify-between gap-4 px-4 py-3">
           <a href="#/" className="leading-tight">
-            <span className="block font-serif text-xl font-semibold">KI-Werkstatt</span>
-            <span className="block text-xs text-muted-foreground">KI erklärt · Offline-Fassung</span>
+            <KursLogo />
+            <span className="mt-0.5 block text-xs text-muted-foreground">KI erklärt · Offline-Fassung</span>
           </a>
           <span className="text-xs text-ink-subtle">Pfeiltasten oder Presenter zum Weiterschalten</span>
         </div>
