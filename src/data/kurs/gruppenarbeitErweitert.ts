@@ -141,4 +141,38 @@ const GRUPPEN_TAG2: Gruppenaufgabe[] = [
   },
 ];
 
-export const GRUPPENAUFGABEN_ERWEITERT: Gruppenaufgabe[] = [...GRUPPEN_TAG2];
+const GRUPPEN_TAG3: Gruppenaufgabe[] = [
+  {
+    id: "projektphase",
+    titel: "Projektphase und Vorstellung",
+    ziel: "Ihr macht aus eurem Projekt-Steckbrief einen ersten Prototyp und stellt das Projekt in drei Minuten vor.",
+    gruppe: "allein oder zu zweit am selben Projekt",
+    rollen: [
+      "Umsetzung: baut Prompt, Assistent, Mini-App oder Agenten-Auftrag",
+      "Prüfung: testet mit drei Fällen und notiert Schwächen",
+      "Vorstellung: bereitet die drei Minuten vor",
+    ],
+    phasen: [
+      { min: 10, text: "Steckbrief vom Vormittag ansehen: Was ist der kleinste Teil, der heute schon funktionieren kann?" },
+      { min: 35, text: "Prototyp bauen: ein wiederverwendbarer Prompt, ein Assistent als Projekt, eine Mini-App oder ein Agenten-Auftrag, je nach Steckbrief." },
+      { min: 10, text: "Mit drei echten, aber anonymisierten Fällen testen. Im Steckbrief Prüfung, Risiken und nächste Schritte nachtragen." },
+      { min: 10, text: "Vorstellung vorbereiten: Problem, Lösung, kurze Vorführung, was noch fehlt. Höchstens drei Minuten." },
+      { min: 25, text: "Vorstellungsrunde: je drei Minuten, danach eine Frage und ein Tipp aus der Runde." },
+    ],
+    startPrompt: "Hier ist mein Projekt-Steckbrief:\n{Steckbrief}\n\nHilf mir, in 30 Minuten einen ersten Prototyp zu bauen. Schlag den kleinsten sinnvollen Teil vor, der heute funktionieren kann, und gib mir dafür einen fertigen Prompt oder Auftrag. Stell zuerst Rückfragen, falls etwas fehlt.",
+    pruefen: [
+      "Löst der Prototyp einen echten Teil des Problems?",
+      "Wo prüft ein Mensch, bevor das Ergebnis wirkt?",
+      "Was ist der nächste Schritt nach dem Kurs, und wer macht ihn?",
+    ],
+    varianten: {
+      einsteiger: "Der Prototyp ist ein guter, wiederverwendbarer Prompt mit Platzhaltern.",
+      fortgeschritten: "Der Prototyp ist eine Mini-App oder ein Agenten-Auftrag mit Abnahmekriterien aus dem Steckbrief.",
+    },
+    tools: ["ChatGPT", "Claude", "Claude-Projekte", "Lovable", "ChatGPT Work"],
+    padlet: "Projektname · Problem in einem Satz · Prototyp oder Link · nächster Schritt",
+    hinweis: "Keine echten Kunden- oder Personendaten im Prototyp. Was nach außen geht, prüft vorher ein Mensch.",
+  },
+];
+
+export const GRUPPENAUFGABEN_ERWEITERT: Gruppenaufgabe[] = [...GRUPPEN_TAG2, ...GRUPPEN_TAG3];

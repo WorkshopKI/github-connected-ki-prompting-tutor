@@ -8,7 +8,7 @@ import { DISZIPLIN_LABEL } from "@/data/kurs/lernpfad";
 import { kursLink, moduleImKurs, modulImKurs } from "@/data/kurs/kursInhalt";
 import { erklaertBySlug } from "@/data/kurs/erklaert";
 import { useKurs } from "@/contexts/KursContext";
-import { ModulWerkzeug } from "@/components/kurs/ModulWerkzeug";
+import { DRUCK_WERKZEUGE, ModulWerkzeug } from "@/components/kurs/ModulWerkzeug";
 
 const istKurs = (link?: string) => !!link && (link.startsWith("/kurs") || link.startsWith("/erklaert"));
 import { ArrowLeft, ArrowRight, Check, Copy, PlayCircle } from "lucide-react";
@@ -63,27 +63,29 @@ export default function KursModulPage() {
   const uebungLink = m.uebung?.link ? kursLink(kurs, m.uebung.link) : undefined;
   // Übung mit Link in die Organisations-App, den dieser Kurs nicht hat: Karte entfällt ganz.
   const uebung = m.uebung && (!m.uebung.link || uebungLink) ? m.uebung : undefined;
+  // Steckbrief und Transferplan werden gedruckt: dann nur das Blatt, ohne den Rest der Modulseite.
+  const aus = m.werkzeug && DRUCK_WERKZEUGE.has(m.werkzeug) ? "print:hidden" : "";
 
   return (
     <KursLayout>
-      <Link to={kursPfad()} className="mb-6 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
+      <Link to={kursPfad()} className={`mb-6 inline-flex items-center text-sm text-muted-foreground hover:text-foreground ${aus}`}>
         <ArrowLeft className="mr-1 h-4 w-4" /> Kursübersicht
       </Link>
       <PageHeader
-        className="mb-8"
+        className={`mb-8 ${aus}`}
         eyebrow={`Modul ${nr} von ${alle.length} · Tag ${tag} · ${DISZIPLIN_LABEL[m.disziplin]} · ${m.dauer}`}
         title={m.titel}
         description={m.ziel}
       />
       {optional && (
-        <p className="-mt-4 mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <p className={`-mt-4 mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground ${aus}`}>
           <OptionalBadge /> {m.optionalHinweis ?? "Kann bei Zeitmangel entfallen."}
         </p>
       )}
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="grid gap-8">
-          <section>
+          <section className={aus}>
             <h2 className="mb-3 text-lg font-semibold">Das Wichtigste</h2>
             <ul className="grid gap-2">
               {m.kernpunkte.map((k, i) => (
@@ -136,14 +138,14 @@ export default function KursModulPage() {
           {m.werkzeug && <ModulWerkzeug art={m.werkzeug} />}
 
           {m.prompts && m.prompts.length > 0 && (
-            <section>
+            <section className={aus}>
               <h2 className="mb-3 text-lg font-semibold">Beispiel-Prompts zum Kopieren</h2>
               <div className="grid gap-3">{m.prompts.map((p) => <PromptKarte key={p.titel} {...p} />)}</div>
             </section>
           )}
 
           {uebungenFuer(m.id).length > 0 && (
-            <section id="ueben">
+            <section id="ueben" className={aus}>
               <h2 className="mb-1 text-lg font-semibold">Üben</h2>
               <p className="mb-3 text-sm text-muted-foreground">Ohne Anmeldung, mit Musterlösung. Deinen Prompt kannst du von jedem Chatbot prüfen lassen.</p>
               <UebungsListe uebungen={uebungenFuer(m.id)} />
@@ -151,7 +153,7 @@ export default function KursModulPage() {
           )}
         </div>
 
-        <aside className="grid content-start gap-4">
+        <aside className={`grid content-start gap-4 ${aus}`}>
           {m.erklaert && m.erklaert.length > 0 && (
             <div className="rounded-lg border border-border bg-card p-4">
               <h2 className="eyebrow mb-3">KI erklärt</h2>
@@ -207,7 +209,7 @@ export default function KursModulPage() {
         </aside>
       </div>
 
-      <nav className="mt-12 flex flex-wrap justify-between gap-3 border-t border-border pt-6" aria-label="Modul-Navigation">
+      <nav className={`mt-12 flex flex-wrap justify-between gap-3 border-t border-border pt-6 ${aus}`} aria-label="Modul-Navigation">
         {vor ? (
           <Link to={kursPfad(vor.id)} className="inline-flex items-center text-sm hover:text-brand-ink"><ArrowLeft className="mr-1 h-4 w-4" /> {vor.titel}</Link>
         ) : <span />}

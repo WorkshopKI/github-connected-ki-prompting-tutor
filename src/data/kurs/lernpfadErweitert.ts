@@ -115,4 +115,113 @@ const MODULE_TAG2: KursModul[] = [
   },
 ];
 
-export const KURS_MODULE_ERWEITERT: KursModul[] = [...MODULE_TAG2];
+const MODULE_TAG3: KursModul[] = [
+  {
+    id: "mini-app",
+    disziplin: "spezifizieren",
+    titel: "Eine Mini-App bauen",
+    dauer: "35 Min",
+    ziel: "Du beschreibst eine kleine Web-App so genau, dass ein App-Baukasten sie mit wenigen Aufträgen baut, und prüfst sie, bevor jemand sie nutzt.",
+    kernpunkte: [
+      "App-Baukästen wie Lovable bauen aus einer Beschreibung eine Web-App: Oberfläche, Logik, auf Wunsch Datenbank und Login. Du sprichst mit ihnen wie mit einem Chatbot.",
+      "Erst spezifizieren, dann bauen: Zweck, Zielgruppe, drei bis fünf Funktionen, Aussehen und „fertig, wenn …“. Ein vollständiger erster Auftrag spart Credits.",
+      "Lovable gratis: 5 Credits am Tag, höchstens 30 im Monat. Jeder Auftrag kostet Credits, darum Änderungen sammeln und gebündelt schicken.",
+      "Alternativen: Claude Artifacts (direkt im Claude-Chat, auch im Gratistarif) und Google AI Studio Build (gratis mit privatem Google-Konto, bis zu zwei Apps online).",
+      "Klein anfangen: eine Seite, die eine Sache gut macht, z. B. Rechner, Checkliste, Quiz, Schichtplan für den Verein.",
+      "Grenzen im Kurs: keine echten Personendaten, keine Logins mit echten Passwörtern, keine Zahlungen. Eine App, die andere nutzen, braucht Prüfung und eine verantwortliche Person.",
+    ],
+    prompts: [
+      {
+        titel: "Auftrag vorher schärfen",
+        text: "Ich will eine kleine Web-App bauen lassen: {Idee}. Stell mir fünf Rückfragen, die eine Entwicklerin stellen würde. Schreib danach aus meinen Antworten einen Auftrag mit Zweck, Funktionen, Aussehen und „fertig, wenn …“, höchstens 150 Wörter.",
+        hinweis: "In ChatGPT oder Claude vorbereiten, erst dann im App-Baukasten einfügen. Das spart Credits.",
+      },
+      {
+        titel: "Erster Auftrag an den App-Baukasten",
+        text: "Baue eine Web-App „{Name}“ für {Zielgruppe}.\nZweck: {wofür, in einem Satz}\nFunktionen:\n1. {Funktion}\n2. {Funktion}\n3. {Funktion}\nAussehen: schlicht, große Schrift, gut auf dem Handy bedienbar.\nDaten: nur Beispieldaten, keine Anmeldung.\nFertig, wenn: {prüfbar, z. B. „ich kann einen Eintrag anlegen, abhaken und löschen“}",
+      },
+      {
+        titel: "Änderungen bündeln",
+        text: "Bitte drei Änderungen in einem Schritt:\n1. {Änderung}\n2. {Änderung}\n3. {Änderung}\nÄndere sonst nichts. Sag mir danach, wie ich jede Änderung prüfen kann.",
+      },
+    ],
+    uebung: { aufgabe: "Bau eine Mini-App für eine kleine Aufgabe aus deinem Alltag: erst den Auftrag mit ChatGPT oder Claude schärfen, dann in Lovable, Claude Artifacts oder Google AI Studio bauen lassen. Höchstens drei Änderungsrunden." },
+    mehr: [
+      { label: "App-Bau-Tools im Tool-Atlas", link: "/kurs/tools?k=app-bau" },
+      { label: "Spezifizieren: große Aufgaben zerlegen", link: "/kurs/spezifizieren" },
+    ],
+  },
+  {
+    id: "automatisieren",
+    disziplin: "spezifizieren",
+    titel: "Abläufe automatisieren",
+    dauer: "15 Min",
+    ziel: "Du unterscheidest einen festen Ablauf (Workflow) von einem Agenten und weißt, wann sich eine Automatisierung lohnt.",
+    kernpunkte: [
+      "Workflow: feste Schritte, die immer gleich laufen, z. B. neue Mail mit Rechnung → KI liest Betrag und Datum → Zeile in der Tabelle. Vorhersehbar und gut prüfbar.",
+      "Agent: bekommt ein Ziel und wählt die Schritte selbst. Flexibel, aber schwerer zu kontrollieren.",
+      "Faustregel: Was jedes Mal gleich abläuft, wird ein Workflow. Was jedes Mal anders ist, bleibt beim Menschen oder geht an einen Agenten mit Freigabe.",
+      "n8n (Anbieter aus Deutschland) verbindet Apps im Baukasten: Auslöser, KI-Schritt, Aktion. Selbst betrieben kostenlos, in der Cloud ab 20 € im Monat. Die Einrichtung braucht API-Schlüssel, darum im Kurs nur als Vorführung.",
+      "Es lohnt sich, wenn die Aufgabe häufig, gleichförmig und gut prüfbar ist. Vor alles, was nach außen geht, gehört ein Prüfschritt durch einen Menschen.",
+      "Jede verbundene App ist ein Datenfluss: Speicherort und Auftragsverarbeitung klären, bevor echte Daten fließen.",
+    ],
+    optionalHinweis: "Vorführung; entfällt bei Zeitmangel. Die Kernpunkte lassen sich nachlesen.",
+    prompts: [
+      {
+        titel: "Eine Automatisierung planen",
+        text: "Ich erledige jede Woche diese Aufgabe: {Beschreibung}. Zerleg sie in Schritte und markiere jeden Schritt: immer gleich (automatisierbar), braucht Urteil (Mensch) oder braucht KI. Schlag einen Workflow mit Auslöser, Schritten und einem Prüfschritt durch einen Menschen vor. Nenne die Daten, die dabei fließen.",
+      },
+    ],
+    uebung: { aufgabe: "Nimm eine wiederkehrende Aufgabe und lass sie mit dem Prompt zerlegen. Welche Schritte würdest du automatisieren, welche bewusst nicht?" },
+    mehr: [{ label: "Agenten und Automatisierung im Tool-Atlas", link: "/kurs/tools?k=agenten" }],
+  },
+  {
+    id: "projekt",
+    disziplin: "anwenden",
+    titel: "Projekt-Steckbrief",
+    dauer: "30 Min",
+    ziel: "Du planst ein eigenes KI-Vorhaben auf einer Seite: Problem, Ziel, Werkzeuge, Ablauf, Prüfung, Risiken und nächste Schritte.",
+    kernpunkte: [
+      "Ein gutes KI-Projekt löst ein echtes, wiederkehrendes Problem. „Wir sollten mal was mit KI machen“ ist noch kein Projekt.",
+      "Der Ablauf Eingabe → KI → Ergebnis zeigt, wo Daten hineingehen und wo ein Mensch prüft.",
+      "Prüfung und Risiken gehören in den Plan, nicht ans Ende: Wer prüft was, welche Daten dürfen in welches Tool?",
+      "Klein starten: ein Team, ein Ablauf, zwei Wochen Testlauf, dann auswerten.",
+      "Der Steckbrief speichert im Browser dieses PCs. Zum Mitnehmen drucken oder als PDF speichern.",
+    ],
+    prompts: [
+      {
+        titel: "Steckbrief gegenlesen lassen",
+        text: "Hier ist der Steckbrief für mein KI-Projekt. Prüf ihn wie eine kritische Kollegin: Ist das Problem klar? Ist das Ziel messbar? Wo fehlen Prüfschritte oder Datenschutz? Nenne die drei größten Schwächen und je einen Vorschlag.\n\n{Steckbrief}",
+      },
+    ],
+    uebung: { aufgabe: "Füll den Steckbrief für dein Projekt aus. In der Projektphase baust du daraus einen ersten Prototyp und stellst ihn in drei Minuten vor.", link: "/kurs/gruppen#projektphase", linkLabel: "Zur Projektphase" },
+    werkzeug: "steckbrief",
+  },
+  {
+    id: "transfer",
+    disziplin: "anwenden",
+    titel: "Meine nächsten 30 Tage",
+    dauer: "30 Min",
+    ziel: "Du nimmst drei konkrete Vorhaben, eine eigene Regel und einen festen Termin mit, damit das Gelernte im Alltag ankommt.",
+    kernpunkte: [
+      "Was in den ersten Wochen nach dem Kurs nicht genutzt wird, ist schnell vergessen. Drei kleine Vorhaben schlagen einen großen Plan.",
+      "Gute Vorhaben sind konkret und wiederkehrend: „Protokolle der Teamrunde mit meinem ACTA-Prompt“ statt „mehr KI nutzen“.",
+      "Eine eigene Regel schützt dich, z. B. „Zahlen und Zitate prüfe ich immer an der Quelle“ oder „Kundendaten nur im freigegebenen Tool“.",
+      "Ein Termin in 30 Tagen im Kalender: Was hat sich bewährt, was nicht? Welche Vorlage behältst du?",
+      "Dranbleiben: Lern-App, Prompt-Vorlagen, Tool-Atlas und Spickzettel bleiben online. Modelle und Tools ändern sich monatlich, den Stand zeigt „Aktuelle Modelle“.",
+    ],
+    prompts: [
+      {
+        titel: "Vorhaben finden",
+        text: "Ich arbeite als {Beruf} und habe drei Tage KI-Kurs hinter mir: Prompting mit ACTA, Recherche, Bilder, eigene Assistenten, Agenten. Schlag mir zehn konkrete, wiederkehrende Aufgaben aus meinem Alltag vor, bei denen KI mir in den nächsten 30 Tagen Zeit sparen kann. Je Aufgabe: geschätzte Zeitersparnis pro Woche und ein Risiko, auf das ich achten muss.",
+      },
+    ],
+    mehr: [
+      { label: "Spickzettel zum Ausdrucken", link: "/kurs/spickzettel" },
+      { label: "Kursskript", link: "/kurs/skript" },
+    ],
+    werkzeug: "transfer",
+  },
+];
+
+export const KURS_MODULE_ERWEITERT: KursModul[] = [...MODULE_TAG2, ...MODULE_TAG3];

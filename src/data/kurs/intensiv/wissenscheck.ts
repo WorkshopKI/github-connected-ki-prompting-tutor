@@ -8,7 +8,7 @@
 import { WISSENSCHECK, type CheckFrage } from "../wissenscheck";
 
 /** Fragen aus Tag 2 des 2-Tage-Kurses, nach ihrem Inhalt benannt (Reihenfolge dort). */
-const [, STEUERN] = WISSENSCHECK[2];
+const [, STEUERN, AGENT_FREIGABE, PROMPT_INJECTION] = WISSENSCHECK[2];
 
 const TAG2: CheckFrage[] = [
   {
@@ -50,8 +50,43 @@ const TAG2: CheckFrage[] = [
   STEUERN,
 ];
 
+const TAG3: CheckFrage[] = [
+  {
+    frage: "Was unterscheidet einen Workflow von einem Agenten?",
+    antworten: ["Der Workflow folgt festen Schritten, der Agent wählt seine Schritte selbst.", "Ein Workflow nutzt nie KI.", "Ein Agent braucht keinen Auftrag."],
+    richtig: 0,
+    erklaerung: "Workflows sind vorhersehbar und gut prüfbar. Agenten sind flexibel, brauchen aber klare Grenzen und Freigaben.",
+  },
+  {
+    frage: "In Lovable hast du nur wenige Credits am Tag. Wie gehst du vor?",
+    antworten: ["Viele kleine Änderungen nacheinander schicken", "Den Auftrag vorher mit ChatGPT oder Claude schärfen und Änderungen gebündelt schicken", "Ohne Beschreibung anfangen und schauen, was kommt"],
+    richtig: 1,
+    erklaerung: "Ein vollständiger erster Auftrag und gebündelte Änderungen sparen Credits und führen schneller zum Ziel.",
+  },
+  {
+    frage: "Deine Mini-App soll Anmeldungen für den Verein sammeln. Was gilt für den ersten Test?",
+    antworten: ["Echte Namen und Telefonnummern verwenden, damit es realistisch ist", "Nur Beispieldaten; echte Personendaten erst, wenn Datenschutz und Verantwortung geklärt sind", "Einen Login mit dem eigenen Passwort einbauen"],
+    richtig: 1,
+    erklaerung: "Prototypen laufen mit Beispieldaten. Wer echte Daten sammelt, braucht Datenschutzhinweise, einen geklärten Speicherort und eine verantwortliche Person.",
+  },
+  {
+    frage: "Was gehört in einen Projekt-Steckbrief unbedingt hinein?",
+    antworten: ["Nur das Tool, das man nutzen will", "Problem, Ziel, Ablauf, Prüfung durch Menschen und Risiken", "Eine Liste aller KI-Tools am Markt"],
+    richtig: 1,
+    erklaerung: "Der Steckbrief zeigt, wo Daten fließen und wo ein Mensch prüft. Das Tool folgt aus dem Problem, nicht umgekehrt.",
+  },
+  {
+    frage: "Welches Vorhaben für die nächsten 30 Tage trägt am weitesten?",
+    antworten: ["„Mehr mit KI machen“", "„Die Protokolle der Teamrunde jede Woche mit meinem ACTA-Prompt vorbereiten“", "„Alle Tools aus dem Tool-Atlas ausprobieren“"],
+    richtig: 1,
+    erklaerung: "Konkret und wiederkehrend: So wird aus dem Kurs eine Gewohnheit.",
+  },
+  AGENT_FREIGABE,
+  PROMPT_INJECTION,
+];
+
 export const WISSENSCHECK_INTENSIV: Record<1 | 2 | 3, CheckFrage[]> = {
   1: WISSENSCHECK[1],
   2: TAG2,
-  3: [],
+  3: TAG3,
 };

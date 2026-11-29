@@ -166,7 +166,7 @@ export function kursPfad(kurs: KursDef, pfad = ""): string {
 /**
  * Schlüssel, die je Kurs getrennt gespeichert werden; `KURS_UEBUNGEN` und `KURS_KONTO` gelten für beide.
  */
-export type JeKursSchluessel = (typeof LS_KEYS)["KURS_POSITION" | "KURS_CHECK" | "KURS_PROJEKT"];
+export type JeKursSchluessel = (typeof LS_KEYS)["KURS_POSITION" | "KURS_CHECK" | "KURS_PROJEKT" | "KURS_TRANSFER"];
 
 /** 2-Tage-Kurs: der alte Schlüssel; 3-Tage-Kurs: Schlüssel mit „-intensiv“. */
 export const kursSchluessel = (kurs: KursDef, key: JeKursSchluessel) => key + kurs.speicherSuffix;

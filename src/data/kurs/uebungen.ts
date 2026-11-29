@@ -343,6 +343,37 @@ export const KURS_UEBUNGEN: KursUebung[] = [
       { text: "Ob das Training von Suno Urheberrechte verletzt, ist in Deutschland endgültig geklärt.", richtig: false, erklaerung: "Das LG München I hat am 31.07.2026 gegen Suno entschieden, das Urteil ist aber nicht rechtskräftig." },
     ],
   },
+  // ── Mini-App (3-Tage-Kurs)
+  {
+    typ: "verbessern", id: "app-auftrag", modul: "mini-app",
+    titel: "Ein Auftrag für den App-Baukasten",
+    lage: "Dein Verein will eine kleine App, in die sich Mitglieder für Helferschichten beim Sommerfest eintragen. In Lovable hast du heute nur 5 Credits.",
+    schwach: "Mach mir eine App für unser Sommerfest.",
+    aufgabe: "Schreib einen ersten Auftrag, nach dem die App möglichst beim ersten Versuch passt.",
+    kriterien: [
+      "Zweck und Zielgruppe in einem Satz",
+      "Drei bis fünf konkrete Funktionen",
+      "Aussehen und Gerät, z. B. Handy",
+      "Grenzen: Beispieldaten, kein Login, keine echten Personendaten",
+      "Ein prüfbares „fertig, wenn …“",
+    ],
+    muster: "Baue eine Web-App „Helferschichten Sommerfest“ für die Mitglieder unseres Sportvereins.\nZweck: Mitglieder tragen sich für Schichten ein, damit jede Schicht besetzt ist.\nFunktionen:\n1. Liste der Schichten mit Zeit, Aufgabe und freien Plätzen (Beispieldaten: 6 Schichten mit je 3 Plätzen)\n2. Mit Vornamen in eine Schicht eintragen und wieder austragen\n3. Volle Schichten grau markieren\n4. Übersicht, welche Schichten noch Leute brauchen\nAussehen: schlicht, große Schrift, Vereinsfarben Grün und Weiß, gut auf dem Handy bedienbar.\nGrenzen: nur Beispieldaten, kein Login, keine Telefonnummern oder Adressen.\nFertig, wenn: ich mich ein- und austragen kann und die Übersicht stimmt.",
+    warum: "Ein vollständiger erster Auftrag kostet einen Credit statt fünf Nachbesserungen. Die Grenzen verhindern, dass die App echte Personendaten sammelt, bevor der Datenschutz geklärt ist.",
+  },
+  // ── Abläufe automatisieren (3-Tage-Kurs)
+  {
+    typ: "finden", id: "auto-workflow", modul: "automatisieren",
+    titel: "Workflow, Agent oder Mensch?",
+    lage: "Ein Büro überlegt, welche Aufgaben es automatisieren soll.",
+    frage: "Für welche Aufgaben passt ein fester Workflow (immer gleiche Schritte)?",
+    aussagen: [
+      { text: "Rechnungen aus dem Postfach: Betrag, Datum und Absender in eine Tabelle übertragen", richtig: true, erklaerung: "Immer gleich und gut prüfbar: ein typischer Workflow mit einem KI-Schritt zum Auslesen." },
+      { text: "Mit einer verärgerten Kundin eine Kulanzlösung aushandeln", richtig: false, erklaerung: "Braucht Urteil und Fingerspitzengefühl. Das bleibt beim Menschen." },
+      { text: "Jeden Morgen die Termine des Tages als kurze Übersicht an das Team schicken", richtig: true, erklaerung: "Fester Auslöser (Uhrzeit), feste Schritte, ein klares Ergebnis." },
+      { text: "Für eine neue Geschäftsidee passende Förderprogramme recherchieren", richtig: false, erklaerung: "Jedes Mal anders: eher Deep Research oder ein Agent mit Auftrag und Freigabe." },
+      { text: "Bewerbungen automatisch absagen, wenn die KI sie für unpassend hält", richtig: false, erklaerung: "Entscheidungen über Menschen gehören nicht in einen automatischen Ablauf. KI in der Personalauswahl gilt nach der KI-Verordnung als hochriskant." },
+    ],
+  },
 ];
 
 export const uebungenFuer = (modulId: string) => KURS_UEBUNGEN.filter((u) => u.modul === modulId);
