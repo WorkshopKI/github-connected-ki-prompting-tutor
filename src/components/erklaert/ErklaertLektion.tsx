@@ -3,28 +3,34 @@ import { Clock, PlayCircle } from "lucide-react";
 import { animationenNachLektion, lektionLabel, type ImKurs } from "@/data/kurs/erklaertImKurs";
 import type { ErklaerEintrag } from "@/data/kurs/erklaert";
 import type { KursDef } from "@/data/kurs/kurse";
+import { cn } from "@/lib/utils";
 
-/** Karteninhalt einer Animation mit ihrer Lektion (App und Offline-Fassung). */
+/** Karteninhalt einer Animation mit ihrer Lektion (App und Offline-Fassung); das Symbol steht vor dem Titel, nicht darüber. */
 export function ErklaertKarteInhalt({ e, k }: { e: ErklaerEintrag; k?: ImKurs }) {
   const fertig = !!e.komponente;
+  const Symbol = fertig ? PlayCircle : Clock;
   return (
-    <>
-      {fertig ? <PlayCircle className="mb-2 h-5 w-5 text-brand-ink" /> : <Clock className="mb-2 h-5 w-5 text-muted-foreground" />}
-      <div className="font-semibold">{e.titel}</div>
-      <div className="text-sm text-muted-foreground">{e.frage}</div>
-      <div className="mt-2 text-xs text-ink-subtle">
-        {k ? (k.folie ? `Folie ${k.folie} · ${k.station.titel}` : k.station.titel) : e.gruppe}
-        {!fertig && " · in Vorbereitung"}
+    <div className="flex gap-2.5">
+      <Symbol className={cn("mt-0.5 h-5 w-5 shrink-0", fertig ? "text-brand-ink" : "text-muted-foreground")} />
+      <div className="min-w-0">
+        <div className="font-semibold leading-snug">{e.titel}</div>
+        <div className="text-sm leading-snug text-muted-foreground">{e.frage}</div>
+        <div className="mt-1 text-xs text-ink-subtle">
+          {k ? (k.folie ? `Folie ${k.folie} · ${k.station.titel}` : k.station.titel) : e.gruppe}
+          {!fertig && " · in Vorbereitung"}
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 
-const KARTE = "rounded-lg border border-border bg-card p-4 hover:border-input";
+const KARTE = "rounded-lg border border-border bg-card px-4 py-3 hover:border-input";
 
 /**
  * Übersicht „KI erklärt“ nach Kursablauf: je Lektion (Tag · Block) die Animationen in der
  * Reihenfolge, in der sie im Kurs gezeigt werden. `verlinke` liefert den Link (Router oder #/slug).
+ * Kompakt, damit die Übersicht ohne viel Scrollen auskommt: ab `lg` steht die Lektion links neben ihren Karten,
+ * auf breiten Schirmen (Seite mit bis zu 100rem) vier Karten nebeneinander.
  */
 export function ErklaertNachLektion({
   kurs,
@@ -34,19 +40,21 @@ export function ErklaertNachLektion({
   verlinke: (e: ErklaerEintrag, inhalt: ReactNode, className: string) => ReactNode;
 }) {
   return (
-    <>
+    <div className="divide-y divide-border">
       {animationenNachLektion(kurs).map((g) => (
-        <section key={g.block?.id ?? "weitere"} className="mb-8">
-          <p className="eyebrow mb-0.5">{g.block ? `Tag ${g.block.tag} · Block ${g.block.nr}` : "Weitere"}</p>
-          <h2 className="mb-3 text-lg font-semibold">{g.block ? g.block.titel : "Ohne feste Stelle im Kurs"}</h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <section key={g.block?.id ?? "weitere"} className="grid gap-x-8 gap-y-3 py-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
+          <div>
+            <p className="eyebrow mb-0.5">{g.block ? `Tag ${g.block.tag} · Block ${g.block.nr}` : "Weitere"}</p>
+            <h2 className="font-semibold leading-snug">{g.block ? g.block.titel : "Ohne feste Stelle im Kurs"}</h2>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 min-[1680px]:grid-cols-4">
             {g.eintraege.map(({ e, k }) =>
               e.komponente ? (
                 <div key={e.slug} className="contents">
                   {verlinke(e, <ErklaertKarteInhalt e={e} k={k} />, KARTE)}
                 </div>
               ) : (
-                <div key={e.slug} className="rounded-lg border border-dashed border-border p-4 opacity-70">
+                <div key={e.slug} className="rounded-lg border border-dashed border-border px-4 py-3 opacity-70">
                   <ErklaertKarteInhalt e={e} k={k} />
                 </div>
               ),
@@ -54,7 +62,7 @@ export function ErklaertNachLektion({
           </div>
         </section>
       ))}
-    </>
+    </div>
   );
 }
 
