@@ -25,15 +25,18 @@ const KACHELN = [
  * Die ganze Zeile führt zum Modul (Link über die volle Fläche); der Übungs-Knopf liegt darüber und klappt die
  * Übungen des Moduls direkt unter der Zeile auf.
  */
-function ModulZeile({ x, zuletzt, offen, umschalten }: { x: ModulImKurs; zuletzt: boolean; offen: boolean; umschalten: () => void }) {
+function ModulZeile({ x, zuletzt, offen, umschalten, kompakt }: { x: ModulImKurs; zuletzt: boolean; offen: boolean; umschalten: () => void; kompakt: boolean }) {
   const { kursPfad } = useKurs();
   const { modul: m, nr } = x;
   const panelId = `uebungen-${m.id}`;
+  const knopf = <UebungsKnopf modulId={m.id} offen={offen} onClick={umschalten} panelId={panelId} />;
+  const pfeil = <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />;
   return (
     <li>
       <div
         className={cn(
-          "group relative grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 transition-colors duration-100 hover:bg-accent",
+          "group relative grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 px-4 transition-colors duration-100 hover:bg-accent",
+          kompakt ? "py-2.5" : "py-3",
           zuletzt && "bg-brand-soft hover:bg-brand-soft",
         )}
       >
@@ -54,12 +57,23 @@ function ModulZeile({ x, zuletzt, offen, umschalten }: { x: ModulImKurs; zuletzt
             </span>
           )}
           {zuletzt && <span className="text-xs font-semibold text-brand-soft-ink">zuletzt hier</span>}
+          {/* Drei Tageskarten nebeneinander: Übungen und Dauer unter dem Titel, damit er Platz hat */}
+          {kompakt && (
+            <span className="mt-1 flex basis-full items-center gap-3 whitespace-nowrap text-xs text-ink-subtle">
+              {knopf}
+              {m.dauer}
+            </span>
+          )}
         </span>
-        <span className="inline-flex items-center gap-3 whitespace-nowrap text-xs text-ink-subtle">
-          <UebungsKnopf modulId={m.id} offen={offen} onClick={umschalten} panelId={panelId} />
-          {m.dauer}
-          <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
-        </span>
+        {kompakt ? (
+          pfeil
+        ) : (
+          <span className="inline-flex items-center gap-3 whitespace-nowrap text-xs text-ink-subtle">
+            {knopf}
+            {m.dauer}
+            {pfeil}
+          </span>
+        )}
       </div>
       {offen && <UebungsPanel modulId={m.id} id={panelId} />}
     </li>
@@ -83,6 +97,7 @@ export default function KursHome() {
     : { to: kursPfad(module[0].modul.id), label: "Mit Tag 1 starten" };
   // Höchstens ein Modul hat seine Übungen aufgeklappt, damit die Übersicht übersichtlich bleibt.
   const [offen, setOffen] = useState<string | null>(null);
+  const kompakt = kurs.tage.length > 2;
 
   return (
     <KursLayout>
@@ -111,12 +126,12 @@ export default function KursHome() {
         <RoterFaden />
 
         {/* Ist ein Modul aufgeklappt, wächst nur seine Karte; sonst gleich hohe Karten. */}
-        <div className={cn("grid gap-5", kurs.tage.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2", offen && "items-start")}>
+        <div className={cn("grid gap-5", kompakt ? "lg:grid-cols-3" : "lg:grid-cols-2", offen && "items-start")}>
           {kurs.tage.map((t) => (
             <section key={t.tag} aria-labelledby={`t${t.tag}`} className="overflow-hidden rounded-lg border border-border bg-card">
-              <div className={cn("border-b border-border px-4 py-3", kurs.tage.length > 2 ? "space-y-0.5" : "flex items-baseline gap-x-2")}>
+              <div className={cn("border-b border-border px-4 py-3", kompakt ? "space-y-0.5" : "flex items-baseline gap-x-2")}>
                 <h2 id={`t${t.tag}`} className="shrink-0 font-semibold">Tag {t.tag} · {t.titel}</h2>
-                <p className="truncate-safe text-xs text-muted-foreground" title={t.text}>{t.text}</p>
+                <p className={cn("text-xs text-muted-foreground", !kompakt && "truncate-safe")} title={t.text}>{t.text}</p>
               </div>
               <ol className="divide-y divide-border">
                 {module
@@ -128,6 +143,7 @@ export default function KursHome() {
                       zuletzt={x.modul.id === zuletztModul}
                       offen={offen === x.modul.id}
                       umschalten={() => setOffen(offen === x.modul.id ? null : x.modul.id)}
+                      kompakt={kompakt}
                     />
                   ))}
               </ol>

@@ -51,9 +51,11 @@ export interface LektionGruppe {
 export function animationenNachLektion(kurs: KursDef): LektionGruppe[] {
   const fp = fahrplanVon(kurs);
   const mit = ERKLAERT.map((e) => ({ e, k: imKurs(kurs, e.slug) }));
-  const rang = (k: ImKurs) => fp.stationIndex(k.station) * 1000 + (k.folie ?? 0);
+  // Station, dann Folie, dann Reihenfolge in fahrplan.json → "animationen"
+  const reihe = Object.keys(fp.animationen);
+  const rang = (slug: string, k: ImKurs) => fp.stationIndex(k.station) * 1e6 + (k.folie ?? 0) * 1e3 + reihe.indexOf(slug);
   const gruppen: LektionGruppe[] = [];
-  for (const x of mit.filter((m) => m.k).sort((a, b) => rang(a.k!) - rang(b.k!))) {
+  for (const x of mit.filter((m) => m.k).sort((a, b) => rang(a.e.slug, a.k!) - rang(b.e.slug, b.k!))) {
     const letzte = gruppen[gruppen.length - 1];
     if (letzte?.block?.id === x.k!.block.id) letzte.eintraege.push(x);
     else gruppen.push({ block: x.k!.block, eintraege: [x] });

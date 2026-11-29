@@ -63,6 +63,23 @@
     { "id": "abschluss", "block": "t3-b4", "titel": "Feedback und Abschluss", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv" }
   ],
   "links": {},
-  "animationen": {},
+  "animationen": {
+    "naechstes-wort": "grundlagen",
+    "tokens": "grundlagen",
+    "bedeutungsraum": "grundlagen",
+    "aufmerksamkeit": "grundlagen",
+    "training": "grundlagen",
+    "temperatur": "grundlagen",
+    "reasoning": "grundlagen",
+    "diffusion": "grundlagen",
+    "websuche": "recherche",
+    "halluzination": "grenzen",
+    "daten": "grenzen",
+    "kennzeichnung": "grenzen",
+    "bias": "bilder",
+    "kontext-stapel": "gestalten",
+    "kontextfenster": "gestalten",
+    "agenten-schleife": "delegieren"
+  },
   "qr": []
 }
