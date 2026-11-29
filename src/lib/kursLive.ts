@@ -16,15 +16,26 @@
  * - BroadcastChannel: dieselben Nachrichten zwischen Fenstern desselben Browsers, auch offline
  *   (z. B. Beamer-Fenster und Leitstand-Fenster auf dem Kurs-Laptop).
  *
- * Code: fest (KURS_CODE aus fahrplan.json). Befehle an die Präsentation gehen nur über den
+ * Code: fest (kursCode aus fahrplan.json). Befehle an die Präsentation gehen nur über den
  * Steuerkanal mit Token, der allein im Leitstand-Link steht.
  * Es werden keine personenbezogenen Daten übertragen.
+ *
+ * Kurse ohne Leitstand (3-Tage-Kurs, `leitstand: false`): Die Präsentation hält ihren Stand nur in diesem
+ * Fenster und im Browser-Speicher, ohne Realtime und ohne BroadcastChannel (Spec 2026-11-29-kurs-intensiv §3.4).
  * Spec (Ursprung): docs/specs/2026-11-22-kurs-fahrplan-live.md
  */
 import { useSyncExternalStore } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { LS_KEYS } from "@/lib/constants";
-import { KURS_CODE, stationFuerFolie } from "@/data/kurs/fahrplan";
+import { KURSE, STANDARD_KURS, type KursDef } from "@/data/kurs/kurse";
+import { fahrplanVon, type Fahrplan } from "@/data/kurs/fahrplan";
+
+/** Code der Präsentation eines Kurses: mit Leitstand der feste Kurs-Code, sonst der Kursname (nur lokal). */
+export const liveCode = (kurs: KursDef) => normiereCode(kurs.fahrplan.kursCode ?? kurs.id);
+const STANDARD_CODE = () => liveCode(KURSE[STANDARD_KURS]);
+
+/** Fahrplan der laufenden Präsentation (Station zur Folie). */
+let fp: Fahrplan = fahrplanVon(KURSE[STANDARD_KURS]);
 
 export type LiveRolle = "leitung" | "leitstand";
 export type Verbindung = "aus" | "verbinde" | "live" | "lokal";
@@ -82,12 +93,13 @@ const zufall = (n: number) =>
 export const normiereCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
 
 /* Je Rolle ein eigener Eintrag: Beamer-Fenster und Leitstand-Fenster im selben Browser
- * dürfen sich nicht gegenseitig überschreiben. */
-const schluessel = (rolle: LiveRolle) => `${LS_KEYS.KURS_LIVE}:${rolle}`;
+ * dürfen sich nicht gegenseitig überschreiben. Präsentationen anderer Kurse bekommen ihren Code dazu. */
+const schluessel = (rolle: LiveRolle, code: string | null = null) =>
+  code && code !== STANDARD_CODE() ? `${LS_KEYS.KURS_LIVE}:${rolle}:${code}` : `${LS_KEYS.KURS_LIVE}:${rolle}`;
 
-function lesen(rolle: LiveRolle): Gespeichert | null {
+function lesen(rolle: LiveRolle, code: string | null = null): Gespeichert | null {
   try {
-    const roh = localStorage.getItem(schluessel(rolle));
+    const roh = localStorage.getItem(schluessel(rolle, code));
     return roh ? (JSON.parse(roh) as Gespeichert) : null;
   } catch {
     return null;
@@ -97,10 +109,10 @@ function lesen(rolle: LiveRolle): Gespeichert | null {
 function speichern(rolle: LiveRolle | null = z.rolle) {
   if (!rolle) return;
   try {
-    if (!z.code || !z.rolle) localStorage.removeItem(schluessel(rolle));
+    if (!z.code || !z.rolle) localStorage.removeItem(schluessel(rolle, z.code));
     else
       localStorage.setItem(
-        schluessel(rolle),
+        schluessel(rolle, z.code),
         JSON.stringify({ code: z.code, rolle: z.rolle, token: z.token, stand: z.rolle === "leitung" ? z.stand : null }),
       );
   } catch {
@@ -210,19 +222,25 @@ function trennen() {
 
 /* ───────────── API ───────────── */
 
-/** Präsentationsmodus: Sitzung mit dem festen Kurs-Code starten oder wiederaufnehmen. */
-export function starteLeitung(code: string = KURS_CODE) {
-  const ziel = normiereCode(code);
-  const alt = lesen("leitung");
+/**
+ * Präsentationsmodus eines Kurses: Sitzung mit dem festen Kurs-Code starten oder wiederaufnehmen.
+ * Mit Leitstand verbindet sie sich (BroadcastChannel + Realtime), sonst bleibt sie in diesem Fenster.
+ */
+export function starteLeitung(kurs: KursDef) {
+  const ziel = liveCode(kurs);
+  const alt = lesen("leitung", ziel);
   const weiter = alt?.rolle === "leitung" && alt.code === ziel ? alt : null;
+  trennen();
+  fp = fahrplanVon(kurs);
   setze({
     code: ziel,
-    token: weiter?.token ?? zufall(12),
+    token: kurs.leitstand ? (weiter?.token ?? zufall(12)) : null,
     rolle: "leitung",
     stand: weiter?.stand ?? null,
+    verbindung: kurs.leitstand ? z.verbindung : "aus",
   });
   speichern();
-  void verbinden();
+  if (kurs.leitstand) void verbinden();
 }
 
 /** Leitstand: mit Code und Token aus dem Leitstand-Link verbinden. */
@@ -255,9 +273,9 @@ function presenceSpaeter() {
 /** Nur Leitung: Stand ändern und an den Leitstand verteilen. */
 export function setzeStand(teil: Partial<Omit<LiveStand, "ts" | "station" | "stationSeit">>) {
   if (z.rolle !== "leitung") return;
-  const basis: LiveStand = z.stand ?? { folie: 1, schritt: 0, modus: "folie", station: stationFuerFolie(1).id, stationSeit: Date.now(), ts: 0 };
+  const basis: LiveStand = z.stand ?? { folie: 1, schritt: 0, modus: "folie", station: fp.stationFuerFolie(1).id, stationSeit: Date.now(), ts: 0 };
   const neu: LiveStand = { ...basis, ...teil, ts: Date.now() };
-  const station = stationFuerFolie(neu.folie).id;
+  const station = fp.stationFuerFolie(neu.folie).id;
   if (station !== basis.station || !z.stand) neu.stationSeit = Date.now();
   neu.station = station;
   setze({ stand: neu });
@@ -290,9 +308,9 @@ export function leitstandLink(): string | null {
   return `${window.location.origin}/kurs/leitstand#c=${z.code}&t=${z.token}`;
 }
 
-/** Läuft in diesem Browser eine Präsentation? Dann kann der Leitstand ohne Link verbinden. */
+/** Läuft in diesem Browser eine Präsentation des 2-Tage-Kurses? Dann kann der Leitstand ohne Link verbinden. */
 export function lokaleLeitung(): { code: string; token: string } | null {
-  const l = lesen("leitung");
+  const l = lesen("leitung", STANDARD_CODE());
   return l?.code && l.token ? { code: l.code, token: l.token } : null;
 }
 

@@ -1,13 +1,14 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Presentation } from "lucide-react";
-import { ROUTES } from "@/lib/constants";
+import { useKurs } from "@/contexts/KursContext";
 import { aufBefehl, setzeStand, useKursLive } from "@/lib/kursLive";
 import { allgemeinerBefehl } from "@/hooks/usePraesentation";
 
 /** Rückweg-Knopf mit Esc und Leitstand-Befehlen, solange die Leitung eine App-Seite zeigt. */
 function Rueckweg({ folie }: { folie?: number }) {
   const navigate = useNavigate();
+  const praesentation = useKurs().kursPfad("praesentation");
   // Leitstand-Befehle während einer Demo: Weiter/Zurück schalten die Animation (Pfeiltasten).
   useEffect(
     () =>
@@ -17,23 +18,23 @@ function Rueckweg({ folie }: { folie?: number }) {
           window.dispatchEvent(new KeyboardEvent("keydown", { key: b.cmd === "weiter" ? "ArrowRight" : "ArrowLeft" }));
         } else if (b.cmd === "gehe") {
           setzeStand({ folie: b.folie, schritt: b.schritt ?? 0 });
-          navigate(ROUTES.KURS_PRAESENTATION);
+          navigate(praesentation);
         } else if (b.cmd === "zur-folie") {
-          navigate(ROUTES.KURS_PRAESENTATION);
+          navigate(praesentation);
         }
       }),
-    [navigate],
+    [navigate, praesentation],
   );
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") navigate(ROUTES.KURS_PRAESENTATION);
+      if (e.key === "Escape") navigate(praesentation);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [navigate]);
+  }, [navigate, praesentation]);
   return (
     <Link
-      to={ROUTES.KURS_PRAESENTATION}
+      to={praesentation}
       className="fixed bottom-4 left-4 z-50 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-accent print:hidden"
     >
       <Presentation className="h-4 w-4" strokeWidth={1.75} />
@@ -50,6 +51,7 @@ function Rueckweg({ folie }: { folie?: number }) {
 export function LeitungZurueck() {
   const { rolle, stand } = useKursLive();
   const { pathname } = useLocation();
-  if (rolle !== "leitung" || stand?.modus !== "app" || pathname === ROUTES.KURS_PRAESENTATION) return null;
+  const { kursPfad } = useKurs();
+  if (rolle !== "leitung" || stand?.modus !== "app" || pathname === kursPfad("praesentation")) return null;
   return <Rueckweg folie={stand.folie} />;
 }

@@ -48,7 +48,7 @@ export const istOrgAufKursDomain = () =>
   getEdition() === "organisation" && typeof window !== "undefined" && KURS_HOSTS.includes(window.location.hostname);
 
 /** Öffentliche Bereiche ohne Login und ohne Moduswahl. */
-export const PUBLIC_PREFIXES = ["/kurs", "/erklaert", "/live", "/f"];
+export const PUBLIC_PREFIXES = ["/kurs", "/intensiv", "/erklaert", "/live", "/f"];
 export const isPublicPath = (pathname: string) =>
   PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
 

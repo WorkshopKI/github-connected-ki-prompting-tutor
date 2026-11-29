@@ -5,6 +5,10 @@ import { KursLogo } from "@/components/kurs/KursLogo";
 import { ErklaertNachLektion, lektionEyebrow } from "@/components/erklaert/ErklaertLektion";
 import { erklaertBySlug } from "@/data/kurs/erklaert";
 import { imKurs } from "@/data/kurs/erklaertImKurs";
+import { KURSE, STANDARD_KURS } from "@/data/kurs/kurse";
+
+/** Die Offline-Fassung gehört zum 2-Tage-Kurs (Folien-Nummern im Etikett). */
+const KURS = KURSE[STANDARD_KURS];
 
 const slugAusHash = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
 
@@ -39,7 +43,7 @@ export default function ErklaertOffline() {
             <a href="#/" className="mb-4 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
               <ArrowLeft className="mr-1 h-4 w-4" /> Alle Animationen
             </a>
-            <PageHeader className="mb-6" eyebrow={lektionEyebrow(e, imKurs(e.slug))} title={e.titel} description={e.frage} />
+            <PageHeader className="mb-6" eyebrow={lektionEyebrow(KURS, e, imKurs(KURS, e.slug))} title={e.titel} description={e.frage} />
             <Suspense fallback={<p className="text-muted-foreground">Animation wird geladen …</p>}>
               <Komponente />
             </Suspense>
@@ -53,6 +57,7 @@ export default function ErklaertOffline() {
               description="Alle Animationen aus der Lern-App, geordnet nach den Lektionen des Kurses, auch ohne Internet. Diese Datei einfach im Browser öffnen."
             />
             <ErklaertNachLektion
+              kurs={KURS}
               verlinke={(x, inhalt, className) => (
                 <a href={`#/${x.slug}`} className={className}>
                   {inhalt}

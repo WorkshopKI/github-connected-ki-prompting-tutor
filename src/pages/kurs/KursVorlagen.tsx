@@ -5,11 +5,13 @@ import { PageHeader } from "@/components/PageHeader";
 import { PromptKompakt } from "@/components/kurs/PromptKompakt";
 import { STUFEN, VORLAGEN, CHECKLISTE, FEHLER, type Stufe } from "@/data/kurs/vorlagen";
 import { cn } from "@/lib/utils";
+import { useKurs } from "@/contexts/KursContext";
 import { ArrowRight, ChevronDown, Globe, ListChecks, Search, Telescope } from "lucide-react";
 
 const STUFE_NR: Record<Stufe, number> = { alltag: 1, beruf: 2, forschung: 3 };
 
 export default function KursVorlagen() {
+  const { kursPfad } = useKurs();
   const [params, setParams] = useSearchParams();
   const stufe = (params.get("stufe") as Stufe | null) ?? null;
   const [suche, setSuche] = useState("");
@@ -40,7 +42,7 @@ export default function KursVorlagen() {
         title="Prompt-Vorlagen in drei Stufen"
         description="Kopieren, {Platzhalter} durch deine Lage ersetzen, ergänzen, was fehlt. Bei Aktuellem sucht die KI selbst."
         actions={
-          <Link to="/kurs/profi" className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-semibold hover:bg-accent">
+          <Link to={kursPfad("profi")} className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-semibold hover:bg-accent">
             Profi-Techniken <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
           </Link>
         }
@@ -117,7 +119,7 @@ export default function KursVorlagen() {
       {liste.length === 0 && <p className="text-sm text-muted-foreground">Keine Vorlage gefunden. Versuch einen anderen Suchbegriff.</p>}
 
       <p className="mt-6 text-sm text-muted-foreground">
-        Selbst üben, mit Musterlösung: <Link to="/kurs/uebungen" className="font-semibold text-brand-ink hover:underline">Übungen zu jedem Modul</Link>
+        Selbst üben, mit Musterlösung: <Link to={kursPfad("uebungen")} className="font-semibold text-brand-ink hover:underline">Übungen zu jedem Modul</Link>
       </p>
     </KursLayout>
   );

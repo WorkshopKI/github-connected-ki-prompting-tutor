@@ -1,22 +1,34 @@
 /* ── Gruppenarbeit und Mini-Projekte ──
- * Zusammengeführt aus miniprojekte.lovable.app (Gruppenübungen) und Kursfolien (Mini-Projekte),
- * auf zwei Kurstage umgeschnitten. Tools Stand 22.11.2026.
+ * Zusammengeführt aus miniprojekte.lovable.app (Gruppenübungen) und Kursfolien (Mini-Projekte).
+ * Aufgaben gehören zu keinem bestimmten Kurs: Tag, Zeitpunkt und ob optional legen tage.ts und
+ * fahrplan.json des Kurses fest. Tools Stand 22.11.2026. Neue Aufgaben des 3-Tage-Kurses: gruppenarbeitErweitert.ts.
  * Jede Übung: feste Phasen mit Zeit, Rollen, Startprompt zum Kopieren, Prüfkriterien,
  * Varianten für Einsteiger und Fortgeschrittene, Vorlage für den Padlet-Beitrag.
  * Prompt-Inspiration je Übung: gruppenInspiration.ts.
  */
-import { stationById, stationFuerPfad, type Station } from "./fahrplan";
+import type { Fahrplan, Station } from "./fahrplan";
+import type { GruppenId } from "./ids";
+import { kursPfad, type KursDef } from "./kurse";
+import { GRUPPENAUFGABEN_ERWEITERT } from "./gruppenarbeitErweitert";
 
 export interface Phase {
   min: number;
   text: string;
 }
 
-export interface Gruppenaufgabe {
+/** Eine von mehreren Aufgaben zur Wahl (z. B. Musikvideo, Podcast oder Produktvorstellung). */
+export interface Wahlaufgabe {
   id: string;
-  tag: 1 | 2;
-  /** Wann im Kurs, z. B. „nach Modul 2“. */
-  wann: string;
+  titel: string;
+  /** Kurzer Ablauf in Schritten, Werkzeugkette von links nach rechts. */
+  ablauf: string[];
+  tools?: string[];
+  /** Was ohne Abo oder ohne Download geht. */
+  ersatz?: string;
+}
+
+export interface Gruppenaufgabe {
+  id: GruppenId;
   titel: string;
   ziel: string;
   gruppe: string;
@@ -30,23 +42,28 @@ export interface Gruppenaufgabe {
   ersatz?: string;
   padlet: string;
   hinweis?: string;
-  /** Bei Zeitmangel verzichtbar (gleiche Markierung wie im Fahrplan). */
-  optional?: boolean;
-  /** Station im Fahrplan, wenn sie nicht `/kurs/gruppen#<id>` ist (Mini-Projekte teilen sich eine Station). */
+  /** Mehrere Aufgaben, aus denen die Gruppe eine wählt. */
+  zurWahl?: Wahlaufgabe[];
+  /**
+   * Station im Fahrplan, wenn sie nicht `…/gruppen#<id>` ist (im 2-Tage-Kurs teilen sich die Mini-Projekte
+   * eine Station). Gibt es die Station im Kurs nicht, gilt der Anker.
+   */
   station?: string;
 }
 
 export const dauerMin = (g: Gruppenaufgabe) => g.phasen.reduce((a, p) => a + p.min, 0);
 
-/** Station im Fahrplan: per Anker (/kurs/gruppen#id) oder ausdrücklich (Mini-Projekte). */
-export const stationDerAufgabe = (g: Gruppenaufgabe): Station | undefined =>
-  stationById(g.station) ?? stationFuerPfad("/kurs/gruppen", `#${g.id}`);
+/** Station im Fahrplan des Kurses: ausdrücklich (Mini-Projekte) oder per Anker (…/gruppen#id). */
+export const stationDerAufgabe = (fp: Fahrplan, kurs: KursDef, g: Gruppenaufgabe): Station | undefined =>
+  fp.stationById(g.station) ?? fp.stationFuerPfad(kursPfad(kurs, "gruppen"), `#${g.id}`);
 
 /** Station zum Anker der Gruppenarbeits-Seite, z. B. „#lernvideo“ → Mini-Projekte. */
-export function stationFuerGruppenAnker(hash: string): Station | undefined {
-  const g = GRUPPENAUFGABEN.find((x) => x.id === hash.replace(/^#/, ""));
-  return g ? stationDerAufgabe(g) : undefined;
+export function stationFuerGruppenAnker(fp: Fahrplan, kurs: KursDef, hash: string): Station | undefined {
+  const g = gruppeById(hash.replace(/^#/, ""));
+  return g ? stationDerAufgabe(fp, kurs, g) : undefined;
 }
+
+export const gruppeById = (id: string): Gruppenaufgabe | undefined => GRUPPENAUFGABEN.find((g) => g.id === id);
 
 const ROLLEN_STANDARD = [
   "Steuer: tippt die Prompts",
@@ -54,11 +71,9 @@ const ROLLEN_STANDARD = [
   "Protokoll: notiert, was gewirkt hat, und postet ins Padlet",
 ];
 
-export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
+const GRUPPEN_BASIS: Gruppenaufgabe[] = [
   {
     id: "prompt-labor",
-    tag: 1,
-    wann: "nach Modul 3 (ACTA)",
     titel: "Prompt-Labor: Welcher Baustein wirkt?",
     ziel: "Ihr erlebt, welcher ACTA-Baustein eine Antwort am stärksten verbessert.",
     gruppe: "zu dritt",
@@ -85,9 +100,6 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
   },
   {
     id: "tool-vergleich",
-    optional: true,
-    tag: 1,
-    wann: "nach Modul 4 (Recherche)",
     titel: "Tool-Vergleich: Drei Assistenten, eine Frage",
     ziel: "Ihr findet heraus, welcher Assistent für welche Art Aufgabe am besten passt.",
     gruppe: "zu dritt, jede Person ein Tool",
@@ -112,8 +124,6 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
   },
   {
     id: "eigener-anwendungsfall",
-    tag: 1,
-    wann: "Ende Tag 1",
     titel: "Mein Anwendungsfall",
     ziel: "Jede Person nimmt einen fertigen Prompt für eine echte Aufgabe aus dem eigenen Alltag mit.",
     gruppe: "zu zweit, abwechselnd",
@@ -121,7 +131,7 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
       { min: 5, text: "Jede Person nennt eine wiederkehrende Aufgabe, die Zeit kostet. Die andere fragt nach: Für wen? Wie oft? Was ist ein gutes Ergebnis?" },
       { min: 10, text: "ACTA-Prompt für Person A bauen und testen. Person B prüft das Ergebnis." },
       { min: 10, text: "Rollen tauschen." },
-      { min: 5, text: "Prompts so umbauen, dass Platzhalter wie {Datum} wiederverwendbar sind. In der Werkstatt als Vorlage speichern." },
+      { min: 5, text: "Prompts so umbauen, dass Platzhalter wie {Datum} wiederverwendbar sind. Als Vorlage speichern, etwa in einem Projekt oder einer Notiz." },
     ],
     startPrompt: "Du bist {Rolle}. Hintergrund: {für wen, worum geht es}. Aufgabe: {was soll entstehen}. Ausgabe: {Format, Länge, Ton}. Frag zuerst nach, falls etwas fehlt.",
     pruefen: [
@@ -130,16 +140,13 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
       "Würde der Prompt nächste Woche noch funktionieren?",
     ],
     varianten: {
-      einsteiger: "Mit einer Vorlage aus der Werkstatt starten und nur anpassen.",
+      einsteiger: "Mit einer Prompt-Vorlage aus der App starten und nur anpassen.",
       fortgeschritten: "Den Prompt gleich als eigene Anweisung oder Projekt einrichten.",
     },
     padlet: "Aufgabe · Prompt mit Platzhaltern · geschätzte Zeitersparnis",
   },
   {
     id: "steuern-duell",
-    optional: true,
-    tag: 2,
-    wann: "nach Modul 10 (Steuern)",
     titel: "Steuern-Duell: Regelkatalog gegen klares Ziel",
     ziel: "Ihr prüft selbst, ob viele Regeln oder ein klares Ziel das bessere Ergebnis bringen.",
     gruppe: "zwei Teams à zwei",
@@ -156,8 +163,6 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
   },
   {
     id: "lernvideo",
-    tag: 2,
-    wann: "Mini-Projekt, Nachmittag",
     station: "mini-projekte",
     titel: "Mini-Projekt: Lernvideo aus eigenen Quellen",
     ziel: "Ihr macht aus Unterlagen ein verständliches Erklärvideo oder einen Podcast und prüft es gegen die Quellen.",
@@ -184,8 +189,6 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
   },
   {
     id: "praesentation",
-    tag: 2,
-    wann: "Mini-Projekt, Nachmittag",
     station: "mini-projekte",
     titel: "Mini-Projekt: Präsentation oder Website",
     ziel: "Ihr recherchiert ein Thema, lasst Folien oder eine Seite bauen und prüft jede Zahl.",
@@ -206,8 +209,6 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
   },
   {
     id: "agenten-aufgabe",
-    tag: 2,
-    wann: "Mini-Projekt, Nachmittag",
     station: "mini-projekte",
     titel: "Mini-Projekt: Eine Aufgabe delegieren",
     ziel: "Ihr gebt eine echte Aufgabe an einen Agenten ab und bewertet das Ergebnis gegen eure eigenen Abnahmekriterien.",
@@ -227,3 +228,6 @@ export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [
     hinweis: "Keinen Zugriff auf private Mails, Kalender oder Konten freigeben.",
   },
 ];
+
+/** Alle Gruppenaufgaben aller Kurse; welche an welchem Tag dran ist, sagt tage.ts des Kurses. */
+export const GRUPPENAUFGABEN: Gruppenaufgabe[] = [...GRUPPEN_BASIS, ...GRUPPENAUFGABEN_ERWEITERT];

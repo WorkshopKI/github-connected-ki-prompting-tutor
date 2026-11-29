@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FOLIEN_ANZAHL, folie, weiter as vor, zurueck as rueck } from "@/data/kurs/folien";
-import { linkFuerFolie } from "@/data/kurs/fahrplan";
+import { useKurs } from "@/contexts/KursContext";
 import { aufBefehl, setzeStand, useKursLive, type Befehl } from "@/lib/kursLive";
 
 export interface Praesentation {
@@ -34,38 +33,43 @@ export function allgemeinerBefehl(b: Befehl): boolean {
 }
 
 /**
- * Steuerung des Präsentationsmodus: Tastatur, Presenter-Fernbedienung, Klick und Leitstand.
+ * Steuerung des Präsentationsmodus: Tastatur, Presenter-Fernbedienung, Klick und (mit Leitstand) Leitstand.
  * Ein „Weiter“ blendet zuerst den nächsten Aufbauschritt ein, danach kommt die nächste Folie.
+ * Folien und Fahrplan kommen aus dem offenen Kurs.
  */
 export function usePraesentation(aktiv: boolean): Praesentation {
+  const { fs, fp } = useKurs();
   const { stand } = useKursLive();
   const navigate = useNavigate();
   const nr = stand?.folie ?? 1;
-  const schritt = Math.min(stand?.schritt ?? 0, (folie(nr)?.schritte ?? 1) - 1);
+  const schritt = Math.min(stand?.schritt ?? 0, (fs.folie(nr)?.schritte ?? 1) - 1);
   const dunkel = !!stand?.dunkel;
   const [eingabe, setEingabe] = useState("");
   const [hilfe, setHilfe] = useState(false);
   const pos = useRef({ nr, schritt });
   pos.current = { nr, schritt };
 
-  const gehe = useCallback((n: number, s = 0) => {
-    const z = Math.min(FOLIEN_ANZAHL, Math.max(1, n));
-    setzeStand({ folie: z, schritt: Math.min(s, (folie(z)?.schritte ?? 1) - 1), modus: "folie", pfad: undefined, dunkel: false });
-  }, []);
+  const gehe = useCallback(
+    (n: number, s = 0) => {
+      const z = Math.min(fs.anzahl, Math.max(1, n));
+      setzeStand({ folie: z, schritt: Math.min(s, (fs.folie(z)?.schritte ?? 1) - 1), modus: "folie", pfad: undefined, dunkel: false });
+    },
+    [fs],
+  );
   const weiter = useCallback(() => {
-    const p = vor(pos.current.nr, pos.current.schritt);
+    const p = fs.weiter(pos.current.nr, pos.current.schritt);
     gehe(p.nr, p.schritt);
-  }, [gehe]);
+  }, [fs, gehe]);
   const zurueck = useCallback(() => {
-    const p = rueck(pos.current.nr, pos.current.schritt);
+    const p = fs.zurueck(pos.current.nr, pos.current.schritt);
     gehe(p.nr, p.schritt);
-  }, [gehe]);
+  }, [fs, gehe]);
   const appOeffnen = useCallback(() => {
-    const pfad = linkFuerFolie(pos.current.nr);
+    const pfad = fp.linkFuerFolie(pos.current.nr);
     if (!pfad) return;
     setzeStand({ modus: "app", pfad });
     navigate(pfad);
-  }, [navigate]);
+  }, [fp, navigate]);
 
   // Befehle aus dem Leitstand
   useEffect(() => {
@@ -97,7 +101,7 @@ export function usePraesentation(aktiv: boolean): Praesentation {
       const keys: Record<string, () => void> = {
         ArrowRight: weiter, ArrowDown: weiter, PageDown: weiter, " ": weiter, Enter: weiter, n: weiter,
         ArrowLeft: zurueck, ArrowUp: zurueck, PageUp: zurueck, Backspace: zurueck, p: zurueck,
-        Home: () => gehe(1), End: () => gehe(FOLIEN_ANZAHL, 99),
+        Home: () => gehe(1), End: () => gehe(fs.anzahl, 99),
         b: () => setzeStand({ dunkel: !dunkel }), ".": () => setzeStand({ dunkel: !dunkel }),
         f: vollbildUmschalten, l: appOeffnen, a: appOeffnen,
         "?": () => setHilfe((x) => !x), h: () => setHilfe((x) => !x),
@@ -111,7 +115,7 @@ export function usePraesentation(aktiv: boolean): Praesentation {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [aktiv, eingabe, dunkel, weiter, zurueck, gehe, appOeffnen]);
+  }, [aktiv, eingabe, dunkel, weiter, zurueck, gehe, appOeffnen, fs]);
 
   const schwarz = () => setzeStand({ dunkel: !dunkel });
   return { nr, schritt, dunkel, eingabe, hilfe, weiter, zurueck, gehe, appOeffnen, schwarz, setHilfe, vollbild: vollbildUmschalten };

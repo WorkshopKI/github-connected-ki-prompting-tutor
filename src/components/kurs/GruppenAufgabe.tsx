@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Copy, Info, Lightbulb, ListChecks, Users } from "lucide-react";
 import { PromptKompakt } from "@/components/kurs/PromptKompakt";
-import { ROUTES } from "@/lib/constants";
+import { useKurs } from "@/contexts/KursContext";
 import type { Gruppenaufgabe } from "@/data/kurs/gruppenarbeit";
 import { inspirationFuer } from "@/data/kurs/gruppenInspiration";
 
@@ -32,6 +32,7 @@ function StartPrompt({ text }: { text: string }) {
 
 /** Prompt-Inspiration direkt unter der Übung, damit niemand in die Prompt-Vorlagen springen muss. */
 function Inspiration({ id }: { id: string }) {
+  const { kursPfad } = useKurs();
   const liste = inspirationFuer(id);
   if (!liste.length) return null;
   return (
@@ -40,7 +41,7 @@ function Inspiration({ id }: { id: string }) {
         <h3 id={`insp-${id}`} className="inline-flex items-center gap-1.5 text-sm font-semibold">
           <Lightbulb className="h-4 w-4 text-brand-ink" strokeWidth={1.75} /> Prompt-Inspiration
         </h3>
-        <Link to={ROUTES.KURS_VORLAGEN} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline">
+        <Link to={kursPfad("vorlagen")} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline">
           Alle Prompt-Vorlagen <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
         </Link>
       </div>
@@ -55,6 +56,7 @@ function Inspiration({ id }: { id: string }) {
 
 /** Inhalt einer Gruppenübung: Ablauf, Startprompt, Rollen, Prüfen, Padlet, dann Prompt-Inspiration. */
 export function GruppenAufgabe({ g }: { g: Gruppenaufgabe }) {
+  const { kurs } = useKurs();
   let t = 0;
   return (
     <div className="grid gap-5">
@@ -95,7 +97,7 @@ export function GruppenAufgabe({ g }: { g: Gruppenaufgabe }) {
             <ul className="ml-4 list-disc space-y-1 text-sm text-muted-foreground">{g.pruefen.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
           <div className="rounded-md bg-brand-soft p-3 text-sm text-brand-soft-ink">
-            <div className="font-semibold">Ins Padlet</div>
+            <div className="font-semibold">{kurs.padlet ? "Ins Padlet" : "Ergebnis festhalten"}</div>
             {g.padlet}
           </div>
           {g.tools && (

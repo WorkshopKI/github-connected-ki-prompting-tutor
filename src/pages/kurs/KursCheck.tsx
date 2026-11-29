@@ -1,25 +1,27 @@
 import { useState } from "react";
 import { KursLayout } from "@/components/kurs/KursLayout";
 import { PageHeader } from "@/components/PageHeader";
-import { WISSENSCHECK } from "@/data/kurs/wissenscheck";
+import type { CheckFrage } from "@/data/kurs/wissenscheck";
+import { useKurs } from "@/contexts/KursContext";
 import { LS_KEYS } from "@/lib/constants";
 import { loadFromStorage, saveToStorage } from "@/lib/storage";
 import { Check, X } from "lucide-react";
 
 type Bestwerte = Record<string, number>;
 
-function Check1Tag({ tag }: { tag: 1 | 2 }) {
-  const fragen = WISSENSCHECK[tag];
+function Check1Tag({ tag, fragen }: { tag: number; fragen: CheckFrage[] }) {
+  const { kursSchluessel } = useKurs();
+  const key = kursSchluessel(LS_KEYS.KURS_CHECK);
   const [wahl, setWahl] = useState<(number | null)[]>(fragen.map(() => null));
   const [fertig, setFertig] = useState(false);
-  const [best, setBest] = useState<Bestwerte>(() => loadFromStorage<Bestwerte>(LS_KEYS.KURS_CHECK, {}));
+  const [best, setBest] = useState<Bestwerte>(() => loadFromStorage<Bestwerte>(key, {}));
   const punkte = fragen.filter((f, i) => wahl[i] === f.richtig).length;
 
   const auswerten = () => {
     setFertig(true);
     const neu = { ...best, [`tag${tag}`]: Math.max(best[`tag${tag}`] ?? 0, punkte) };
     setBest(neu);
-    saveToStorage(LS_KEYS.KURS_CHECK, neu);
+    saveToStorage(key, neu);
   };
 
   return (
@@ -72,6 +74,8 @@ function Check1Tag({ tag }: { tag: 1 | 2 }) {
 }
 
 export default function KursCheck() {
+  const { kurs } = useKurs();
+  const tage = kurs.tage.map((t) => t.tag).filter((t) => kurs.wissenscheck[t]?.length);
   return (
     <KursLayout>
       <PageHeader
@@ -80,8 +84,9 @@ export default function KursCheck() {
         title="Was ist hängen geblieben?"
         description="Sechs Fragen pro Kurstag. Dein Ergebnis bleibt nur in deinem Browser."
       />
-      <Check1Tag tag={1} />
-      <Check1Tag tag={2} />
+      {tage.map((t) => (
+        <Check1Tag key={t} tag={t} fragen={kurs.wissenscheck[t]} />
+      ))}
     </KursLayout>
   );
 }

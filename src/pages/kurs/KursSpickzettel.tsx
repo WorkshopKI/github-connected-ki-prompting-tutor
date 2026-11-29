@@ -1,5 +1,5 @@
-import { KURS_APP, KURS_PADLET } from "@/lib/constants";
 import { KursLayout } from "@/components/kurs/KursLayout";
+import { useKurs } from "@/contexts/KursContext";
 import { Printer } from "lucide-react";
 
 const ACTA = [
@@ -39,12 +39,13 @@ const Liste = ({ items }: { items: string[] }) => (
 );
 
 export default function KursSpickzettel() {
+  const { kurs } = useKurs();
   return (
     <KursLayout>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 print:mb-3">
         <div>
-          <div className="eyebrow mb-1">Spickzettel · KI-Kurs</div>
-          <h1 className="page-title print:text-3xl">Mit KI arbeiten auf einer Seite</h1>
+          <div className="eyebrow mb-1">Spickzettel · KI-Kurs{kurs.zusatz ? ` ${kurs.zusatz}` : ""}</div>
+          <h1 className="page-title print:text-3xl">{kurs.zusatz ? "Generative KI" : "Mit KI arbeiten"} auf einer Seite</h1>
         </div>
         <button onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-semibold hover:bg-accent print:hidden">
           <Printer className="h-4 w-4" strokeWidth={1.75} /> Drucken oder als PDF speichern
@@ -76,7 +77,14 @@ export default function KursSpickzettel() {
           <p className="text-sm print:text-[13.5px]"><span className="font-semibold">Schnell</span> für Alltag, <span className="font-semibold">ausgewogen</span> für Beruf, <span className="font-semibold">stark</span> für Analysen und Agenten. Mit „schnell“ starten, bei Bedarf eine Stufe höher.</p>
         </Block>
         <Block titel="Weiter üben">
-          <p className="text-sm print:text-[13.5px]">Lern-App: <span className="whitespace-nowrap">{KURS_APP}</span> (Kurs, Übungen, Prompt-Vorlagen, „KI erklärt“) · Padlet: <span className="whitespace-nowrap">{KURS_PADLET}</span></p>
+          <p className="text-sm print:text-[13.5px]">
+            Lern-App: <span className="whitespace-nowrap">{kurs.app}</span> (Kurs, Übungen, Prompt-Vorlagen, „KI erklärt“)
+            {kurs.padlet && (
+              <>
+                {" "}· Padlet: <span className="whitespace-nowrap">{kurs.padlet}</span>
+              </>
+            )}
+          </p>
         </Block>
       </div>
       <p className="mt-4 text-xs text-ink-subtle print:mt-2">Stand November 2026 · keine Rechtsberatung</p>

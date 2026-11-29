@@ -1,0 +1,68 @@
+{
+  "_hinweis": "Fahrplan des 3-Tage-Kurses „Generative KI in Beruf und Alltag“: Blöcke und Stationen, eine Quelle für App und Folien (scripts/folien/folien.py --kurs intensiv). Welche Module und Gruppenaufgaben an welchem Tag dran sind, steht in tage.ts. Folienbereiche (\"folien\") kommen mit dem Foliensatz dazu (S6). Kein Live-Code, keine QR-Codes, keine Kurzlinks. Spec: docs/specs/2026-11-29-kurs-intensiv.md",
+  "stand": "29.11.2026",
+  "foliensatz": "",
+  "bloecke": [
+    { "id": "t1-b1", "tag": 1, "nr": 1, "titel": "Was ist generative KI?" },
+    { "id": "t1-b2", "tag": 1, "nr": 2, "titel": "Text-KI im Vergleich" },
+    { "id": "t1-b3", "tag": 1, "nr": 3, "titel": "Prompting Basics" },
+    { "id": "t1-b4", "tag": 1, "nr": 4, "titel": "Mini-Szenarien" },
+    { "id": "t2-b1", "tag": 2, "nr": 1, "titel": "Kreative Inhalte" },
+    { "id": "t2-b2", "tag": 2, "nr": 2, "titel": "Mein KI-Assistent" },
+    { "id": "t2-b3", "tag": 2, "nr": 3, "titel": "Tools kombinieren" },
+    { "id": "t2-b4", "tag": 2, "nr": 4, "titel": "Reflexion, Grenzen, Best Prompt" },
+    { "id": "t3-b1", "tag": 3, "nr": 1, "titel": "Agenten und Automatisierung" },
+    { "id": "t3-b2", "tag": 3, "nr": 2, "titel": "Projektphase I" },
+    { "id": "t3-b3", "tag": 3, "nr": 3, "titel": "Projektphase II und Präsentationen" },
+    { "id": "t3-b4", "tag": 3, "nr": 4, "titel": "Reflexion und Transfer" }
+  ],
+  "stationen": [
+    { "id": "start", "block": "t1-b1", "titel": "Begrüßung und Organisatorisches", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv" },
+    { "id": "konto", "block": "t1-b1", "titel": "Konto einrichten: Datenschutz, Sicherheit, Anweisungen", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/konto-einrichten" },
+    { "id": "grundlagen", "block": "t1-b1", "titel": "Was hinter ChatGPT & Co. steckt", "typ": "vortrag", "minuten": 45, "pfad": "/intensiv/wie-sprachmodelle-arbeiten" },
+
+    { "id": "recherche", "block": "t1-b2", "titel": "Websuche und Deep Research", "typ": "vortrag", "minuten": 30, "pfad": "/intensiv/recherche" },
+    { "id": "tool-vergleich", "block": "t1-b2", "titel": "Gruppe: Tool-Vergleich", "typ": "gruppe", "minuten": 60, "pfad": "/intensiv/gruppen#tool-vergleich" },
+
+    { "id": "acta", "block": "t1-b3", "titel": "Fragen mit der ACTA-Methode", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/fragen-mit-acta" },
+    { "id": "prompt-labor", "block": "t1-b3", "titel": "Gruppe: Prompt-Labor", "typ": "gruppe", "minuten": 35, "pfad": "/intensiv/gruppen#prompt-labor" },
+    { "id": "grenzen", "block": "t1-b3", "titel": "Grenzen, Datenschutz und Recht", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/grenzen-und-recht" },
+
+    { "id": "anwendungsfall", "block": "t1-b4", "titel": "Gruppe: Mein Anwendungsfall", "typ": "gruppe", "minuten": 70, "pfad": "/intensiv/gruppen#eigener-anwendungsfall" },
+    { "id": "check-1", "block": "t1-b4", "titel": "Wissenscheck Tag 1", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv/check" },
+
+    { "id": "bilder", "block": "t2-b1", "titel": "Bilder im Dialog erstellen", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/bilder" },
+    { "id": "bilder-gezielt", "block": "t2-b1", "titel": "Bilder gezielt beschreiben", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/bilder-gezielt" },
+    { "id": "video", "block": "t2-b1", "titel": "Video aus Text und Bild", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/video" },
+    { "id": "musik-und-stimme", "block": "t2-b1", "titel": "Musik und Stimme", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/musik-und-stimme" },
+
+    { "id": "gestalten", "block": "t2-b2", "titel": "Kontext gestalten", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/gestalten" },
+    { "id": "ki-assistent", "block": "t2-b2", "titel": "Gruppe: Mein KI-Assistent", "typ": "gruppe", "minuten": 50, "pfad": "/intensiv/gruppen#ki-assistent" },
+    { "id": "artefakte", "block": "t2-b2", "titel": "Artefakte: vom Chat zum fertigen Ergebnis", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/artefakte", "optional": true },
+
+    { "id": "tools-kombinieren", "block": "t2-b3", "titel": "Gruppe: Tools kombinieren", "typ": "gruppe", "minuten": 90, "pfad": "/intensiv/gruppen#tools-kombinieren" },
+
+    { "id": "steuern", "block": "t2-b4", "titel": "Steuern: klares Ziel statt Regeln", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/steuern" },
+    { "id": "ergebnisse-bewerten", "block": "t2-b4", "titel": "Gruppe: Ergebnisse bewerten", "typ": "gruppe", "minuten": 35, "pfad": "/intensiv/gruppen#ergebnisse-bewerten" },
+    { "id": "best-prompt", "block": "t2-b4", "titel": "Best-Prompt-Kür im Padlet", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv" },
+    { "id": "check-2", "block": "t2-b4", "titel": "Wissenscheck Tag 2", "typ": "gespraech", "minuten": 15, "pfad": "/intensiv/check" },
+
+    { "id": "delegieren", "block": "t3-b1", "titel": "Delegieren an KI-Agenten", "typ": "demo", "minuten": 20, "pfad": "/intensiv/delegieren" },
+    { "id": "spezifizieren", "block": "t3-b1", "titel": "Spezifizieren: Aufträge für Agenten", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/spezifizieren" },
+    { "id": "mini-app", "block": "t3-b1", "titel": "Eine Mini-App bauen", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/mini-app" },
+    { "id": "automatisieren", "block": "t3-b1", "titel": "Abläufe automatisieren (Vorführung)", "typ": "demo", "minuten": 15, "pfad": "/intensiv/automatisieren", "optional": true },
+
+    { "id": "projekt", "block": "t3-b2", "titel": "Projekt-Steckbrief", "typ": "uebung", "minuten": 30, "pfad": "/intensiv/projekt" },
+    { "id": "agenten-aufgabe", "block": "t3-b2", "titel": "Gruppe: Agenten-Aufgabe", "typ": "gruppe", "minuten": 60, "pfad": "/intensiv/gruppen#agenten-aufgabe" },
+
+    { "id": "projektphase", "block": "t3-b3", "titel": "Gruppe: Projektphase und Vorstellung", "typ": "gruppe", "minuten": 90, "pfad": "/intensiv/gruppen#projektphase" },
+
+    { "id": "ki-im-betrieb", "block": "t3-b4", "titel": "KI im Betrieb einführen", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/ki-im-betrieb", "optional": true },
+    { "id": "transfer", "block": "t3-b4", "titel": "Meine nächsten 30 Tage", "typ": "uebung", "minuten": 30, "pfad": "/intensiv/transfer" },
+    { "id": "check-3", "block": "t3-b4", "titel": "Wissenscheck Tag 3", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv/check" },
+    { "id": "abschluss", "block": "t3-b4", "titel": "Feedback und Abschluss", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv" }
+  ],
+  "links": {},
+  "animationen": {},
+  "qr": []
+}

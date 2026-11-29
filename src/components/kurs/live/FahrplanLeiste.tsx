@@ -4,26 +4,16 @@ import { ArrowRight, History, MapPin, MonitorPlay } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { OptionalBadge } from "@/components/kurs/OptionalBadge";
 import { TabLink } from "@/components/kurs/TabLink";
-import {
-  BLOECKE,
-  TYP_LABEL,
-  blockById,
-  folienLabel,
-  naechsteStation,
-  stationById,
-  stationFuerPfad,
-  stationKurztitel,
-  themaLabel,
-  type Station,
-} from "@/data/kurs/fahrplan";
+import { TYP_LABEL, folienLabel, stationKurztitel, type Station } from "@/data/kurs/fahrplan";
 import { stationFuerGruppenAnker } from "@/data/kurs/gruppenarbeit";
+import { useKurs } from "@/contexts/KursContext";
 import { folienPfad, istFolienSeite, merkePosition, useZuletzt } from "@/lib/kursPosition";
-import { ROUTES } from "@/lib/constants";
 
 /** Blöcke des Tages als kleine Balken: erledigt, jetzt, noch offen. */
 function TagesBalken({ s }: { s: Station }) {
-  const b = blockById(s.block);
-  const tag = BLOECKE.filter((x) => x.tag === b.tag);
+  const { fp } = useKurs();
+  const b = fp.blockById(s.block);
+  const tag = fp.bloecke.filter((x) => x.tag === b.tag);
   return (
     <span className="inline-flex items-center gap-0.5" aria-hidden="true">
       {tag.map((x) => (
@@ -53,27 +43,28 @@ function Streifen({ children }: { children: ReactNode }) {
  * Ersetzt für Teilnehmende das Live-Band (Spec: docs/specs/2026-11-26-kurs-orientierung.md).
  */
 export function FahrplanLeiste() {
+  const { kurs, fp, kursPfad } = useKurs();
   const { pathname, hash } = useLocation();
   const zuletzt = useZuletzt();
   const station =
-    (pathname === ROUTES.KURS_GRUPPEN && hash ? stationFuerGruppenAnker(hash) : undefined) ?? stationFuerPfad(pathname, hash, zuletzt?.station);
+    (pathname === kursPfad("gruppen") && hash ? stationFuerGruppenAnker(fp, kurs, hash) : undefined) ?? fp.stationFuerPfad(pathname, hash, zuletzt?.station);
 
   useEffect(() => {
-    if (station && !istFolienSeite(pathname)) merkePosition(station.id);
-  }, [station, pathname]);
+    if (station && !istFolienSeite(kurs, pathname)) merkePosition(kurs, station.id);
+  }, [kurs, station, pathname]);
 
   // Der Folien-Tab zeigt seine Lage selbst; die Startseite ist die Übersicht.
-  if (istFolienSeite(pathname) || pathname.replace(/\/$/, "") === ROUTES.KURS) return null;
+  if (istFolienSeite(kurs, pathname) || pathname.replace(/\/$/, "") === kursPfad()) return null;
 
   if (!station) {
-    const z = stationById(zuletzt?.station);
+    const z = fp.stationById(zuletzt?.station);
     if (!z) return null;
     return (
       <Streifen>
         <nav aria-label="Zuletzt im Kurs" className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <History className="h-4 w-4 text-ink-subtle" strokeWidth={1.75} />
           <span className="text-muted-foreground">Zuletzt im Kurs:</span>
-          <span className="font-semibold">{themaLabel(z)}</span>
+          <span className="font-semibold">{fp.themaLabel(z)}</span>
           <span className="text-muted-foreground">· {TYP_LABEL[z.typ]}: {stationKurztitel(z)}</span>
           <Link to={z.pfad} className="ml-auto inline-flex items-center gap-1 font-semibold text-brand-ink hover:underline">
             Zurück dorthin <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -83,14 +74,14 @@ export function FahrplanLeiste() {
     );
   }
 
-  const naechste = naechsteStation(station);
+  const naechste = fp.naechsteStation(station);
   return (
     <Streifen>
       <nav aria-label="Du bist hier" className="grid gap-x-4 gap-y-1 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-1.5 font-semibold">
             <MapPin className="h-4 w-4 shrink-0 text-brand-ink" strokeWidth={1.75} />
-            {themaLabel(station)}
+            {fp.themaLabel(station)}
           </span>
           <TagesBalken s={station} />
           <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5">
@@ -100,14 +91,16 @@ export function FahrplanLeiste() {
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <TabLink
-            to={folienPfad(station.folien[0])}
-            tab="folien"
-            title="Im Folien-Tab öffnen"
-            className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
-          >
-            <MonitorPlay className="h-4 w-4" strokeWidth={1.75} /> {folienLabel(station)}
-          </TabLink>
+          {station.folien && (
+            <TabLink
+              to={folienPfad(kurs, station.folien[0])}
+              tab="folien"
+              title="Im Folien-Tab öffnen"
+              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+            >
+              <MonitorPlay className="h-4 w-4" strokeWidth={1.75} /> {folienLabel(station)}
+            </TabLink>
+          )}
           {naechste && (
             <Link to={naechste.pfad} className="inline-flex items-center gap-1 font-semibold text-brand-ink hover:underline">
               Als Nächstes: {stationKurztitel(naechste)}

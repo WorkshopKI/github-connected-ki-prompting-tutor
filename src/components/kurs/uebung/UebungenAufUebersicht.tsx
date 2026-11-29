@@ -1,7 +1,9 @@
 import { CheckCircle2, ChevronDown, GraduationCap } from "lucide-react";
 import { UebungsListe } from "./UebungsListe";
 import { useErledigt } from "./useErledigt";
-import { KURS_UEBUNGEN, uebungenFuer } from "@/data/kurs/uebungen";
+import { uebungenFuer } from "@/data/kurs/uebungen";
+import { uebungenImKurs } from "@/data/kurs/kursInhalt";
+import { useKurs } from "@/contexts/KursContext";
 import { cn } from "@/lib/utils";
 
 /**
@@ -46,20 +48,21 @@ export function UebungsPanel({ modulId, id }: { modulId: string; id: string }) {
   );
 }
 
-/** Gesamtstand aller Kurs-Übungen als Balken. */
+/** Gesamtstand der Übungen des offenen Kurses als Balken. */
 export function UebungsFortschritt({ className }: { className?: string }) {
   const { erledigt } = useErledigt();
-  const n = KURS_UEBUNGEN.filter((u) => erledigt.includes(u.id)).length;
+  const liste = uebungenImKurs(useKurs().kurs);
+  const n = liste.filter((u) => erledigt.includes(u.id)).length;
   return (
     <div className={cn("min-w-[12rem]", className)}>
       <div className="mb-1 flex justify-between gap-3 text-sm">
         <span className="font-semibold">Übungen erledigt</span>
         <span className="tabular-nums text-muted-foreground">
-          {n} von {KURS_UEBUNGEN.length}
+          {n} von {liste.length}
         </span>
       </div>
       <div className="h-2 overflow-hidden rounded bg-muted">
-        <div className="h-full bg-success transition-all" style={{ width: `${(n / KURS_UEBUNGEN.length) * 100}%` }} />
+        <div className="h-full bg-success transition-all" style={{ width: `${(n / liste.length) * 100}%` }} />
       </div>
     </div>
   );

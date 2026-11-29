@@ -1,9 +1,13 @@
-/* ── Kurs-Lernpfad ──
- * Zwei Tage entlang der vier Disziplinen: Fragen → Gestalten → Steuern → Spezifizieren.
+/* ── Kurs-Module ──
+ * Lernbausteine entlang der vier Disziplinen: Fragen → Gestalten → Steuern → Spezifizieren.
+ * Module gehören zu keinem bestimmten Kurs: Welcher Tag und ob optional, legt tage.ts des Kurses fest.
+ * Texte deshalb ohne „Tag 1“ & Co.; Links kursneutral als „/kurs/…“ (siehe `kursPfad`).
  * Inhalte zusammengeführt aus prompting-tutor.kilab.org, prompt-tutor.kilab.org,
  * miniprojekte.lovable.app und den Kursfolien v22. Stand: 23.11.2026.
- * `optional`: kann bei Zeitmangel entfallen (Hinweis, was dann geschieht). Gleiches Feld in fahrplan.json.
+ * Neue Module des 3-Tage-Kurses: lernpfadErweitert.ts.
  */
+import type { ModulId } from "./ids";
+import { KURS_MODULE_ERWEITERT } from "./lernpfadErweitert";
 
 export type Disziplin = "verstehen" | "fragen" | "gestalten" | "steuern" | "spezifizieren" | "anwenden";
 
@@ -14,8 +18,7 @@ export interface KursPrompt {
 }
 
 export interface KursModul {
-  id: string;
-  tag: 1 | 2;
+  id: ModulId;
   disziplin: Disziplin;
   titel: string;
   dauer: string;
@@ -24,11 +27,14 @@ export interface KursModul {
   erklaert?: string[];
   prompts?: KursPrompt[];
   vergleich?: { vorher: string; nachher: string; warum: string };
+  /** Übung außerhalb der Modulseite; Links außerhalb des Kurses (Werkstatt, Lernpfad) nur in Kursen mit `werkstatt`. */
   uebung?: { aufgabe: string; link?: string; linkLabel?: string };
   /** Weiterführende Seiten im Kursbereich. */
   mehr?: { label: string; link: string }[];
-  /** Bei Zeitmangel verzichtbar; der Text sagt, was dann passiert (z. B. „zu Hause nachholen“). */
-  optional?: string;
+  /** Was passiert, wenn das Modul entfällt (z. B. „zu Hause nachholen“). Ob es optional ist, sagt tage.ts des Kurses. */
+  optionalHinweis?: string;
+  /** Eigener Baustein auf der Modulseite (Baukasten, Steckbrief). */
+  werkzeug?: "bild-prompt" | "steckbrief" | "transfer";
   /** Checkliste mit Klickpfaden für Claude und ChatGPT (Lektion „Konto einrichten“). */
   einstellungen?: Einstellung[];
   /** Ablauf einer Übung in Schritten. */
@@ -53,11 +59,10 @@ export const DISZIPLIN_LABEL: Record<Disziplin, string> = {
   anwenden: "Anwenden",
 };
 
-export const KURS_MODULE: KursModul[] = [
-  // ───────────── Tag 1 ─────────────
+const MODULE_BASIS: KursModul[] = [
+  // ───────────── im 2-Tage-Kurs Tag 1 ─────────────
   {
     id: "konto-einrichten",
-    tag: 1,
     disziplin: "anwenden",
     titel: "Konto einrichten: Datenschutz, Sicherheit, Anweisungen",
     dauer: "15 Min",
@@ -65,7 +70,7 @@ export const KURS_MODULE: KursModul[] = [
     kernpunkte: [
       "Claude und ChatGPT verwenden Chats aus privaten Konten standardmäßig zum Training. Du kannst das in den Einstellungen ausschalten; neue Chats sind dann ausgenommen.",
       "Ein gut gesichertes Konto schützt deine Chats: Passkey oder Zwei-Faktor-Anmeldung, unbekannte Geräte abmelden.",
-      "Eigene Anweisungen gelten für alle Chats und sparen Wiederholungen. Halte sie kurz; an Tag 2 vertiefen wir das.",
+      "Eigene Anweisungen gelten für alle Chats und sparen Wiederholungen. Halte sie kurz; im Modul „Kontext gestalten“ vertiefen wir das.",
       "Das Gedächtnis merkt sich Dinge über dich. Sieh ab und zu nach, was gespeichert ist, und lösche Falsches.",
       "Für einmalige, heikle Fragen gibt es einen Chat ohne Verlauf und Gedächtnis: temporärer Chat (ChatGPT) bzw. Inkognito-Chat (Claude).",
     ],
@@ -119,7 +124,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "wie-sprachmodelle-arbeiten",
-    tag: 1,
     disziplin: "verstehen",
     titel: "Wie ein Sprachmodell arbeitet",
     dauer: "45 Min",
@@ -135,7 +139,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "fragen-mit-acta",
-    tag: 1,
     disziplin: "fragen",
     titel: "Fragen mit der ACTA-Methode",
     dauer: "60 Min",
@@ -163,7 +166,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "recherche",
-    tag: 1,
     disziplin: "fragen",
     titel: "Websuche und Deep Research",
     dauer: "45 Min",
@@ -185,7 +187,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "grenzen-und-recht",
-    tag: 1,
     disziplin: "verstehen",
     titel: "Grenzen, Datenschutz und Recht",
     dauer: "45 Min",
@@ -202,8 +203,7 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "sprechen-und-sehen",
-    tag: 1,
-    optional: "Bei Zeitmangel kurz vorführen und zu Hause ausprobieren.",
+    optionalHinweis: "Bei Zeitmangel kurz vorführen und zu Hause ausprobieren.",
     disziplin: "fragen",
     titel: "Sprechen, Fotos, Kamera",
     dauer: "30 Min",
@@ -222,7 +222,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "bilder",
-    tag: 1,
     disziplin: "fragen",
     titel: "Bilder im Dialog erstellen",
     dauer: "45 Min",
@@ -241,10 +240,9 @@ export const KURS_MODULE: KursModul[] = [
     ],
   },
 
-  // ───────────── Tag 2 ─────────────
+  // ───────────── im 2-Tage-Kurs Tag 2 ─────────────
   {
     id: "gestalten",
-    tag: 2,
     disziplin: "gestalten",
     titel: "Kontext gestalten: Projekte, Anweisungen, Skills",
     dauer: "60 Min",
@@ -264,7 +262,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "artefakte",
-    tag: 2,
     disziplin: "gestalten",
     titel: "Artefakte: vom Chat zum fertigen Ergebnis",
     dauer: "35 Min",
@@ -283,7 +280,7 @@ export const KURS_MODULE: KursModul[] = [
       { titel: "Nur eine Stelle ändern", text: "Ändere nur den markierten Abschnitt: kürzer und ohne Fachbegriffe. Alles andere bleibt genau so." },
     ],
     schritte: [
-      "Wähle: Infoblatt, fünf Folien oder Tabelle zu deinem Anwendungsfall von Tag 1.",
+      "Wähle: Infoblatt, fünf Folien oder Tabelle zu deinem Anwendungsfall aus der Gruppenarbeit.",
       "Lass es als Artefakt (Claude) oder im Canvas bzw. als Datei (ChatGPT) erstellen. Nenne Zielgruppe und Umfang.",
       "Ändere zwei Stellen gezielt: markieren und sagen, was anders sein soll.",
       "Exportiere (PDF, PowerPoint, Word) oder erzeuge einen Link zum Teilen.",
@@ -294,7 +291,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "steuern",
-    tag: 2,
     disziplin: "steuern",
     titel: "Steuern: weniger Regeln, klares Ziel",
     dauer: "45 Min",
@@ -316,7 +312,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "delegieren",
-    tag: 2,
     disziplin: "spezifizieren",
     titel: "Delegieren an KI-Agenten",
     dauer: "60 Min",
@@ -335,7 +330,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "spezifizieren",
-    tag: 2,
     disziplin: "spezifizieren",
     titel: "Spezifizieren: große Aufgaben zerlegen",
     dauer: "45 Min",
@@ -350,8 +344,7 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "ki-im-betrieb",
-    tag: 2,
-    optional: "Vor allem für Teilnehmende aus Betrieben und Verwaltung; sonst überspringen.",
+    optionalHinweis: "Vor allem für Teilnehmende aus Betrieben und Verwaltung; sonst überspringen.",
     disziplin: "anwenden",
     titel: "KI im Betrieb einführen",
     dauer: "30 Min",
@@ -371,7 +364,6 @@ export const KURS_MODULE: KursModul[] = [
   },
   {
     id: "mini-projekte",
-    tag: 2,
     disziplin: "anwenden",
     titel: "Mini-Projekte in Gruppen",
     dauer: "90 Min",
@@ -384,5 +376,8 @@ export const KURS_MODULE: KursModul[] = [
     uebung: { aufgabe: "Projekt auswählen und loslegen.", link: "/kurs/gruppen", linkLabel: "Gruppenarbeit öffnen" },
   },
 ];
+
+/** Alle Module aller Kurse; Reihenfolge und Tag je Kurs: `moduleImKurs` (kursInhalt.ts). */
+export const KURS_MODULE: KursModul[] = [...MODULE_BASIS, ...KURS_MODULE_ERWEITERT];
 
 export const modulById = (id: string) => KURS_MODULE.find((m) => m.id === id);

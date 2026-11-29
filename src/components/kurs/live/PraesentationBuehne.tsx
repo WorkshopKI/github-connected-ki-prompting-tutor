@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight, ExternalLink, HelpCircle, Maximize, Square, X } from "lucide-react";
 import { FolieBild, useVorladen } from "@/components/kurs/live/FolieBild";
-import { FOLIEN_ANZAHL, folie } from "@/data/kurs/folien";
-import { STATIONEN, stationFuerFolie, stationIndex } from "@/data/kurs/fahrplan";
+import { useKurs } from "@/contexts/KursContext";
 import { useKursLive } from "@/lib/kursLive";
 import type { Praesentation } from "@/hooks/usePraesentation";
 
@@ -23,10 +22,11 @@ interface Props {
 /** Vollbild-Bühne am Beamer: Folienbild, Ansage, dezente Bedienleiste. */
 export function PraesentationBuehne({ p, onEnde }: Props) {
   const live = useKursLive();
+  const { fs, fp } = useKurs();
   const { nr, schritt } = p;
-  const f = folie(nr);
-  const station = stationFuerFolie(nr);
-  const fortschritt = ((stationIndex(station) + 1) / STATIONEN.length) * 100;
+  const f = fs.folie(nr);
+  const station = fp.stationFuerFolie(nr);
+  const fortschritt = ((fp.stationIndex(station) + 1) / fp.stationen.length) * 100;
   useVorladen(nr, schritt, 3);
 
   return (
@@ -56,7 +56,7 @@ export function PraesentationBuehne({ p, onEnde }: Props) {
         <div className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-sm opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
           <IconKnopf label="Zurück" onClick={p.zurueck}><ChevronLeft className="h-4 w-4" /></IconKnopf>
           <span className="px-2 tabular-nums">
-            {nr}/{FOLIEN_ANZAHL}
+            {nr}/{fs.anzahl}
             {(f?.schritte ?? 1) > 1 && <span className="text-muted-foreground"> · {schritt + 1}/{f!.schritte}</span>}
           </span>
           <IconKnopf label="Weiter" onClick={p.weiter}><ChevronRight className="h-4 w-4" /></IconKnopf>

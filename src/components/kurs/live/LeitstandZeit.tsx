@@ -4,7 +4,8 @@ import { cn } from "@/lib/utils";
 import { OptionalBadge } from "@/components/kurs/OptionalBadge";
 import { BADGE_COLORS, LS_KEYS } from "@/lib/constants";
 import { loadFromStorage, saveToStorage } from "@/lib/storage";
-import { TYP_LABEL, blockById, blockLabel, geplanterStart, naechsteStation, stationFuerFolie } from "@/data/kurs/fahrplan";
+import { TYP_LABEL } from "@/data/kurs/fahrplan";
+import { useKurs } from "@/contexts/KursContext";
 import type { LiveStand } from "@/lib/kursLive";
 
 /** Einstellungen des Leitstands je Gerät: Kursbeginn je Tag, Pausen des heutigen Tages. */
@@ -34,6 +35,7 @@ const uhr = (d: Date) => d.toLocaleTimeString("de-DE", { hour: "2-digit", minute
 
 /** Zeit je Station (Soll/Ist) und Lage im Tagesplan. */
 export function LeitstandZeit({ stand }: { stand: LiveStand | null }) {
+  const { blockById, blockLabel, geplanterStart, naechsteStation, stationFuerFolie } = useKurs().fp;
   const [jetzt, setJetzt] = useState(Date.now());
   const [einst, setEinst] = useState(ladeEinstellungen);
   useEffect(() => {
