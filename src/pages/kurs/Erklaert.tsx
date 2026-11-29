@@ -16,9 +16,9 @@ import { ArrowLeft, ArrowRight, MonitorPlay } from "lucide-react";
 export function ErklaertIndex() {
   const { kurs } = useKurs();
   return (
-    <KursLayout>
+    <KursLayout breit>
       <PageHeader
-        className="mb-8"
+        className="pb-5"
         eyebrow="Schritt für Schritt"
         title="KI erklärt"
         description="Kurze Animationen zum Mitklicken, geordnet nach den Lektionen des Kurses. Sie laufen ohne Anmeldung und ohne Verbindung zur KI; im Kurs steuert die Kursleitung sie mit den Pfeiltasten."

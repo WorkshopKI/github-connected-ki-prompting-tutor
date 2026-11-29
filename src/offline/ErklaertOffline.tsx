@@ -6,6 +6,7 @@ import { ErklaertNachLektion, lektionEyebrow } from "@/components/erklaert/Erkla
 import { erklaertBySlug } from "@/data/kurs/erklaert";
 import { imKurs } from "@/data/kurs/erklaertImKurs";
 import { KURSE, STANDARD_KURS } from "@/data/kurs/kurse";
+import { cn } from "@/lib/utils";
 
 /** Die Offline-Fassung gehört zum 2-Tage-Kurs (Folien-Nummern im Etikett). */
 const KURS = KURSE[STANDARD_KURS];
@@ -29,7 +30,7 @@ export default function ErklaertOffline() {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-[70rem] items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-4 px-4 py-3">
           <a href="#/" className="leading-tight">
             <KursLogo />
             <span className="mt-0.5 block text-xs text-muted-foreground">KI erklärt · Offline-Fassung</span>
@@ -37,7 +38,8 @@ export default function ErklaertOffline() {
           <span className="text-xs text-ink-subtle">Pfeiltasten oder Presenter zum Weiterschalten</span>
         </div>
       </header>
-      <main className="mx-auto max-w-[70rem] px-4 py-8">
+      {/* Übersicht breit wie in der App (KursLayout breit), Animationen bei 70rem */}
+      <main className={cn("mx-auto px-4 py-8", e && Komponente ? "max-w-[70rem]" : "max-w-[100rem]")}>
         {e && Komponente ? (
           <>
             <a href="#/" className="mb-4 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
@@ -51,7 +53,7 @@ export default function ErklaertOffline() {
         ) : (
           <>
             <PageHeader
-              className="mb-8"
+              className="pb-5"
               eyebrow="Schritt für Schritt"
               title="KI erklärt"
               description="Alle Animationen aus der Lern-App, geordnet nach den Lektionen des Kurses, auch ohne Internet. Diese Datei einfach im Browser öffnen."
