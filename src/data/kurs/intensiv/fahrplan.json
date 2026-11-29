@@ -1,7 +1,7 @@
 {
   "_hinweis": "Fahrplan des 3-Tage-Kurses „Generative KI in Beruf und Alltag“: Blöcke und Stationen, eine Quelle für App und Folien (scripts/folien/folien.py --kurs intensiv). Welche Module und Gruppenaufgaben an welchem Tag dran sind, steht in tage.ts. Folienbereiche (\"folien\") gehören zum Foliensatz unter \"foliensatz\". Kein Live-Code, keine QR-Codes, keine Kurzlinks. Spec: docs/specs/2026-11-29-kurs-intensiv.md",
   "stand": "29.11.2026",
-  "foliensatz": "KI Kurs 3 Tage Intensiv-v13",
+  "foliensatz": "KI Kurs 3 Tage Intensiv-v14",
   "bloecke": [
     { "id": "t1-b1", "tag": 1, "nr": 1, "titel": "Was ist generative KI?" },
     { "id": "t1-b2", "tag": 1, "nr": 2, "titel": "Text-KI im Vergleich" },
@@ -52,8 +52,8 @@
     { "id": "mini-app", "block": "t3-b1", "titel": "Eine Mini-App bauen", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/mini-app", "folien": [64, 65] },
     { "id": "automatisieren", "block": "t3-b1", "titel": "Abläufe automatisieren (Vorführung)", "typ": "demo", "minuten": 15, "pfad": "/intensiv/automatisieren", "optional": true, "folien": [66, 67] },
 
-    { "id": "projekt", "block": "t3-b2", "titel": "Projekt-Steckbrief", "typ": "uebung", "minuten": 30, "pfad": "/intensiv/projekt", "folien": [68, 69] },
-    { "id": "agenten-aufgabe", "block": "t3-b2", "titel": "Gruppe: Agenten-Aufgabe", "typ": "gruppe", "minuten": 60, "pfad": "/intensiv/gruppen#agenten-aufgabe", "folien": [70, 70] },
+    { "id": "projekt", "block": "t3-b2", "titel": "Projekt-Steckbrief", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/projekt", "folien": [68, 69] },
+    { "id": "agenten-aufgabe", "block": "t3-b2", "titel": "Gruppe: Agenten-Aufgabe", "typ": "gruppe", "minuten": 70, "pfad": "/intensiv/gruppen#agenten-aufgabe", "folien": [70, 70] },
 
     { "id": "projektphase", "block": "t3-b3", "titel": "Gruppe: Projektphase und Vorstellung", "typ": "gruppe", "minuten": 90, "pfad": "/intensiv/gruppen#projektphase", "folien": [71, 72] },
 

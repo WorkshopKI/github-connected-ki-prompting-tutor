@@ -1,6 +1,6 @@
 # Folienliste: 3-Tage-Kurs „Generative KI in Beruf und Alltag“
 
-Stand 29.11.2026. Der Foliensatz ist gebaut: **`KI Kurs 3 Tage Intensiv-v13.pptx`** im Materialordner `3 Tage KI Intensiv Kurs` (Spec `docs/specs/2026-11-29-kurs-intensiv.md`, §3.4, Q6 und Q12).
+Stand 29.11.2026. Der Foliensatz ist gebaut: **`KI Kurs 3 Tage Intensiv-v14.pptx`** im Materialordner `3 Tage KI Intensiv Kurs` (Spec `docs/specs/2026-11-29-kurs-intensiv.md`, §3.4, Q6 und Q12).
 
 - 77 Folien: 44 aus v33, 11 davon angepasst, und 33 neue Folien im Stil von v33, jeweils nach einer v33-Folie als Muster.
 - Die Folienbereiche je Station stehen als `"folien": [von, bis]` in `src/data/kurs/intensiv/fahrplan.json`, die Animationen als Foliennummern unter `animationen`.
@@ -8,14 +8,14 @@ Stand 29.11.2026. Der Foliensatz ist gebaut: **`KI Kurs 3 Tage Intensiv-v13.pptx
 - **v33** = `Kurs-ChatGPT-Einführung-und-Fortgeschrittene-Nov2026-v33.pptx` (2-Tage-Kurs). Aus v11 (`KI Kurs 3 Tage Intensiv-v11.pptx`) ist keine Folie übernommen.
 - Keine QR-Codes, keine Kurzlinks, kein Live-Code (Q13). Adresse der Lern-App: `prompting-studio.kilab.org/intensiv`.
 
-**Neu bauen und exportieren** (im Repo-Ordner, der Satz `v13` ist schon gebaut):
+**Neu bauen und exportieren** (im Repo-Ordner, der Satz `v14` ist schon gebaut):
 
 ```
-python scripts/folien/folien.py bauen  --kurs intensiv --ein <Satz ohne Aufbau>.pptx --aus "KI Kurs 3 Tage Intensiv-v13.pptx"
-python scripts/folien/folien.py export --kurs intensiv --pptx "KI Kurs 3 Tage Intensiv-v13.pptx"
+python scripts/folien/folien.py bauen  --kurs intensiv --ein <Satz ohne Aufbau>.pptx --aus "KI Kurs 3 Tage Intensiv-v14.pptx"
+python scripts/folien/folien.py export --kurs intensiv --pptx "KI Kurs 3 Tage Intensiv-v14.pptx"
 ```
 
-`bauen` setzt Fußzeile, Schrittleiste, Abschnitte je Block und den Aufbau. Kleine Korrekturen gehen direkt in v13. `export` braucht LibreOffice und Poppler (`pdftoppm`).
+`bauen` setzt Fußzeile, Schrittleiste, Abschnitte je Block und den Aufbau. Kleine Korrekturen gehen direkt in v14. `export` braucht LibreOffice und Poppler (`pdftoppm`).
 
 Wer Folien einfügt oder löscht, muss `folien` und `animationen` in `intensiv/fahrplan.json` und die Nummern in `aufbau-intensiv.json` nachziehen.
 
@@ -173,10 +173,8 @@ Wer Folien einfügt oder löscht, muss `folien` und `animationen` in `intensiv/f
 - **Nicht genutzt aus v33:** F4 (Kursablauf zwei Tage), F7 (Werkstatt), F31 (Bild hochladen), F37 und F49 (nur als Muster), F44 (Steuern-Duell), F50 (Rollen der 2-Tage-Projekte).
 - **Animationen:** `diffusion` liegt jetzt auf Folie 35 (Station `bilder`, Tag 2), vorher vorläufig bei den Grundlagen.
 
-## Noch offen
-
-- **Agenten-Aufgabe 70 statt 60 Minuten:** Die Phasen in `gruppenarbeit.ts` ergeben 70 Minuten, die Station im 3-Tage-Fahrplan hat 60. Folie 70 zeigt wie die Gruppenseite 70.
-- **Folienbilder:** `public/folien/intensiv/` und `intensiv/folien.json` entstehen erst mit `export` (Kriterium 16).
+- **Projektphase I:** Steckbrief 20 Minuten, Agenten-Aufgabe 70 (so viel ergeben ihre Phasen); der Block bleibt bei 90.
+- **Folienbilder:** mit `export --renderer powerpoint` erzeugt (282 Bilder in `public/folien/intensiv/`).
 
 ## v11: was nicht übernommen wird
 
