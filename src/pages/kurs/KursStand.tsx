@@ -1,9 +1,13 @@
 import { KursLayout } from "@/components/kurs/KursLayout";
 import { PageHeader } from "@/components/PageHeader";
-import { MODELL_KLASSEN, TOOLS, NEUIGKEITEN, STAND_DATUM } from "@/data/kurs/stand";
-import { ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import { MODELL_KLASSEN, NEUIGKEITEN, STAND_DATUM } from "@/data/kurs/stand";
+import { TOOL_ATLAS, TOOL_STAND_DATUM } from "@/data/kurs/tools";
+import { useKurs } from "@/contexts/KursContext";
+import { ArrowRight, Wrench } from "lucide-react";
 
 export default function KursStand() {
+  const { kursPfad } = useKurs();
   return (
     <KursLayout>
       <PageHeader
@@ -30,19 +34,20 @@ export default function KursStand() {
       </section>
 
       <section className="mb-10">
-        <h2 className="mb-4 text-lg font-semibold">KI-Assistenten</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {TOOLS.map((t) => (
-            <a key={t.name} href={t.url} target="_blank" rel="noreferrer" className="group rounded-lg border border-border bg-card p-4 hover:border-input hover:shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="font-semibold">{t.name}</span>
-                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-brand-ink" />
-              </div>
-              <div className="mb-2 text-xs text-muted-foreground">{t.anbieter}</div>
-              <p className="text-sm">{t.kurz}</p>
-            </a>
-          ))}
-        </div>
+        <h2 className="mb-4 text-lg font-semibold">KI-Tools</h2>
+        <Link
+          to={kursPfad("tools")}
+          className="group flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 transition-colors duration-100 hover:bg-accent"
+        >
+          <Wrench className="h-5 w-5 shrink-0 text-brand-ink" strokeWidth={1.75} />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Tool-Atlas</span>
+            <span className="block text-sm text-muted-foreground">
+              {TOOL_ATLAS.length} Tools für Text, Bild, Video, Musik, Apps und Agenten: Gratis-Umfang, Konto, Sitz des Anbieters. Stand {TOOL_STAND_DATUM}.
+            </span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
+        </Link>
       </section>
 
       <section>

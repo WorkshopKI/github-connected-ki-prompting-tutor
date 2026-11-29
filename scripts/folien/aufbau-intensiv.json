@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Schrittweiser Aufbau je Folie für den 3-Tage-Kurs (folien.py --kurs intensiv). Format wie aufbau.json: Schlüssel = Foliennummer, 'titel' = Anfang des Folientitels zur Kontrolle, 'schritte'[0] ist beim Aufrufen sichtbar, jeder weitere Eintrag kommt mit einem Klick dazu. Selektoren: 'r:x0,y0,x1,y1' (Zoll), 'i:3,4' (Formindex), 'p:3:0-1' (Absätze). Leer = jede Folie erscheint auf einmal.",
+  "folien": {}
+}

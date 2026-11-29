@@ -4,12 +4,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { KopierKarte } from "@/components/kurs/KopierKarte";
 import { TECHNIKEN } from "@/data/kurs/vorlagen";
 import { ArrowLeft } from "lucide-react";
+import { useKurs } from "@/contexts/KursContext";
 
 export default function KursProfi() {
+  const { kursPfad } = useKurs();
   const gruppen = [...new Set(TECHNIKEN.map((t) => t.gruppe))];
   return (
     <KursLayout>
-      <Link to="/kurs/vorlagen" className="mb-6 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
+      <Link to={kursPfad("vorlagen")} className="mb-6 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="mr-1 h-4 w-4" strokeWidth={1.75} /> Prompt-Vorlagen
       </Link>
       <PageHeader

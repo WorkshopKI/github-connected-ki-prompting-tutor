@@ -3,11 +3,14 @@ import { Link, useParams } from "react-router-dom";
 import { KursLayout } from "@/components/kurs/KursLayout";
 import { UebungsListe } from "@/components/kurs/uebung/UebungsListe";
 import { uebungenFuer } from "@/data/kurs/uebungen";
+import { PageHeader } from "@/components/PageHeader";
+import { DISZIPLIN_LABEL } from "@/data/kurs/lernpfad";
+import { kursLink, moduleImKurs, modulImKurs } from "@/data/kurs/kursInhalt";
+import { erklaertBySlug } from "@/data/kurs/erklaert";
+import { useKurs } from "@/contexts/KursContext";
+import { DRUCK_WERKZEUGE, ModulWerkzeug } from "@/components/kurs/ModulWerkzeug";
 
 const istKurs = (link?: string) => !!link && (link.startsWith("/kurs") || link.startsWith("/erklaert"));
-import { PageHeader } from "@/components/PageHeader";
-import { KURS_MODULE, DISZIPLIN_LABEL, modulById } from "@/data/kurs/lernpfad";
-import { erklaertBySlug } from "@/data/kurs/erklaert";
 import { ArrowLeft, ArrowRight, Check, Copy, PlayCircle } from "lucide-react";
 import { OptionalBadge } from "@/components/kurs/OptionalBadge";
 import { EinstellungenCheckliste } from "@/components/kurs/EinstellungenCheckliste";
@@ -38,39 +41,51 @@ function PromptKarte({ titel, text, hinweis }: { titel: string; text: string; hi
 }
 
 export default function KursModulPage() {
+  const { kurs, kursPfad } = useKurs();
   const { id = "" } = useParams();
-  const m = modulById(id);
-  if (!m) {
+  const x = modulImKurs(kurs, id);
+  if (!x) {
     return (
       <KursLayout>
-        <p>Dieses Modul gibt es nicht. <Link to="/kurs" className="text-brand-ink underline">Zur Kursübersicht</Link></p>
+        <p>Dieses Modul gibt es in diesem Kurs nicht. <Link to={kursPfad()} className="text-brand-ink underline">Zur Kursübersicht</Link></p>
       </KursLayout>
     );
   }
-  const idx = KURS_MODULE.indexOf(m);
-  const vor = KURS_MODULE[idx - 1];
-  const nach = KURS_MODULE[idx + 1];
+  const { modul: m, nr, tag, optional } = x;
+  const alle = moduleImKurs(kurs);
+  const vor = alle[nr - 2]?.modul;
+  const nach = alle[nr]?.modul;
+  // Links aus den Moduldaten auf den Kurs umsetzen; was der Kurs nicht hat, entfällt.
+  const mehr = (m.mehr ?? []).flatMap((l) => {
+    const link = kursLink(kurs, l.link);
+    return link ? [{ ...l, link }] : [];
+  });
+  const uebungLink = m.uebung?.link ? kursLink(kurs, m.uebung.link) : undefined;
+  // Übung mit Link in die Organisations-App, den dieser Kurs nicht hat: Karte entfällt ganz.
+  const uebung = m.uebung && (!m.uebung.link || uebungLink) ? m.uebung : undefined;
+  // Steckbrief und Transferplan werden gedruckt: dann nur das Blatt, ohne den Rest der Modulseite.
+  const aus = m.werkzeug && DRUCK_WERKZEUGE.has(m.werkzeug) ? "print:hidden" : "";
 
   return (
     <KursLayout>
-      <Link to="/kurs" className="mb-6 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
+      <Link to={kursPfad()} className={`mb-6 inline-flex items-center text-sm text-muted-foreground hover:text-foreground ${aus}`}>
         <ArrowLeft className="mr-1 h-4 w-4" /> Kursübersicht
       </Link>
       <PageHeader
-        className="mb-8"
-        eyebrow={`Modul ${idx + 1} von ${KURS_MODULE.length} · Tag ${m.tag} · ${DISZIPLIN_LABEL[m.disziplin]} · ${m.dauer}`}
+        className={`mb-8 ${aus}`}
+        eyebrow={`Modul ${nr} von ${alle.length} · Tag ${tag} · ${DISZIPLIN_LABEL[m.disziplin]} · ${m.dauer}`}
         title={m.titel}
         description={m.ziel}
       />
-      {m.optional && (
-        <p className="-mt-4 mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <OptionalBadge /> {m.optional}
+      {optional && (
+        <p className={`-mt-4 mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground ${aus}`}>
+          <OptionalBadge /> {m.optionalHinweis ?? "Kann bei Zeitmangel entfallen."}
         </p>
       )}
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="grid gap-8">
-          <section>
+          <section className={aus}>
             <h2 className="mb-3 text-lg font-semibold">Das Wichtigste</h2>
             <ul className="grid gap-2">
               {m.kernpunkte.map((k, i) => (
@@ -120,15 +135,17 @@ export default function KursModulPage() {
             </section>
           )}
 
+          {m.werkzeug && <ModulWerkzeug art={m.werkzeug} />}
+
           {m.prompts && m.prompts.length > 0 && (
-            <section>
+            <section className={aus}>
               <h2 className="mb-3 text-lg font-semibold">Beispiel-Prompts zum Kopieren</h2>
               <div className="grid gap-3">{m.prompts.map((p) => <PromptKarte key={p.titel} {...p} />)}</div>
             </section>
           )}
 
           {uebungenFuer(m.id).length > 0 && (
-            <section id="ueben">
+            <section id="ueben" className={aus}>
               <h2 className="mb-1 text-lg font-semibold">Üben</h2>
               <p className="mb-3 text-sm text-muted-foreground">Ohne Anmeldung, mit Musterlösung. Deinen Prompt kannst du von jedem Chatbot prüfen lassen.</p>
               <UebungsListe uebungen={uebungenFuer(m.id)} />
@@ -136,7 +153,7 @@ export default function KursModulPage() {
           )}
         </div>
 
-        <aside className="grid content-start gap-4">
+        <aside className={`grid content-start gap-4 ${aus}`}>
           {m.erklaert && m.erklaert.length > 0 && (
             <div className="rounded-lg border border-border bg-card p-4">
               <h2 className="eyebrow mb-3">KI erklärt</h2>
@@ -145,7 +162,7 @@ export default function KursModulPage() {
                   const e = erklaertBySlug(slug);
                   if (!e) return null;
                   return (
-                    <Link key={slug} to={`/erklaert/${slug}`} className="flex items-start gap-2 rounded-lg p-2 hover:bg-accent">
+                    <Link key={slug} to={kursPfad(`/erklaert/${slug}`)} className="flex items-start gap-2 rounded-lg p-2 hover:bg-accent">
                       <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" />
                       <span>
                         <span className="block text-sm font-semibold">{e.titel}</span>
@@ -157,46 +174,47 @@ export default function KursModulPage() {
               </div>
             </div>
           )}
-          {m.mehr && m.mehr.length > 0 && (
+          {mehr.length > 0 && (
             <div className="rounded-lg border border-border bg-card p-4">
               <h2 className="eyebrow mb-2">Weiter vertiefen</h2>
               <ul className="grid gap-1.5">
-                {m.mehr.map((x) => (
-                  <li key={x.link}>
-                    <Link to={x.link} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline">
-                      {x.label} <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                {mehr.map((l) => (
+                  <li key={l.link}>
+                    <Link to={l.link} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline">
+                      {l.label} <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
           )}
-          {m.uebung && (
-            <div className={`rounded-lg border border-border p-4 ${istKurs(m.uebung.link) ? "bg-brand-soft" : "bg-card"}`}>
-              <h2 className="eyebrow mb-2">{istKurs(m.uebung.link) ? "Übung" : "Vertiefen mit KI-Feedback"}</h2>
-              <p className="mb-3 text-sm">{m.uebung.aufgabe}</p>
-              {m.uebung.link && (
+          {uebung && (
+            <div className={`rounded-lg border border-border p-4 ${!uebung.link || istKurs(uebung.link) ? "bg-brand-soft" : "bg-card"}`}>
+              {/* Ohne Link oder mit Kurslink: Übung im Kurs; nur Links in die Organisations-App sind „mit KI-Feedback“. */}
+              <h2 className="eyebrow mb-2">{!uebung.link || istKurs(uebung.link) ? "Übung" : "Vertiefen mit KI-Feedback"}</h2>
+              <p className="mb-3 text-sm">{uebung.aufgabe}</p>
+              {uebungLink && (
                 <Link
-                  to={m.uebung.link}
-                  className={istKurs(m.uebung.link)
+                  to={uebungLink}
+                  className={istKurs(uebung.link)
                     ? "inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-deep"
                     : "inline-flex h-9 items-center rounded-md border border-input bg-card px-4 text-sm font-semibold hover:bg-accent"}
                 >
-                  {m.uebung.linkLabel ?? "Los"} <ArrowRight className="ml-1 h-4 w-4" />
+                  {uebung.linkLabel ?? "Los"} <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>
               )}
-              {!istKurs(m.uebung.link) && <p className="mt-2 text-xs text-muted-foreground">Mit Anmeldung, Zugangsdaten gibt es im Kurs.</p>}
+              {uebung.link && !istKurs(uebung.link) && <p className="mt-2 text-xs text-muted-foreground">Mit Anmeldung, Zugangsdaten gibt es im Kurs.</p>}
             </div>
           )}
         </aside>
       </div>
 
-      <nav className="mt-12 flex flex-wrap justify-between gap-3 border-t border-border pt-6" aria-label="Modul-Navigation">
+      <nav className={`mt-12 flex flex-wrap justify-between gap-3 border-t border-border pt-6 ${aus}`} aria-label="Modul-Navigation">
         {vor ? (
-          <Link to={`/kurs/${vor.id}`} className="inline-flex items-center text-sm hover:text-brand-ink"><ArrowLeft className="mr-1 h-4 w-4" /> {vor.titel}</Link>
+          <Link to={kursPfad(vor.id)} className="inline-flex items-center text-sm hover:text-brand-ink"><ArrowLeft className="mr-1 h-4 w-4" /> {vor.titel}</Link>
         ) : <span />}
         {nach && (
-          <Link to={`/kurs/${nach.id}`} className="inline-flex items-center text-sm font-semibold hover:text-brand-ink">{nach.titel} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+          <Link to={kursPfad(nach.id)} className="inline-flex items-center text-sm font-semibold hover:text-brand-ink">{nach.titel} <ArrowRight className="ml-1 h-4 w-4" /></Link>
         )}
       </nav>
     </KursLayout>

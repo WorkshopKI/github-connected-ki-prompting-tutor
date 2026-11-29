@@ -62,6 +62,8 @@ export const LS_KEYS = {
   KURS_LIVE: "kurs-live",
   KURS_POSITION: "kurs-position",
   KURS_KONTO: "kurs-konto-checkliste",
+  KURS_PROJEKT: "kurs-projekt",
+  KURS_TRANSFER: "kurs-transfer",
   EDITION: "app-edition",
   KURS_LEITSTAND: "kurs-leitstand",
   FEEDBACK_ITEMS: "ps-feedback",

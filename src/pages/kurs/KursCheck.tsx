@@ -1,25 +1,29 @@
 import { useState } from "react";
 import { KursLayout } from "@/components/kurs/KursLayout";
 import { PageHeader } from "@/components/PageHeader";
-import { WISSENSCHECK } from "@/data/kurs/wissenscheck";
+import type { CheckFrage } from "@/data/kurs/wissenscheck";
+import { useKurs } from "@/contexts/KursContext";
 import { LS_KEYS } from "@/lib/constants";
 import { loadFromStorage, saveToStorage } from "@/lib/storage";
 import { Check, X } from "lucide-react";
 
 type Bestwerte = Record<string, number>;
 
-function Check1Tag({ tag }: { tag: 1 | 2 }) {
-  const fragen = WISSENSCHECK[tag];
+function Check1Tag({ tag, fragen }: { tag: number; fragen: CheckFrage[] }) {
+  const { kursSchluessel } = useKurs();
+  const key = kursSchluessel(LS_KEYS.KURS_CHECK);
   const [wahl, setWahl] = useState<(number | null)[]>(fragen.map(() => null));
   const [fertig, setFertig] = useState(false);
-  const [best, setBest] = useState<Bestwerte>(() => loadFromStorage<Bestwerte>(LS_KEYS.KURS_CHECK, {}));
+  const [best, setBest] = useState<Bestwerte>(() => loadFromStorage<Bestwerte>(key, {}));
   const punkte = fragen.filter((f, i) => wahl[i] === f.richtig).length;
 
   const auswerten = () => {
     setFertig(true);
-    const neu = { ...best, [`tag${tag}`]: Math.max(best[`tag${tag}`] ?? 0, punkte) };
+    // Frisch lesen: Die anderen Tage auf derselben Seite haben inzwischen vielleicht gespeichert.
+    const aktuell = loadFromStorage<Bestwerte>(key, {});
+    const neu = { ...aktuell, [`tag${tag}`]: Math.max(aktuell[`tag${tag}`] ?? 0, punkte) };
     setBest(neu);
-    saveToStorage(LS_KEYS.KURS_CHECK, neu);
+    saveToStorage(key, neu);
   };
 
   return (
@@ -71,17 +75,29 @@ function Check1Tag({ tag }: { tag: 1 | 2 }) {
   );
 }
 
+const ZAHLWORT = ["Keine", "Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn"];
+
+/** „Sechs Fragen“ oder „Sechs bis sieben Fragen“, je nach Kurs. */
+function anzahlFragen(zahlen: number[]): string {
+  const wort = (n: number) => ZAHLWORT[n] ?? String(n);
+  const min = Math.min(...zahlen), max = Math.max(...zahlen);
+  return min === max ? `${wort(min)} Fragen` : `${wort(min)} bis ${wort(max).toLowerCase()} Fragen`;
+}
+
 export default function KursCheck() {
+  const { kurs } = useKurs();
+  const tage = kurs.tage.map((t) => t.tag).filter((t) => kurs.wissenscheck[t]?.length);
   return (
     <KursLayout>
       <PageHeader
         className="mb-8"
         eyebrow="Wissenscheck"
         title="Was ist hängen geblieben?"
-        description="Sechs Fragen pro Kurstag. Dein Ergebnis bleibt nur in deinem Browser."
+        description={`${anzahlFragen(tage.map((t) => kurs.wissenscheck[t].length))} pro Kurstag. Dein Ergebnis bleibt nur in deinem Browser.`}
       />
-      <Check1Tag tag={1} />
-      <Check1Tag tag={2} />
+      {tage.map((t) => (
+        <Check1Tag key={t} tag={t} fragen={kurs.wissenscheck[t]} />
+      ))}
     </KursLayout>
   );
 }

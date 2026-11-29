@@ -1,17 +1,19 @@
 import { useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { folie, folienBild, weiter } from "@/data/kurs/folien";
+import { useKurs } from "@/contexts/KursContext";
 
 /** Bilder vorladen, damit der nächste Klick ohne Flackern kommt. */
 export function useVorladen(nr: number, schritt: number, anzahl = 2) {
+  const { fs } = useKurs();
   useEffect(() => {
+    if (!fs.anzahl) return;
     let pos = { nr, schritt };
     for (let i = 0; i < anzahl; i++) {
-      pos = weiter(pos.nr, pos.schritt);
+      pos = fs.weiter(pos.nr, pos.schritt);
       const img = new Image();
-      img.src = folienBild(pos.nr, pos.schritt);
+      img.src = fs.bild(pos.nr, pos.schritt);
     }
-  }, [nr, schritt, anzahl]);
+  }, [fs, nr, schritt, anzahl]);
 }
 
 interface FolieBildProps {
@@ -23,12 +25,13 @@ interface FolieBildProps {
   wichtig?: boolean;
 }
 
-/** Eine Folie als Bild im Format 16:9, mit Titel als Alternativtext. */
+/** Eine Folie des offenen Kurses als Bild im Format 16:9, mit Titel als Alternativtext. */
 export function FolieBild({ nr, schritt, className, wichtig }: FolieBildProps) {
-  const f = folie(nr);
+  const { fs } = useKurs();
+  const f = fs.folie(nr);
   return (
     <img
-      src={folienBild(nr, schritt)}
+      src={fs.bild(nr, schritt)}
       alt={f ? `Folie ${nr}: ${f.titel}` : `Folie ${nr}`}
       width={1600}
       height={900}

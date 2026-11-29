@@ -24,20 +24,10 @@ import ModeSelection from "./pages/ModeSelection";
 import { isKursEdition, isPublicPath, LEGACY_REDIRECTS } from "@/lib/edition";
 import { ROUTES } from "@/lib/constants";
 
-// Öffentlicher Kursbereich: ohne Login, ohne Moduswahl (Spec: docs/specs/2026-11-22-kurs-auftritt.md)
-const KursHome = lazy(() => import("./pages/kurs/KursHome"));
-const KursModulPage = lazy(() => import("./pages/kurs/KursModulPage"));
-const KursStand = lazy(() => import("./pages/kurs/KursStand"));
-const KursGruppen = lazy(() => import("./pages/kurs/KursGruppen"));
-const KursVorlagen = lazy(() => import("./pages/kurs/KursVorlagen"));
-const KursProfi = lazy(() => import("./pages/kurs/KursProfi"));
-const KursFolien = lazy(() => import("./pages/kurs/KursFolien"));
-const KursPraesentation = lazy(() => import("./pages/kurs/KursPraesentation"));
-const KursLeitstand = lazy(() => import("./pages/kurs/KursLeitstand"));
+// Öffentlicher Kursbereich: ohne Login, ohne Moduswahl (Spec: docs/specs/2026-11-22-kurs-auftritt.md).
+// Zwei Kurse mit denselben Seiten: /kurs (2 Tage) und /intensiv (3 Tage), Spec: docs/specs/2026-11-29-kurs-intensiv.md
+const KursRoutes = lazy(() => import("./components/kurs/KursRoutes"));
 const KurzlinkFolie = lazy(() => import("./pages/kurs/KurzlinkFolie"));
-const KursUebungen = lazy(() => import("./pages/kurs/KursUebungen"));
-const KursCheck = lazy(() => import("./pages/kurs/KursCheck"));
-const KursSpickzettel = lazy(() => import("./pages/kurs/KursSpickzettel"));
 const ErklaertIndex = lazy(() => import("./pages/kurs/Erklaert").then((m) => ({ default: m.ErklaertIndex })));
 const ErklaertDetail = lazy(() => import("./pages/kurs/Erklaert").then((m) => ({ default: m.ErklaertDetail })));
 
@@ -111,22 +101,14 @@ const StandaloneApp = () => (
 const PublicApp = () => (
   <Suspense fallback={null}>
     <Routes>
-      <Route path="/kurs" element={<KursHome />} />
-      <Route path="/kurs/stand" element={<KursStand />} />
-      <Route path="/kurs/gruppen" element={<KursGruppen />} />
-      <Route path="/kurs/vorlagen" element={<KursVorlagen />} />
-      <Route path="/kurs/profi" element={<KursProfi />} />
-      <Route path="/kurs/uebungen" element={<KursUebungen />} />
-      <Route path="/kurs/check" element={<KursCheck />} />
-      <Route path="/kurs/spickzettel" element={<KursSpickzettel />} />
-      <Route path="/kurs/folien" element={<KursFolien />} />
-      <Route path="/kurs/praesentation" element={<KursPraesentation />} />
-      <Route path="/kurs/leitstand" element={<KursLeitstand />} />
+      {/* key je Kurs: Beim Wechsel zwischen den Kursen baut React die Seiten neu auf, kein Zustand des anderen Kurses bleibt stehen. */}
+      <Route path="/kurs/*" element={<KursRoutes key="mit-ki-arbeiten" kurs="mit-ki-arbeiten" />} />
+      <Route path="/intensiv/*" element={<KursRoutes key="intensiv" kurs="intensiv" />} />
       {/* Live-Beitritt entfernt (26.11.2026); gedruckte QR-Codes auf Folie 2 führen zur Kursübersicht. */}
       <Route path="/live" element={<Navigate to={ROUTES.KURS} replace />} />
       <Route path="/live/:code" element={<Navigate to={ROUTES.KURS} replace />} />
+      {/* Kurzlinks und „KI erklärt“ ohne Kurs-Präfix gehören zum 2-Tage-Kurs (KursContext ohne Provider). */}
       <Route path="/f/:nr" element={<KurzlinkFolie />} />
-      <Route path="/kurs/:id" element={<KursModulPage />} />
       <Route path="/erklaert" element={<ErklaertIndex />} />
       <Route path="/erklaert/:slug" element={<ErklaertDetail />} />
     </Routes>

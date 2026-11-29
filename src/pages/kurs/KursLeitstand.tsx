@@ -5,9 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FolieBild } from "@/components/kurs/live/FolieBild";
 import { LeitstandZeit } from "@/components/kurs/live/LeitstandZeit";
 import { LeitstandAnsage } from "@/components/kurs/live/LeitstandAnsage";
-import { FOLIEN, FOLIEN_ANZAHL, folie, weiter } from "@/data/kurs/folien";
-import { STATIONEN } from "@/data/kurs/fahrplan";
-import { ROUTES } from "@/lib/constants";
+import { useKurs } from "@/contexts/KursContext";
 import { leitstandVerbinden, leitstandWiederaufnehmen, lokaleLeitung, sendeBefehl, useKursLive } from "@/lib/kursLive";
 
 /**
@@ -16,6 +14,7 @@ import { leitstandVerbinden, leitstandWiederaufnehmen, lokaleLeitung, sendeBefeh
  * Verbindung über den Link aus dem Präsentationsmodus (#c=CODE&t=TOKEN).
  */
 export default function KursLeitstand() {
+  const { kurs, fs, fp, kursPfad } = useKurs();
   const live = useKursLive();
   const [notizen, setNotizen] = useState<Record<string, string>>({});
 
@@ -27,8 +26,8 @@ export default function KursLeitstand() {
       leitstandVerbinden(c, t);
       window.history.replaceState(null, "", window.location.pathname);
     } else leitstandWiederaufnehmen();
-    import("@/data/kurs/folien-notizen.json").then((m) => setNotizen(m.notizen as Record<string, string>));
-  }, []);
+    kurs.notizen?.().then(setNotizen);
+  }, [kurs]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -57,7 +56,7 @@ export default function KursLeitstand() {
         <div className="flex flex-wrap gap-2">
           {lokal && <Button onClick={() => leitstandVerbinden(lokal.code, lokal.token)}>Mit der Präsentation in diesem Browser verbinden</Button>}
           <Button asChild variant="outline">
-            <Link to={ROUTES.KURS_PRAESENTATION}>Zum Präsentationsmodus</Link>
+            <Link to={kursPfad("praesentation")}>Zum Präsentationsmodus</Link>
           </Button>
         </div>
       </main>
@@ -67,8 +66,8 @@ export default function KursLeitstand() {
   const s = live.stand;
   const nr = s?.folie ?? 1;
   const schritt = s?.schritt ?? 0;
-  const naechster = weiter(nr, schritt);
-  const f = folie(nr);
+  const naechster = fs.weiter(nr, schritt);
+  const f = fs.folie(nr);
   const istEnde = naechster.nr === nr && naechster.schritt === schritt;
 
   return (
@@ -115,10 +114,10 @@ export default function KursLeitstand() {
             <div>
               <div className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Nächster Klick</div>
               <div>
-                {istEnde ? "Ende des Foliensatzes" : naechster.nr === nr ? `Aufbau ${naechster.schritt + 1}/${f?.schritte} dieser Folie` : `Folie ${naechster.nr}: ${folie(naechster.nr)?.titel}`}
+                {istEnde ? "Ende des Foliensatzes" : naechster.nr === nr ? `Aufbau ${naechster.schritt + 1}/${f?.schritte} dieser Folie` : `Folie ${naechster.nr}: ${fs.folie(naechster.nr)?.titel}`}
               </div>
               <div className="mt-1 text-muted-foreground">
-                Jetzt: Folie {nr}/{FOLIEN_ANZAHL}
+                Jetzt: Folie {nr}/{fs.anzahl}
                 {(f?.schritte ?? 1) > 1 && ` · Aufbau ${schritt + 1}/${f!.schritte}`}
               </div>
             </div>
@@ -141,9 +140,9 @@ export default function KursLeitstand() {
               value={nr}
               onChange={(e) => sendeBefehl({ cmd: "gehe", folie: Number(e.target.value) })}
             >
-              {STATIONEN.map((st) => (
+              {fp.stationen.map((st) => (
                 <optgroup key={st.id} label={st.titel}>
-                  {FOLIEN.slice(st.folien[0] - 1, st.folien[1]).map((x) => (
+                  {(st.folien ? fs.folien.slice(st.folien[0] - 1, st.folien[1]) : []).map((x) => (
                     <option key={x.nr} value={x.nr}>
                       {x.nr} · {x.titel}
                     </option>

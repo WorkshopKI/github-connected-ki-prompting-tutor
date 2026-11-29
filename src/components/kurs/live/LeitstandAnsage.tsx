@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { stationFuerFolie } from "@/data/kurs/fahrplan";
+import { useKurs } from "@/contexts/KursContext";
 import { sendeBefehl, type LiveStand } from "@/lib/kursLive";
 import { pauseZaehlen } from "@/components/kurs/live/LeitstandZeit";
 
@@ -14,7 +14,7 @@ const inMinuten = (min: number) => {
 /** Ansagen auf den Beamer: Pause, Gruppenarbeit, freier Text. */
 export function LeitstandAnsage({ stand }: { stand: LiveStand | null }) {
   const [text, setText] = useState("");
-  const station = stationFuerFolie(stand?.folie ?? 1);
+  const station = useKurs().fp.stationFuerFolie(stand?.folie ?? 1);
   const aktiv = stand?.ansage?.text;
 
   const pause = (min: number) => {
