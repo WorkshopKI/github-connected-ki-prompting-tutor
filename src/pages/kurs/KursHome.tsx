@@ -15,7 +15,7 @@ import { RoterFaden } from "@/components/kurs/RoterFaden";
 import { UebungsFortschritt, UebungsKnopf, UebungsPanel } from "@/components/kurs/uebung/UebungenAufUebersicht";
 
 const KACHELN = [
-  { to: "check", icon: ClipboardCheck, titel: "Wissenscheck", text: "sechs Fragen je Kurstag" },
+  { to: "check", icon: ClipboardCheck, titel: "Wissenscheck", text: "Fragen zu jedem Kurstag" },
   { to: "spickzettel", icon: FileText, titel: "Spickzettel", text: "eine Seite zum Ausdrucken" },
   { to: "skript", icon: BookOpen, titel: "Kursskript", text: "alle Module zum Nachlesen" },
 ];

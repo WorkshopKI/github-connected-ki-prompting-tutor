@@ -282,6 +282,67 @@ export const KURS_UEBUNGEN: KursUebung[] = [
     muster: "Wir planen ein Sommerfest für 120 Beschäftigte und Familien am {Datum}, Budget {Betrag}, auf unserem Firmengelände.\nSchritt 1: Zerlege die Planung in Teilaufgaben (z. B. Essen, Programm für Kinder, Technik, Genehmigungen) und schätze für jede Aufwand und Kosten. Stell mir dann Rückfragen und warte auf meine Freigabe.\nSchritt 2 (nach Freigabe): Erstelle für jede Teilaufgabe eine Checkliste mit Verantwortlichen und Terminen.\nFertig, wenn: Alle Teilaufgaben eine Checkliste haben und die Summe im Budget liegt.",
     warum: "Ein Plan zum Freigeben verhindert, dass die KI eine Stunde in die falsche Richtung arbeitet.",
   },
+  // ── Bilder gezielt beschreiben (3-Tage-Kurs)
+  {
+    typ: "verbessern", id: "bildg-einladung", modul: "bilder-gezielt",
+    titel: "Eine Einladung, die wirkt",
+    lage: "Du lädst zum Sommerfest deines Sportvereins ein und brauchst ein Bild für die Einladung. Oben soll Platz für den Text bleiben.",
+    schwach: "Ein Sommerfest im Park, Illustration.",
+    aufgabe: "Ergänze Licht, Farbe, Stimmung und Bildaufbau.",
+    kriterien: [
+      "Licht: Tageszeit und Lichtquelle",
+      "Farbe: eine klare Palette",
+      "Stimmung: was man beim Ansehen fühlen soll",
+      "Bildaufbau: Perspektive, Format und freier Platz für Text",
+    ],
+    muster: "Ein Sommerfest im Park: Familien an langen Tischen, Kinder beim Sackhüpfen, Lichterketten zwischen den Bäumen. Stil: flache Illustration. Licht: später Nachmittag, goldenes Gegenlicht. Farben: Sonnengelb, Wiesengrün und Himmelblau, kräftig. Stimmung: fröhlich und ausgelassen. Bildaufbau: Totale leicht von oben, Hochformat 2:3, oberes Drittel freier Himmel für den Text.",
+    warum: "Licht und Farben bestimmen die Stimmung stärker als jedes Adjektiv. Der freie Platz oben verhindert, dass der Text später wichtige Bildteile verdeckt.",
+  },
+  // ── Video (3-Tage-Kurs)
+  {
+    typ: "verbessern", id: "video-clip", modul: "video",
+    titel: "Vom Wunsch zum Video-Prompt",
+    lage: "Für die Website einer Gärtnerei soll ein kurzer Clip zeigen, wie frische Blumen gebunden werden.",
+    schwach: "Video von einer Gärtnerei.",
+    aufgabe: "Schreib einen Video-Prompt mit Szene, Kamera, Bewegung, Licht und Dauer.",
+    kriterien: [
+      "Szene und Handlung: wer tut was",
+      "Kamera: Einstellung und Bewegung",
+      "Licht und Stimmung",
+      "Dauer und Format, dazu der Ton",
+    ],
+    muster: "Nahaufnahme von Händen, die in einer hellen Gärtnerei einen Strauß aus Sonnenblumen und Lavendel binden. Die Kamera fährt langsam nach oben, bis das lächelnde Gesicht der Floristin im Halbprofil zu sehen ist. Weiches Morgenlicht durch ein großes Fenster, im Hintergrund unscharf Pflanzen. Ton: leises Rascheln, Vogelgezwitscher. 8 Sekunden, Querformat 16:9.",
+    warum: "Kamera und Bewegung unterscheiden ein Video von einem Bild; ohne diese Angaben wählt das Modell sie zufällig. Die Floristin ist erfunden, keine echte Mitarbeiterin.",
+  },
+  // ── Musik und Stimme (3-Tage-Kurs)
+  {
+    typ: "verbessern", id: "musik-song", modul: "musik-und-stimme",
+    titel: "Ein Lied zum Geburtstag",
+    lage: "Eine Kollegin wird 50. Das Team will ihr ein kurzes Lied schenken.",
+    schwach: "Schreib ein Geburtstagslied für meine Kollegin.",
+    aufgabe: "Bau einen Prompt, der Songtext und Stilbeschreibung für einen Musikgenerator liefert.",
+    kriterien: [
+      "Anlass und Inhalt: was das Lied erzählen soll, ohne echte Namen oder private Details",
+      "Aufbau: Strophen und ein kurzer Refrain",
+      "Stilbeschreibung: Genre, Tempo, Instrumente, Stimme",
+      "Keine Namen echter Künstlerinnen und Künstler",
+    ],
+    muster: "Schreib ein fröhliches Geburtstagslied auf Deutsch für eine Kollegin, die 50 wird. Sie fährt gern Fahrrad, liebt Kaffee und bringt das Team zum Lachen. Aufbau: zwei kurze Strophen und ein Refrain mit höchstens vier Zeilen, den alle mitsingen können. Gib dazu eine Stilbeschreibung in höchstens 15 Wörtern für einen Musikgenerator: Genre, Tempo, Instrumente, Stimme. Keine Namen echter Künstler.",
+    warum: "Ein paar Eigenheiten machen das Lied persönlich, ohne dass private Daten im Tool landen. Die Stilbeschreibung übernimmst du direkt in Suno oder die Gemini-App.",
+  },
+  {
+    typ: "finden", id: "musik-rechte", modul: "musik-und-stimme",
+    titel: "Was darfst du mit dem Song?",
+    lage: "Du hast im Gratiskonto von Suno einen Song für das Vereinsjubiläum erzeugt.",
+    frage: "Welche Aussagen stimmen (Stand November 2026)?",
+    aussagen: [
+      { text: "Du kannst den Song als MP3 herunterladen und auf der Feier abspielen.", richtig: false, erklaerung: "Suno erlaubt im Gratistarif seit 03.09.2026 keinen Download. Abspielen geht über den Link." },
+      { text: "Für Werbung, mit der der Verein Geld einnimmt, ist der Song nicht freigegeben.", richtig: true, erklaerung: "Der Gratistarif von Suno gibt keine kommerziellen Rechte." },
+      { text: "Mit Google-Konto kannst du in der Gemini-App einen Song erzeugen und herunterladen.", richtig: true, erklaerung: "Lyria 3.5 in der Gemini-App bietet einen Download als MP3 oder als MP4 mit Cover." },
+      { text: "Den Namen eines bekannten Sängers in den Prompt zu schreiben, ist immer unproblematisch.", richtig: false, erklaerung: "Stil beschreiben statt Namen nennen. Stimmen und Namen echter Künstler gehören nicht in den Prompt." },
+      { text: "Ob das Training von Suno Urheberrechte verletzt, ist in Deutschland endgültig geklärt.", richtig: false, erklaerung: "Das LG München I hat am 31.07.2026 gegen Suno entschieden, das Urteil ist aber nicht rechtskräftig." },
+    ],
+  },
 ];
 
 export const uebungenFuer = (modulId: string) => KURS_UEBUNGEN.filter((u) => u.modul === modulId);

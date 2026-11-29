@@ -187,8 +187,9 @@ export default function KursModulPage() {
             </div>
           )}
           {uebung && (
-            <div className={`rounded-lg border border-border p-4 ${istKurs(uebung.link) ? "bg-brand-soft" : "bg-card"}`}>
-              <h2 className="eyebrow mb-2">{istKurs(uebung.link) ? "Übung" : "Vertiefen mit KI-Feedback"}</h2>
+            <div className={`rounded-lg border border-border p-4 ${!uebung.link || istKurs(uebung.link) ? "bg-brand-soft" : "bg-card"}`}>
+              {/* Ohne Link oder mit Kurslink: Übung im Kurs; nur Links in die Organisations-App sind „mit KI-Feedback“. */}
+              <h2 className="eyebrow mb-2">{!uebung.link || istKurs(uebung.link) ? "Übung" : "Vertiefen mit KI-Feedback"}</h2>
               <p className="mb-3 text-sm">{uebung.aufgabe}</p>
               {uebungLink && (
                 <Link
