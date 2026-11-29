@@ -417,10 +417,23 @@ def verstecke(prs, schritte: dict[int, list[dict]], stufe: int):
             folie.element.remove(t)
 
 
-def soffice_pdf(pptx: Path, ziel_dir: Path) -> Path:
+# Übliche Installationsorte, falls LibreOffice nicht im PATH steht (Windows-Installer trägt es dort nicht ein).
+SOFFICE_ORTE = [
+    Path(r"C:\Program Files\LibreOffice\program\soffice.exe"),
+    Path(r"C:\Program Files (x86)\LibreOffice\program\soffice.exe"),
+    Path("/Applications/LibreOffice.app/Contents/MacOS/soffice"),
+]
+
+
+def soffice_finden() -> str | None:
     exe = shutil.which("soffice") or shutil.which("soffice.exe") or shutil.which("libreoffice")
+    return exe or next((str(p) for p in SOFFICE_ORTE if p.is_file()), None)
+
+
+def soffice_pdf(pptx: Path, ziel_dir: Path) -> Path:
+    exe = soffice_finden()
     if not exe:
-        sys.exit("LibreOffice (soffice) nicht gefunden.")
+        sys.exit("LibreOffice (soffice) nicht gefunden: in den PATH aufnehmen oder in SOFFICE_ORTE eintragen.")
     subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", str(ziel_dir), str(pptx)],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return ziel_dir / (pptx.stem + ".pdf")
@@ -435,6 +448,12 @@ def seiten_als_webp(pdf: Path, seiten: dict[int, str], tmp: Path):
 
 
 def export(args):
+    # Werkzeuge vorab prüfen, nicht erst nach der ersten Stufe
+    if not soffice_finden():
+        sys.exit("LibreOffice (soffice) nicht gefunden: in den PATH aufnehmen oder in SOFFICE_ORTE eintragen.")
+    if not shutil.which("pdftoppm"):
+        sys.exit("Poppler (pdftoppm) nicht gefunden: installieren (Windows: winget oder github.com/oschwartz10612/poppler-windows) "
+                 "und den bin-Ordner in den PATH aufnehmen.")
     aufbau = lade(AUFBAU)
     pptx = Path(args.pptx).resolve()
     prs = Presentation(pptx)
