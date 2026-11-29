@@ -7,6 +7,7 @@ import { KursLogo } from "@/components/kurs/KursLogo";
 import { useKurs, type KursKontext } from "@/contexts/KursContext";
 import { isKursEdition } from "@/lib/edition";
 import { tabBenennen } from "@/lib/kursPosition";
+import { cn } from "@/lib/utils";
 
 /**
  * Schlanker Rahmen für den öffentlichen Kursbereich (/kurs, /intensiv, /erklaert).
@@ -30,7 +31,11 @@ const navFuer = ({ kursPfad }: KursKontext) => [
   { to: kursPfad("stand"), label: "Aktuelle Modelle", icon: Layers },
 ];
 
-export function KursLayout({ children }: { children: ReactNode }) {
+/**
+ * `breit`: Übersichten mit drei Spalten nutzen bis zu 100rem, Lesetexte bleiben bei 70rem.
+ * Der Kopf ist immer breit, damit er beim Seitenwechsel nicht springt.
+ */
+export function KursLayout({ children, breit = false }: { children: ReactNode; breit?: boolean }) {
   const k = useKurs();
   const { pathname } = useLocation();
   // App-Tab und Folien-Tab finden sich über ihren Fensternamen (siehe TabLink).
@@ -41,7 +46,7 @@ export function KursLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background text-foreground">
       <LeitungZurueck />
       <header className="z-20 border-b border-border bg-card md:sticky md:top-0 print:hidden">
-        <div className="mx-auto flex max-w-[70rem] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 max-md:gap-x-3 lg:px-8">
+        <div className="mx-auto flex max-w-[100rem] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 max-md:gap-x-3 lg:px-8">
           <Link to={KURS ? k.kursPfad() : "/"} className="leading-tight" aria-label={KURS ? `${marke}, zur Kursübersicht` : `${marke}, zur Startseite`}>
             <KursLogo zusatz={k.kurs.zusatz} />
           </Link>
@@ -69,7 +74,7 @@ export function KursLayout({ children }: { children: ReactNode }) {
         {/* Du bist hier: im mitlaufenden Kopf, damit Thema und Übung beim Scrollen sichtbar bleiben */}
         <FahrplanLeiste />
       </header>
-      <main className="mx-auto max-w-[70rem] px-4 py-6 lg:px-8 print:max-w-none print:p-0">{children}</main>
+      <main className={cn("mx-auto px-4 py-6 lg:px-8 print:max-w-none print:p-0", breit ? "max-w-[100rem]" : "max-w-[70rem]")}>{children}</main>
     </div>
   );
 }
