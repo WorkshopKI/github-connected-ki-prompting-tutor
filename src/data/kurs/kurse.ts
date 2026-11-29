@@ -131,7 +131,7 @@ export const KURSE: Record<KursId, KursDef> = {
     padlet: "",
     fahrplan: alsFahrplan(fahrplanIntensiv),
     tage: TAGE_INTENSIV,
-    // Bis zum ersten `folien.py export --kurs intensiv` ein leerer Platzhalter (Bauplan: docs/kurs-intensiv-folienliste.md).
+    // Bis zum ersten `folien.py export --kurs intensiv` ein leerer Platzhalter (Foliensatz und Liste: docs/kurs-intensiv-folienliste.md).
     folien: folienIntensiv as KursDef["folien"],
     folienBasis: "/folien/intensiv",
     faden: [

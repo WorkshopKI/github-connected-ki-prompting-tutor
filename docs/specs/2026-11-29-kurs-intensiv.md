@@ -1,6 +1,6 @@
 # Zweiter Kurs: „Generative KI in Beruf und Alltag“ (3 Tage, `/intensiv`)
 
-Stand: umgesetzt (29.11.2026) bis auf den Foliensatz: Folienbereiche und Folienbilder folgen, sobald der Satz nach `docs/kurs-intensiv-folienliste.md` steht (S6, Kriterium 16) · Ausgangspunkt: Grill-Runde vom 29.11.2026 zum 3-Tage-Intensivkurs der VHS Potsdam (drei Runden, Q1–Q20).
+Stand: umgesetzt (29.11.2026). Foliensatz `KI Kurs 3 Tage Intensiv-v12.pptx` gebaut, Folienbereiche eingetragen; die Folienbilder fehlen bis zum Export (Kriterium 16) · Ausgangspunkt: Grill-Runde vom 29.11.2026 zum 3-Tage-Intensivkurs der VHS Potsdam (drei Runden, Q1–Q20).
 
 ## 0. Anlass
 
@@ -135,7 +135,7 @@ Eine Kopie für den 3-Tage-Kurs würde jede Aktualisierung (Modelle, Klickpfade,
   - *Umsetzung:* `starteLeitung()` läuft doch, aber ohne Verbindung (`verbindung: "aus"`, kein Token). Gespeichert wird nur lokal die aktuelle Folie, damit Taste L und „Zurück dorthin“ funktionieren.
 - **`kurzlinks: false`:** keine Route `/i/:nr` und keine QR-Codes.
 - **`folien.py`:** `--kurs intensiv` setzt alle fünf Pfade auf `src/data/kurs/intensiv/`, `scripts/folien/aufbau-intensiv.json` und `public/folien/intensiv/`. Ohne `--kurs` bleibt alles wie bisher. `bauen` setzt die Fußzeile „Tag · Block · Als Nächstes“, aber keinen QR-Code, wenn `qr` im Fahrplan leer ist.
-- **Folienliste:** In `docs/kurs-intensiv-folienliste.md` steht je Station, woher die Folien kommen: v33 Folie n, v11 Folie m, oder „neu“ mit Inhalt in Stichpunkten. Der Nutzer stellt danach den Satz in PowerPoint zusammen. Die Folienbereiche der Stationen werden erst danach eingetragen; bis dahin zeigt `/intensiv/folien` „Folien folgen“.
+- **Folienliste:** In `docs/kurs-intensiv-folienliste.md` steht je Station, woher die Folien kommen: v33 Folie n, v11 Folie m, oder „neu“ mit Inhalt in Stichpunkten. Der Nutzer stellt danach den Satz in PowerPoint zusammen. Die Folienbereiche der Stationen werden erst danach eingetragen; bis dahin zeigt `/intensiv/folien` „Folien folgen“. Umgesetzt: Der Satz wurde aus v33 und neuen Folien nach v33-Mustern per Skript gebaut (PowerPoint und python-pptx), v11 liefert keine Folie; die Liste zeigt jetzt den gebauten Satz.
 - **„KI erklärt“:** Neu ist `/intensiv/erklaert`, gruppiert nach den Blöcken des 3-Tage-Fahrplans (`animationen` in dessen `fahrplan.json`). `/erklaert/:slug` bleibt für beide Kurse gleich.
   - *Abweichung in der Umsetzung:* Der 3-Tage-Kurs öffnet die Animationen unter `/intensiv/erklaert/:slug`, damit Kopf, Navigation und „Zurück“ im Kurs bleiben. `/erklaert/:slug` funktioniert weiter für alle.
 
@@ -285,7 +285,8 @@ Verifikation:
 ## 7. Offene Fakten
 
 - **Tool-Stand:** Er ist mit Quellen geklärt (Anhang). Unklar bleiben die Punkte in Abschnitt 4 des Anhangs, etwa Gratis-Limits für Bilder, Kling und Hedra, NotebookLM-Tageslimits und einige Preise. Im Tool-Atlas stehen sie als „ohne feste Zahl“ und mit Stand-Datum. Gepflegt wird monatlich, wie `stand.ts`.
-- **Folienliste und Foliensatz:** S6 wartet auf den Satz, den der Nutzer zusammenstellt.
+- **Foliensatz:** gebaut (v12, 76 Folien). Für die Folienbilder fehlt Poppler (`pdftoppm`) für `folien.py export`.
+- **Agenten-Aufgabe:** Die Phasen in `gruppenarbeit.ts` ergeben 70 Minuten, die Station `agenten-aufgabe` im 3-Tage-Fahrplan hat 60.
 - **Padlet des 3-Tage-Kurses:** Der Link fehlt; `KURSE.intensiv.padlet` ist bis dahin leer. Weder die Kursbeschreibung noch die Linkliste im Materialordner nennt ihn.
-- **„KI erklärt“ ohne Folien:** Im 2-Tage-Kurs ordnet `animationen` jede Animation einer Foliennummer zu, daraus folgt der Block. Bis der 3-Tage-Satz steht (S6), gibt es keine Foliennummern; S2 ordnet die Animationen deshalb vorerst den Stationen zu.
+- **„KI erklärt“ ohne Folien:** Im 2-Tage-Kurs ordnet `animationen` jede Animation einer Foliennummer zu, daraus folgt der Block. Bis der 3-Tage-Satz steht (S6), gibt es keine Foliennummern; S2 ordnet die Animationen deshalb vorerst den Stationen zu. Erledigt: Seit dem Foliensatz stehen dort Foliennummern; `diffusion` wandert dabei von den Grundlagen zu `bilder` (Tag 2).
 - **Minuten je Station:** In S4 und S5 an die Inhalte angeglichen; die Phasen der Gruppenaufgaben ergeben die Minuten ihrer Station, jeder Block hat 90 Minuten.
