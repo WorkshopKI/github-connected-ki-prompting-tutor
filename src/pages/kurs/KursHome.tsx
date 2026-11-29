@@ -36,7 +36,8 @@ function ModulZeile({ x, zuletzt, offen, umschalten, kompakt }: { x: ModulImKurs
     <li>
       <div
         className={cn(
-          "group relative grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 px-4 transition-colors duration-100 hover:bg-accent",
+          "group relative grid items-center gap-3 px-4 transition-colors duration-100 hover:bg-accent",
+          kompakt ? "grid-cols-[1.75rem_minmax(0,1fr)]" : "grid-cols-[1.75rem_minmax(0,1fr)_auto]",
           kompakt ? "py-2.5" : "py-3",
           zuletzt && "bg-brand-soft hover:bg-brand-soft",
         )}
@@ -58,17 +59,16 @@ function ModulZeile({ x, zuletzt, offen, umschalten, kompakt }: { x: ModulImKurs
             </span>
           )}
           {zuletzt && <span className="text-xs font-semibold text-brand-soft-ink">zuletzt hier</span>}
-          {/* Drei Tageskarten nebeneinander: Übungen und Dauer unter dem Titel, damit er Platz hat */}
+          {/* Drei Tageskarten nebeneinander: Übungen, Dauer und Pfeil unter dem Titel, damit er die ganze Breite hat */}
           {kompakt && (
             <span className="mt-1 flex basis-full items-center gap-3 whitespace-nowrap text-xs text-ink-subtle">
               {knopf}
               {m.dauer}
+              <span className="ml-auto">{pfeil}</span>
             </span>
           )}
         </span>
-        {kompakt ? (
-          pfeil
-        ) : (
+        {!kompakt && (
           <span className="inline-flex items-center gap-3 whitespace-nowrap text-xs text-ink-subtle">
             {knopf}
             {m.dauer}
@@ -101,7 +101,7 @@ export default function KursHome() {
   const kompakt = kurs.tage.length > 2;
 
   return (
-    <KursLayout>
+    <KursLayout breit>
       <div className="space-y-5">
         <PageHeader
           className="gap-4 pb-4"

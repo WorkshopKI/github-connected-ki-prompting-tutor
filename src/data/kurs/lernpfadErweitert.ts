@@ -179,7 +179,7 @@ const MODULE_TAG3: KursModul[] = [
     id: "projekt",
     disziplin: "anwenden",
     titel: "Projekt-Steckbrief",
-    dauer: "30 Min",
+    dauer: "20 Min",
     ziel: "Du planst ein eigenes KI-Vorhaben auf einer Seite: Problem, Ziel, Werkzeuge, Ablauf, Prüfung, Risiken und nächste Schritte.",
     kernpunkte: [
       "Ein gutes KI-Projekt löst ein echtes, wiederkehrendes Problem. „Wir sollten mal was mit KI machen“ ist noch kein Projekt.",

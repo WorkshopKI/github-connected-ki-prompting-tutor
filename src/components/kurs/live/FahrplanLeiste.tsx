@@ -31,7 +31,7 @@ function TagesBalken({ s }: { s: Station }) {
 function Streifen({ children }: { children: ReactNode }) {
   return (
     <div className="border-t border-border bg-background/60 text-sm print:hidden">
-      <div className="mx-auto max-w-[70rem] px-4 py-1.5 lg:px-8">{children}</div>
+      <div className="mx-auto max-w-[100rem] px-4 py-1.5 lg:px-8">{children}</div>
     </div>
   );
 }

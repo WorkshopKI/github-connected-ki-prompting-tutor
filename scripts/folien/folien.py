@@ -18,8 +18,10 @@ Kurse (--kurs, Standard mit-ki-arbeiten):
 
 Jede Folie ab Nummer 2 muss in genau einer Station liegen ("folien": [von, bis] im Fahrplan).
 
-Voraussetzungen: Python 3.10+, `pip install python-pptx qrcode pillow`, LibreOffice
-(`soffice`) und Poppler (`pdftoppm`) im PATH. Beispiel (im Repo-Ordner):
+Voraussetzungen: Python 3.10+, `pip install python-pptx qrcode pillow`. Für `export` entweder
+LibreOffice (`soffice`) und Poppler (`pdftoppm`) im PATH oder unter Windows PowerPoint mit
+`pip install pywin32` (`--renderer powerpoint`; `auto` nimmt PowerPoint, wenn LibreOffice oder
+Poppler fehlen). Beispiel (im Repo-Ordner):
 
   python scripts/folien/folien.py bauen  --ein v26.pptx --aus v27.pptx
   python scripts/folien/folien.py export --pptx v27.pptx --pdf Kursfolien_v27.pdf
@@ -417,10 +419,23 @@ def verstecke(prs, schritte: dict[int, list[dict]], stufe: int):
             folie.element.remove(t)
 
 
-def soffice_pdf(pptx: Path, ziel_dir: Path) -> Path:
+# Übliche Installationsorte, falls LibreOffice nicht im PATH steht (Windows-Installer trägt es dort nicht ein).
+SOFFICE_ORTE = [
+    Path(r"C:\Program Files\LibreOffice\program\soffice.exe"),
+    Path(r"C:\Program Files (x86)\LibreOffice\program\soffice.exe"),
+    Path("/Applications/LibreOffice.app/Contents/MacOS/soffice"),
+]
+
+
+def soffice_finden() -> str | None:
     exe = shutil.which("soffice") or shutil.which("soffice.exe") or shutil.which("libreoffice")
+    return exe or next((str(p) for p in SOFFICE_ORTE if p.is_file()), None)
+
+
+def soffice_pdf(pptx: Path, ziel_dir: Path) -> Path:
+    exe = soffice_finden()
     if not exe:
-        sys.exit("LibreOffice (soffice) nicht gefunden.")
+        sys.exit("LibreOffice (soffice) nicht gefunden: in den PATH aufnehmen oder in SOFFICE_ORTE eintragen.")
     subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", str(ziel_dir), str(pptx)],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return ziel_dir / (pptx.stem + ".pdf")
@@ -434,7 +449,71 @@ def seiten_als_webp(pdf: Path, seiten: dict[int, str], tmp: Path):
         Image.open(f"{stamm}.png").convert("RGB").save(BILDER / name, "WEBP", quality=82, method=6)
 
 
+def powerpoint_da() -> bool:
+    if sys.platform != "win32":
+        return False
+    try:
+        import win32com.client  # noqa: F401  (pywin32)
+    except ImportError:
+        return False
+    return True
+
+
+def renderer_waehlen(wunsch: str) -> str:
+    """Werkzeuge vorab prüfen, nicht erst nach der ersten Stufe."""
+    libre = bool(soffice_finden() and shutil.which("pdftoppm"))
+    if wunsch == "libreoffice" or (wunsch == "auto" and libre):
+        if not soffice_finden():
+            sys.exit("LibreOffice (soffice) nicht gefunden: in den PATH aufnehmen oder in SOFFICE_ORTE eintragen.")
+        if not shutil.which("pdftoppm"):
+            sys.exit("Poppler (pdftoppm) nicht gefunden: installieren (Windows: winget oder github.com/oschwartz10612/poppler-windows) "
+                     "und den bin-Ordner in den PATH aufnehmen, oder --renderer powerpoint.")
+        return "libreoffice"
+    if not powerpoint_da():
+        sys.exit("Kein Renderer: LibreOffice mit Poppler fehlt, und PowerPoint geht nur unter Windows mit `pip install pywin32`.")
+    return "powerpoint"
+
+
+class PowerPoint:
+    """Folienbilder über das installierte PowerPoint (Windows, pywin32).
+
+    Öffnet nur die eigenen Dateien, schreibgeschützt und ohne Fenster, und schließt nur sie. PowerPoint selbst wird
+    am Ende nur beendet, wenn es unsichtbar und ohne offene Präsentationen läuft, also für den Export gestartet wurde.
+    """
+
+    def __init__(self):
+        import win32com.client
+        self.app = win32com.client.Dispatch("PowerPoint.Application")
+
+    def _oeffnen(self, pptx: Path):
+        return self.app.Presentations.Open(str(pptx), True, False, False)  # ReadOnly, Untitled, WithWindow
+
+    def bilder(self, pptx: Path, seiten: dict[int, str], tmp: Path):
+        pres = self._oeffnen(pptx)
+        try:
+            hoehe = round(BREITE_PX * pres.PageSetup.SlideHeight / pres.PageSetup.SlideWidth)
+            for nr, name in seiten.items():
+                png = tmp / f"s{nr}.png"
+                pres.Slides(nr).Export(str(png), "PNG", BREITE_PX, hoehe)
+                with Image.open(png) as im:
+                    im.convert("RGB").save(BILDER / name, "WEBP", quality=82, method=6)
+        finally:
+            pres.Close()
+
+    def pdf(self, pptx: Path, ziel: Path):
+        pres = self._oeffnen(pptx)
+        try:
+            pres.SaveAs(str(ziel.resolve()), 32)  # ppSaveAsPDF
+        finally:
+            pres.Close()
+
+    def ende(self):
+        if self.app.Presentations.Count == 0 and not self.app.Visible:
+            self.app.Quit()
+
+
 def export(args):
+    renderer = renderer_waehlen(args.renderer)
     aufbau = lade(AUFBAU)
     pptx = Path(args.pptx).resolve()
     prs = Presentation(pptx)
@@ -443,23 +522,32 @@ def export(args):
     BILDER.mkdir(parents=True, exist_ok=True)
     for alt in BILDER.glob("f*.webp"):
         alt.unlink()
-    with tempfile.TemporaryDirectory() as t:
-        tmp = Path(t)
-        for stufe in range(max(anzahl.values())):
-            kopie = Presentation(pptx)
-            verstecke(kopie, aufbau_fuer(kopie, aufbau), stufe)
-            datei = tmp / f"stufe{stufe}.pptx"
-            kopie.save(datei)
-            pdf = soffice_pdf(datei, tmp)
-            seiten = {nr: f"f{nr:02d}-{stufe}.webp" for nr, n in anzahl.items() if stufe < n}
-            seiten_als_webp(pdf, seiten, tmp)
-            print(f"  Stufe {stufe}: {len(seiten)} Bilder")
-        if args.pdf:
-            ganz = soffice_pdf(pptx, tmp)
-            shutil.copy(ganz, args.pdf)
-            print(f"  PDF: {args.pdf}")
+    pp = PowerPoint() if renderer == "powerpoint" else None
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            tmp = Path(t)
+            for stufe in range(max(anzahl.values())):
+                kopie = Presentation(pptx)
+                verstecke(kopie, aufbau_fuer(kopie, aufbau), stufe)
+                datei = tmp / f"stufe{stufe}.pptx"
+                kopie.save(datei)
+                seiten = {nr: f"f{nr:02d}-{stufe}.webp" for nr, n in anzahl.items() if stufe < n}
+                if pp:
+                    pp.bilder(datei, seiten, tmp)
+                else:
+                    seiten_als_webp(soffice_pdf(datei, tmp), seiten, tmp)
+                print(f"  Stufe {stufe}: {len(seiten)} Bilder")
+            if args.pdf:
+                if pp:
+                    pp.pdf(pptx, Path(args.pdf))
+                else:
+                    shutil.copy(soffice_pdf(pptx, tmp), args.pdf)
+                print(f"  PDF: {args.pdf}")
+    finally:
+        if pp:
+            pp.ende()
     daten_schreiben(prs, pptx, anzahl)
-    print(f"export: {sum(anzahl.values())} Bilder in {BILDER.relative_to(ROOT)}, Daten in {FOLIEN_JSON.relative_to(ROOT)}")
+    print(f"export ({renderer}): {sum(anzahl.values())} Bilder in {BILDER.relative_to(ROOT)}, Daten in {FOLIEN_JSON.relative_to(ROOT)}")
 
 
 def daten_schreiben(prs, pptx: Path, anzahl: dict[int, int]):
@@ -497,6 +585,8 @@ def main():
     x = sub.add_parser("export", parents=[kurs], help="Folienbilder je Aufbauschritt und folien.json erzeugen")
     x.add_argument("--pptx", required=True)
     x.add_argument("--pdf", help="zusätzlich das vollständige PDF hierhin schreiben")
+    x.add_argument("--renderer", choices=["auto", "libreoffice", "powerpoint"], default="auto",
+                   help="womit die Bilder entstehen (auto: LibreOffice mit Poppler, sonst PowerPoint unter Windows)")
     x.set_defaults(f=export)
     args = ap.parse_args()
     kurs_waehlen(args.kurs)

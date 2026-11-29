@@ -10,7 +10,7 @@ import type { Folie } from "./folien";
 import type { CheckFrage } from "./wissenscheck";
 import type { GruppenId, ModulId } from "./ids";
 import { KURS_HAUPTDOMAIN } from "@/lib/edition";
-import { KURS_PADLET, LS_KEYS } from "@/lib/constants";
+import { KURS_PADLET, KURS_PADLET_INTENSIV, LS_KEYS } from "@/lib/constants";
 import fahrplanMitKi from "./fahrplan.json";
 import folienMitKi from "./folien.json";
 import { WISSENSCHECK } from "./wissenscheck";
@@ -127,11 +127,10 @@ export const KURSE: Record<KursId, KursDef> = {
     basis: "/intensiv",
     erklaert: "/intensiv/erklaert",
     app: `${KURS_HAUPTDOMAIN}/intensiv`,
-    // Padlet-Link des 3-Tage-Kurses fehlt noch (Spec §7); bis dahin keine Padlet-Angabe.
-    padlet: "",
+    padlet: KURS_PADLET_INTENSIV,
     fahrplan: alsFahrplan(fahrplanIntensiv),
     tage: TAGE_INTENSIV,
-    // Bis zum ersten `folien.py export --kurs intensiv` ein leerer Platzhalter (Bauplan: docs/kurs-intensiv-folienliste.md).
+    // Bis zum ersten `folien.py export --kurs intensiv` ein leerer Platzhalter (Foliensatz und Liste: docs/kurs-intensiv-folienliste.md).
     folien: folienIntensiv as KursDef["folien"],
     folienBasis: "/folien/intensiv",
     faden: [
