@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { KursLayout } from "@/components/kurs/KursLayout";
 import { UebungsListe } from "@/components/kurs/uebung/UebungsListe";
 import { uebungenFuer } from "@/data/kurs/uebungen";
@@ -43,6 +43,13 @@ function PromptKarte({ titel, text, hinweis }: { titel: string; text: string; hi
 export default function KursModulPage() {
   const { kurs, kursPfad } = useKurs();
   const { id = "" } = useParams();
+  const { hash } = useLocation();
+  // Sprung zu einem Abschnitt (z. B. #ueben von der Startseite); React Router scrollt nicht von selbst dorthin.
+  useEffect(() => {
+    if (!hash) return;
+    const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }), 50);
+    return () => window.clearTimeout(t);
+  }, [hash, id]);
   const x = modulImKurs(kurs, id);
   if (!x) {
     return (

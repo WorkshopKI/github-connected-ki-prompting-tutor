@@ -9,8 +9,8 @@ import { stationFuerGruppenAnker } from "@/data/kurs/gruppenarbeit";
 import { useKurs } from "@/contexts/KursContext";
 import { folienPfad, istFolienSeite, merkePosition, useZuletzt } from "@/lib/kursPosition";
 
-/** Blöcke des Tages als kleine Balken: erledigt, jetzt, noch offen. */
-function TagesBalken({ s }: { s: Station }) {
+/** Blöcke des Tages als kleine Balken: erledigt, jetzt, noch offen. Auch auf der Startseite (Jetzt-Karte). */
+export function TagesBalken({ s }: { s: Station }) {
   const { fp } = useKurs();
   const b = fp.blockById(s.block);
   const tag = fp.bloecke.filter((x) => x.tag === b.tag);
@@ -49,9 +49,12 @@ export function FahrplanLeiste() {
   const station =
     (pathname === kursPfad("gruppen") && hash ? stationFuerGruppenAnker(fp, kurs, hash) : undefined) ?? fp.stationFuerPfad(pathname, hash, zuletzt?.station);
 
+  // Nach dem Kurs (Position auf der letzten Station) bleibt sie dort, auch wenn jemand Module nachholt; sonst fiele
+  // die Startseite von „Weiterlernen“ auf „Jetzt im Kurs“ zurück. Nur das Blättern in den Folien setzt sie neu.
+  const abgeschlossen = zuletzt?.station === fp.stationen[fp.stationen.length - 1]?.id;
   useEffect(() => {
-    if (station && !istFolienSeite(kurs, pathname)) merkePosition(kurs, station.id);
-  }, [kurs, station, pathname]);
+    if (station && !abgeschlossen && !istFolienSeite(kurs, pathname)) merkePosition(kurs, station.id);
+  }, [kurs, station, pathname, abgeschlossen]);
 
   // Der Folien-Tab zeigt seine Lage selbst; die Startseite ist die Übersicht.
   if (istFolienSeite(kurs, pathname) || pathname.replace(/\/$/, "") === kursPfad()) return null;
