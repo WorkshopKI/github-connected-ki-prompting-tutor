@@ -33,7 +33,8 @@ export function JetztKarte({ station, aktuellesModul, className }: { station: St
   // Station ohne eigene Seite (Begrüßung, Gespräch auf der Übersicht): weiter zur nächsten Station mit eigener Seite.
   const eigeneSeite = station.pfad !== kurs.basis;
   const ziel = eigeneSeite ? station : fp.stationen.slice(fp.stationIndex(station) + 1).find((s) => s.pfad !== kurs.basis);
-  const zielText = !ziel ? undefined : eigeneSeite ? zielLabel(kurs, ziel) : `Weiter: ${stationKurztitel(ziel)}`;
+  // Im Knopf nur der Teil vor dem Doppelpunkt („Konto einrichten“), der volle Titel steht im Tooltip.
+  const zielText = !ziel ? undefined : eigeneSeite ? zielLabel(kurs, ziel) : `Weiter: ${stationKurztitel(ziel).split(":")[0]}`;
 
   return (
     <section aria-labelledby="jetzt" className={cn(KARTE, "px-4 py-3", className)}>
@@ -45,7 +46,7 @@ export function JetztKarte({ station, aktuellesModul, className }: { station: St
       </div>
       {/* Schmal: Knopf über die volle Breite unter dem Text, damit Modul und Folie lesbar bleiben. */}
       <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-        <div className="min-w-0 space-y-0.5">
+        <div className="min-w-0 flex-1 space-y-0.5">
           <p className="flex flex-wrap items-center gap-x-2 text-base font-semibold leading-6">
             <span>
               {TYP_LABEL[station.typ]}: {stationKurztitel(station)}
@@ -78,8 +79,14 @@ export function JetztKarte({ station, aktuellesModul, className }: { station: St
           )}
         </div>
         {ziel && zielText && (
-          <Link to={ziel.pfad} className={cn(KNOPF_PRIMAER, "h-11 justify-center sm:h-9")}>
-            {zielText} <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+          // ⚠️ Knopf höchstens halb so breit wie die Karte und Text gekürzt: sonst drückt ein langer Stationstitel
+          // die Textspalte zusammen und „Min · Folie“ läuft unter den Knopf.
+          <Link
+            to={ziel.pfad}
+            title={eigeneSeite ? undefined : stationKurztitel(ziel)}
+            className={cn(KNOPF_PRIMAER, "h-11 min-w-0 justify-center sm:h-9 sm:max-w-[50%]")}
+          >
+            <span className="truncate">{zielText}</span> <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           </Link>
         )}
       </div>
