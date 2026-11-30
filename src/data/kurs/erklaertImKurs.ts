@@ -36,9 +36,9 @@ export function imKurs(kurs: KursDef, slug: string): ImKurs | undefined {
   };
 }
 
-/** „Tag 1 · Block 2/7 · Folie 11“, ohne Folien „Tag 1 · Block 2/4“ */
+/** „Tag 1 · Folie 11“, ohne Folien „Tag 1“. Blöcke sehen nur die Leitung. */
 export function lektionLabel(kurs: KursDef, k: ImKurs): string {
-  const tag = `Tag ${k.block.tag} · Block ${k.block.nr}/${fahrplanVon(kurs).bloeckeJeTag(k.block.tag)}`;
+  const tag = `Tag ${k.block.tag}`;
   return k.folie ? `${tag} · Folie ${k.folie}` : tag;
 }
 

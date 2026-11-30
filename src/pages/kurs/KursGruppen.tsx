@@ -28,7 +28,7 @@ function AufgabeKarte({ x, aktuell }: { x: GruppeImKurs; aktuell: boolean }) {
   const { kurs, fp } = useKurs();
   const g = x.aufgabe;
   const st = stationDerAufgabe(fp, kurs, g);
-  const ort = st && [fp.blockLabel(st).replace(/^Tag \d · /, ""), fp.blockById(st.block).titel, folienLabel(st)].filter(Boolean).join(" · ");
+  const ort = st && [fp.blockById(st.block).titel, folienLabel(st)].filter(Boolean).join(" · ");
   return (
     <AccordionItem
       id={g.id}

@@ -22,10 +22,7 @@ export function KursAblauf({ aktiv, onWahl }: KursAblaufProps) {
           <ol className="grid gap-3">
             {fp.bloecke.filter((b) => b.tag === tag).map((b) => (
               <li key={b.id} className="rounded-lg border border-border bg-card p-3">
-                <div className="mb-1 text-sm font-semibold">
-                  <span className="text-ink-subtle">Block {b.nr} · </span>
-                  {b.titel}
-                </div>
+                <div className="mb-1 text-sm font-semibold">{b.titel}</div>
                 <ul className="grid gap-0.5">
                   {fp.stationen.filter((s) => s.block === b.id).map((s) => (
                     <li key={s.id}>

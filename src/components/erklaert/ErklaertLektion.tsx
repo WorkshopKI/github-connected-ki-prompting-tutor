@@ -44,7 +44,7 @@ export function ErklaertNachLektion({
       {animationenNachLektion(kurs).map((g) => (
         <section key={g.block?.id ?? "weitere"} className="grid gap-x-8 gap-y-3 py-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
           <div>
-            <p className="eyebrow mb-0.5">{g.block ? `Tag ${g.block.tag} · Block ${g.block.nr}` : "Weitere"}</p>
+            <p className="eyebrow mb-0.5">{g.block ? `Tag ${g.block.tag}` : "Weitere"}</p>
             <h2 className="font-semibold leading-snug">{g.block ? g.block.titel : "Ohne feste Stelle im Kurs"}</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 min-[1680px]:grid-cols-4">

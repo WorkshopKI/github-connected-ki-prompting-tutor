@@ -40,7 +40,7 @@ export function JetztKarte({ station, aktuellesModul, className }: { station: St
     <section aria-labelledby="jetzt" className={cn(KARTE, "px-4 py-3", className)}>
       <div className="flex items-center justify-between gap-3">
         <h2 id="jetzt" className="eyebrow">
-          Jetzt im Kurs · Tag {block.tag} · Block {block.nr} von {fp.bloeckeJeTag(block.tag)}
+          Jetzt im Kurs · Tag {block.tag}
         </h2>
         <TagesBalken s={station} />
       </div>

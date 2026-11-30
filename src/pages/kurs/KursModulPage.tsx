@@ -9,7 +9,10 @@ import { kursLink, moduleImKurs, modulImKurs } from "@/data/kurs/kursInhalt";
 import { erklaertBySlug } from "@/data/kurs/erklaert";
 import { useKurs } from "@/contexts/KursContext";
 import { DRUCK_WERKZEUGE, ModulWerkzeug } from "@/components/kurs/ModulWerkzeug";
+import { TYP_LABEL } from "@/data/kurs/fahrplan";
+import { modulDerStation } from "@/components/kurs/start/useKursStand";
 
+const ROTER_FADEN = new Set(["fragen", "gestalten", "steuern", "spezifizieren"]);
 const istKurs = (link?: string) => !!link && (link.startsWith("/kurs") || link.startsWith("/erklaert"));
 import { ArrowLeft, ArrowRight, Check, Copy, PlayCircle } from "lucide-react";
 import { OptionalBadge } from "@/components/kurs/OptionalBadge";
@@ -41,7 +44,7 @@ function PromptKarte({ titel, text, hinweis }: { titel: string; text: string; hi
 }
 
 export default function KursModulPage() {
-  const { kurs, kursPfad } = useKurs();
+  const { kurs, fp, kursPfad } = useKurs();
   const { id = "" } = useParams();
   const { hash } = useLocation();
   // Sprung zu einem Abschnitt (z. B. #ueben von der Startseite); React Router scrollt nicht von selbst dorthin.
@@ -72,6 +75,11 @@ export default function KursModulPage() {
   const uebung = m.uebung && (!m.uebung.link || uebungLink) ? m.uebung : undefined;
   // Steckbrief und Transferplan werden gedruckt: dann nur das Blatt, ohne den Rest der Modulseite.
   const aus = m.werkzeug && DRUCK_WERKZEUGE.has(m.werkzeug) ? "print:hidden" : "";
+  // Kopfzeile mit denselben Begriffen wie die Übersicht: Tag · Modul · (Disziplin des roten Fadens) · Art · Dauer.
+  // Kein „von 19“ und kein Block; „Verstehen“ und „Anwenden“ gehören nicht zum roten Faden und entfallen.
+  const station = fp.stationen.find((s) => modulDerStation(kurs.basis, s.pfad) === m.id);
+  const disziplin = ROTER_FADEN.has(m.disziplin) ? DISZIPLIN_LABEL[m.disziplin].replace(/^\d · /, "") : undefined;
+  const kopfzeile = [`Tag ${tag}`, `Modul ${nr}`, disziplin, station && TYP_LABEL[station.typ], m.dauer].filter(Boolean).join(" · ");
 
   return (
     <KursLayout>
@@ -80,7 +88,7 @@ export default function KursModulPage() {
       </Link>
       <PageHeader
         className={`mb-6 pb-4 ${aus}`}
-        eyebrow={`Modul ${nr} von ${alle.length} · Tag ${tag} · ${DISZIPLIN_LABEL[m.disziplin]} · ${m.dauer}`}
+        eyebrow={kopfzeile}
         title={m.titel}
         description={m.ziel}
       />
