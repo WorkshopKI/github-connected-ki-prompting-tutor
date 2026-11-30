@@ -4,6 +4,8 @@ import { animationenNachLektion, lektionLabel, type ImKurs } from "@/data/kurs/e
 import type { ErklaerEintrag } from "@/data/kurs/erklaert";
 import type { KursDef } from "@/data/kurs/kurse";
 import { cn } from "@/lib/utils";
+import { TagKlappKnopf } from "@/components/kurs/TagKlappKnopf";
+import { useTageZu } from "@/hooks/useTageZu";
 
 /** Karteninhalt einer Animation mit ihrer Lektion (App und Offline-Fassung); das Symbol steht vor dem Titel, nicht darüber. */
 export function ErklaertKarteInhalt({ e, k }: { e: ErklaerEintrag; k?: ImKurs }) {
@@ -39,12 +41,41 @@ export function ErklaertNachLektion({
   kurs: KursDef;
   verlinke: (e: ErklaerEintrag, inhalt: ReactNode, className: string) => ReactNode;
 }) {
+  const { istZu, umschalten } = useTageZu(kurs);
+  const gruppen = animationenNachLektion(kurs);
+  const ersteDesTages = (i: number) => !!gruppen[i].block && gruppen[i - 1]?.block?.tag !== gruppen[i].block!.tag;
   return (
     <div className="divide-y divide-border">
-      {animationenNachLektion(kurs).map((g) => (
+      {gruppen.map((g, i) => {
+        const tag = g.block?.tag;
+        const zu = tag !== undefined && istZu(tag);
+        // Ausgeblendeter Tag: eine Zeile statt seiner Lektionen.
+        if (zu && !ersteDesTages(i)) return null;
+        if (zu) {
+          const amTag = gruppen.filter((x) => x.block?.tag === tag);
+          const anzahl = amTag.reduce((n, x) => n + x.eintraege.length, 0);
+          return (
+            <section key={`tag-${tag}`} aria-label={`Tag ${tag}, ausgeblendet`} className="grid gap-x-8 gap-y-1 py-3 lg:grid-cols-[13rem_minmax(0,1fr)]">
+              <div>
+                <div className="mb-0.5 flex items-center justify-between gap-2">
+                  <p className="eyebrow">Tag {tag}</p>
+                  <TagKlappKnopf tag={tag} zu umschalten={() => umschalten(tag)} />
+                </div>
+                <h2 className="font-semibold leading-snug">{kurs.tage.find((t) => t.tag === tag)?.titel}</h2>
+              </div>
+              <p className="text-sm text-muted-foreground lg:self-end">
+                {anzahl} {anzahl === 1 ? "Animation" : "Animationen"}: {amTag.map((x) => x.block!.titel).join(" · ")}
+              </p>
+            </section>
+          );
+        }
+        return (
         <section key={g.block?.id ?? "weitere"} className="grid gap-x-8 gap-y-3 py-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
           <div>
-            <p className="eyebrow mb-0.5">{g.block ? `Tag ${g.block.tag}` : "Weitere"}</p>
+            <div className="mb-0.5 flex items-center justify-between gap-2">
+              <p className="eyebrow">{g.block ? `Tag ${g.block.tag}` : "Weitere"}</p>
+              {tag !== undefined && ersteDesTages(i) && <TagKlappKnopf tag={tag} zu={false} umschalten={() => umschalten(tag)} />}
+            </div>
             <h2 className="font-semibold leading-snug">{g.block ? g.block.titel : "Ohne feste Stelle im Kurs"}</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 min-[1680px]:grid-cols-4">
@@ -61,7 +92,8 @@ export function ErklaertNachLektion({
             )}
           </div>
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }

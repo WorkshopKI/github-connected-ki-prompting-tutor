@@ -69,7 +69,7 @@ export function JetztInfo({ station, zeilenTitel, naechsteMarkiert, className }:
   const titel = stationKurztitel(station);
   const danach = naechste && !naechsteMarkiert && naechste.id !== ziel?.id;
   const teile = [
-    <span key="typ" className="min-w-0 truncate font-semibold text-brand-soft-ink">
+    <span key="typ" className={cn("font-semibold text-brand-soft-ink", zeilenTitel && titel !== zeilenTitel ? "min-w-0 truncate" : "shrink-0")}>
       {TYP_LABEL[station.typ]}
       {zeilenTitel && titel !== zeilenTitel && `: ${titel}`}
     </span>,
@@ -86,7 +86,7 @@ export function JetztInfo({ station, zeilenTitel, naechsteMarkiert, className }:
       </TabLink>
     ),
     danach && (
-      <span key="danach" className="min-w-0 truncate" title={`Danach: ${stationKurztitel(naechste)} (${TYP_LABEL[naechste.typ]})`}>
+      <span key="danach" className="min-w-0 shrink-[10] truncate" title={`Danach: ${stationKurztitel(naechste)} (${TYP_LABEL[naechste.typ]})`}>
         danach <span className="text-foreground">{stationKurztitel(naechste)}</span>
       </span>
     ),

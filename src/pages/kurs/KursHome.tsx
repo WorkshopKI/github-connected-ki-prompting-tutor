@@ -12,6 +12,7 @@ import { moduleImKurs, uebungenImKurs } from "@/data/kurs/kursInhalt";
 import { uebungenFuer } from "@/data/kurs/uebungen";
 import { useKurs } from "@/contexts/KursContext";
 import { cn } from "@/lib/utils";
+import { useTageZu } from "@/hooks/useTageZu";
 
 /** Nach dem Kurs: alle Module oder nur die mit offenen Übungen. */
 function ModulFilter({ nurOffen, setNurOffen, gesamt, mitOffenen }: { nurOffen: boolean; setNurOffen: (v: boolean) => void; gesamt: number; mitOffenen: number }) {
@@ -50,6 +51,9 @@ export default function KursHome() {
   const kompakt = kurs.tage.length > 2;
   const live = stand.zustand === "live";
   const danach = stand.zustand === "danach";
+  const { istZu, umschalten } = useTageZu(kurs);
+  // Der heutige Tag bleibt offen, auch wenn er früher einmal ausgeblendet wurde: Dort steht die Jetzt-Zeile.
+  const zuAm = (tag: number) => istZu(tag) && !(live && stand.heute === tag);
 
   const hatOffene = (id: string) => uebungenFuer(id).some((u) => !erledigt.includes(u.id));
   const mitOffenen = module.filter((x) => hatOffene(x.modul.id)).length;
@@ -88,9 +92,10 @@ export default function KursHome() {
         {danach && mitOffenen > 0 && <ModulFilter nurOffen={nurOffen} setNurOffen={setNurOffen} gesamt={module.length} mitOffenen={mitOffenen} />}
 
         {/* Ist ein Modul aufgeklappt, wächst nur seine Karte; sonst gleich hohe Karten. */}
-        <div className={cn("grid grid-cols-1 gap-5", kompakt ? "lg:grid-cols-3" : "lg:grid-cols-2", (offen || filtern) && "items-start")}>
+        <div className={cn("grid grid-cols-1 gap-5", kompakt ? "lg:grid-cols-3" : "lg:grid-cols-2", (offen || filtern || kurs.tage.some((t) => zuAm(t.tag))) && "items-start")}>
           {kurs.tage.map((t) => {
             const tagesModule = module.filter((x) => x.tag === t.tag);
+            const istHeute = live && stand.heute === t.tag;
             return (
               <TagesKarte
                 key={t.tag}
@@ -103,6 +108,8 @@ export default function KursHome() {
                 jetzt={live && stand.heute === t.tag && stand.station ? { station: stand.station, modul: stand.jetztModul, nach: stand.nachModul } : undefined}
                 offen={offen}
                 setOffen={setOffen}
+                zu={zuAm(t.tag)}
+                umschalten={istHeute ? undefined : () => umschalten(t.tag)}
               />
             );
           })}

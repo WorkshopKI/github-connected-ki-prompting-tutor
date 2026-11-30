@@ -63,6 +63,8 @@ export const LS_KEYS = {
   KURS_CHECK: "kurs-wissenscheck",
   KURS_LIVE: "kurs-live",
   KURS_POSITION: "kurs-position",
+  /** Ausgeblendete Kurstage (number[]), je Kurs, gilt auf allen Seiten mit Tagesabschnitten. */
+  KURS_TAGE_ZU: "kurs-tage-zu",
   KURS_KONTO: "kurs-konto-checkliste",
   KURS_PROJEKT: "kurs-projekt",
   KURS_TRANSFER: "kurs-transfer",

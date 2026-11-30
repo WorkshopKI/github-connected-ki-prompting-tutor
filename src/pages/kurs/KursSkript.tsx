@@ -11,6 +11,9 @@ import { OptionalBadge } from "@/components/kurs/OptionalBadge";
 import { useKurs } from "@/contexts/KursContext";
 import { moduleImKurs, type ModulImKurs } from "@/data/kurs/kursInhalt";
 import { DISZIPLIN_LABEL } from "@/data/kurs/lernpfad";
+import { TagKlappKnopf } from "@/components/kurs/TagKlappKnopf";
+import { useTageZu } from "@/hooks/useTageZu";
+import { cn } from "@/lib/utils";
 
 function ModulAbschnitt({ x, link }: { x: ModulImKurs; link: string }) {
   const m = x.modul;
@@ -45,6 +48,7 @@ function ModulAbschnitt({ x, link }: { x: ModulImKurs; link: string }) {
 export default function KursSkript() {
   const { kurs, kursPfad } = useKurs();
   const alle = moduleImKurs(kurs);
+  const { istZu, umschalten } = useTageZu(kurs);
 
   return (
     <KursLayout>
@@ -67,9 +71,13 @@ export default function KursSkript() {
       <div className="grid gap-10 print:gap-6">
         {kurs.tage.map((t, i) => (
           <section key={t.tag} className={i > 0 ? "print:break-before-page" : undefined} aria-labelledby={`skript-tag-${t.tag}`}>
-            <h2 id={`skript-tag-${t.tag}`} className="mb-1 font-serif text-2xl font-semibold">Tag {t.tag} · {t.titel}</h2>
-            <p className="mb-4 text-sm text-muted-foreground">{t.text}</p>
-            <div className="grid gap-5 print:gap-3">
+            <div className="mb-1 flex items-baseline justify-between gap-3">
+              <h2 id={`skript-tag-${t.tag}`} className="font-serif text-2xl font-semibold">Tag {t.tag} · {t.titel}</h2>
+              <TagKlappKnopf tag={t.tag} zu={istZu(t.tag)} umschalten={() => umschalten(t.tag)} />
+            </div>
+            <p className={cn("text-sm text-muted-foreground", !istZu(t.tag) && "mb-4", istZu(t.tag) && "print:mb-4")}>{t.text}</p>
+            {/* Ausgeblendet nur am Bildschirm; gedruckt wird immer das ganze Skript. */}
+            <div className={cn("grid gap-5 print:grid print:gap-3", istZu(t.tag) && "hidden")}>
               {alle.filter((x) => x.tag === t.tag).map((x) => (
                 <ModulAbschnitt key={x.modul.id} x={x} link={kursPfad(x.modul.id)} />
               ))}

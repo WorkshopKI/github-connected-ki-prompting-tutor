@@ -7,6 +7,8 @@ import { useKurs } from "@/contexts/KursContext";
 import { LS_KEYS } from "@/lib/constants";
 import { loadFromStorage, saveToStorage } from "@/lib/storage";
 import { cn } from "@/lib/utils";
+import { TagKlappKnopf } from "@/components/kurs/TagKlappKnopf";
+import { useTageZu } from "@/hooks/useTageZu";
 import { Check, X } from "lucide-react";
 
 type Bestwerte = Record<string, number>;
@@ -45,7 +47,7 @@ function FrageKarte({ f, nr, name, wahl, fertig, waehle }: { f: CheckFrage; nr: 
  * Ein Kurstag wie auf „KI erklärt“: ab lg links Tag, Stand und Auswerten (mitlaufend), rechts die Fragen in zwei bis
  * drei Spalten. Schmal steht „Auswerten“ unter den Fragen, wo man nach der letzten Antwort ankommt.
  */
-function Check1Tag({ t, fragen }: { t: KursTag; fragen: CheckFrage[] }) {
+function Check1Tag({ t, fragen, zu, umschalten }: { t: KursTag; fragen: CheckFrage[]; zu: boolean; umschalten: () => void }) {
   const { kursSchluessel } = useKurs();
   const key = kursSchluessel(LS_KEYS.KURS_CHECK);
   const [wahl, setWahl] = useState<(number | null)[]>(fragen.map(() => null));
@@ -91,13 +93,20 @@ function Check1Tag({ t, fragen }: { t: KursTag; fragen: CheckFrage[] }) {
   );
 
   return (
-    <section id={`tag${t.tag}`} aria-labelledby={`t${t.tag}`} className="grid scroll-mt-28 gap-x-8 gap-y-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
+    <section id={`tag${t.tag}`} aria-labelledby={`t${t.tag}`} className={cn("grid scroll-mt-28 gap-x-8 gap-y-3 lg:grid-cols-[13rem_minmax(0,1fr)]", zu ? "py-3" : "py-5")}>
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <p className="eyebrow mb-0.5">Tag {t.tag}</p>
+        <div className="mb-0.5 flex items-center justify-between gap-2">
+          <p className="eyebrow">Tag {t.tag}</p>
+          <TagKlappKnopf tag={t.tag} zu={zu} umschalten={umschalten} />
+        </div>
         <h2 id={`t${t.tag}`} className="font-semibold leading-snug">{t.titel}</h2>
         {bisher !== undefined && <p className="mt-1 text-sm tabular-nums text-muted-foreground">Bisher bestes Ergebnis: {bisher} von {fragen.length}</p>}
-        {aktion("mt-3 hidden lg:flex")}
+        {!zu && aktion("mt-3 hidden lg:flex")}
       </div>
+      {zu ? (
+        <p className="text-sm text-muted-foreground lg:self-end">{fragen.length} Fragen ausgeblendet</p>
+      ) : (
+        <>
       <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {fragen.map((f, i) => (
           <FrageKarte
@@ -112,6 +121,8 @@ function Check1Tag({ t, fragen }: { t: KursTag; fragen: CheckFrage[] }) {
         ))}
       </ol>
       {aktion("lg:hidden")}
+        </>
+      )}
     </section>
   );
 }
@@ -128,6 +139,7 @@ function anzahlFragen(zahlen: number[]): string {
 /** Wissenscheck je Kurstag; breit und dicht wie „KI erklärt“, damit ein Tag fast ohne Scrollen passt. */
 export default function KursCheck() {
   const { kurs } = useKurs();
+  const { istZu, umschalten } = useTageZu(kurs);
   const tage = kurs.tage.filter((t) => kurs.wissenscheck[t.tag]?.length);
   return (
     <KursLayout breit>
@@ -139,7 +151,8 @@ export default function KursCheck() {
       />
       <div className="divide-y divide-border">
         {tage.map((t) => (
-          <Check1Tag key={t.tag} t={t} fragen={kurs.wissenscheck[t.tag]} />
+          // Beim Ausblenden bleiben gewählte Antworten erhalten (Zustand liegt in Check1Tag, das bleibt gemountet).
+          <Check1Tag key={t.tag} t={t} fragen={kurs.wissenscheck[t.tag]} zu={istZu(t.tag)} umschalten={() => umschalten(t.tag)} />
         ))}
       </div>
     </KursLayout>
