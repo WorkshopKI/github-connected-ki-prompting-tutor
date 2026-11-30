@@ -285,7 +285,7 @@ Verifikation:
 ## 7. Offene Fakten
 
 - **Tool-Stand:** Er ist mit Quellen geklärt (Anhang). Unklar bleiben die Punkte in Abschnitt 4 des Anhangs, etwa Gratis-Limits für Bilder, Kling und Hedra, NotebookLM-Tageslimits und einige Preise. Im Tool-Atlas stehen sie als „ohne feste Zahl“ und mit Stand-Datum. Gepflegt wird monatlich, wie `stand.ts`.
-- **Foliensatz:** gebaut (v14, 77 Folien). Ohne Poppler rendert `folien.py export` die Bilder mit PowerPoint.
+- **Foliensatz:** gebaut (v14, 77 Folien; seit 30.11.2026 v15 mit 80 Folien, siehe Folienliste). Ohne Poppler rendert `folien.py export` die Bilder mit PowerPoint.
 - **Agenten-Aufgabe:** Die Phasen ergeben 70 Minuten, die Station hatte 60. Geklärt: `agenten-aufgabe` 70 Minuten, `projekt` (Steckbrief) 20, Block 3 · 2 bleibt bei 90.
 - **Padlet des 3-Tage-Kurses:** geklärt, `t1p.de/ki-pad` (`KURS_PADLET_INTENSIV`, Folie 2).
 - **„KI erklärt“ ohne Folien:** Im 2-Tage-Kurs ordnet `animationen` jede Animation einer Foliennummer zu, daraus folgt der Block. Bis der 3-Tage-Satz steht (S6), gibt es keine Foliennummern; S2 ordnet die Animationen deshalb vorerst den Stationen zu. Erledigt: Seit dem Foliensatz stehen dort Foliennummern; `diffusion` wandert dabei von den Grundlagen zu `bilder` (Tag 2).

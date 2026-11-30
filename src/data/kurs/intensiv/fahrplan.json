@@ -1,7 +1,7 @@
 {
   "_hinweis": "Fahrplan des 3-Tage-Kurses „Generative KI in Beruf und Alltag“: Blöcke und Stationen, eine Quelle für App und Folien (scripts/folien/folien.py --kurs intensiv). Welche Module und Gruppenaufgaben an welchem Tag dran sind, steht in tage.ts. Folienbereiche (\"folien\") gehören zum Foliensatz unter \"foliensatz\". Kein Live-Code, keine QR-Codes, keine Kurzlinks. Spec: docs/specs/2026-11-29-kurs-intensiv.md",
-  "stand": "29.11.2026",
-  "foliensatz": "KI Kurs 3 Tage Intensiv-v14",
+  "stand": "30.11.2026",
+  "foliensatz": "KI Kurs 3 Tage Intensiv-v15",
   "bloecke": [
     { "id": "t1-b1", "tag": 1, "nr": 1, "titel": "Was ist generative KI?" },
     { "id": "t1-b2", "tag": 1, "nr": 2, "titel": "Text-KI im Vergleich" },
@@ -19,48 +19,48 @@
   "stationen": [
     { "id": "start", "block": "t1-b1", "titel": "Begrüßung und Organisatorisches", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv", "folien": [1, 6] },
     { "id": "konto", "block": "t1-b1", "titel": "Konto einrichten: Datenschutz, Sicherheit, Anweisungen", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/konto-einrichten", "folien": [7, 7] },
-    { "id": "grundlagen", "block": "t1-b1", "titel": "Was hinter ChatGPT & Co. steckt", "typ": "vortrag", "minuten": 45, "pfad": "/intensiv/wie-sprachmodelle-arbeiten", "folien": [8, 16] },
+    { "id": "grundlagen", "block": "t1-b1", "titel": "Was hinter ChatGPT & Co. steckt", "typ": "vortrag", "minuten": 45, "pfad": "/intensiv/wie-sprachmodelle-arbeiten", "folien": [8, 18] },
 
-    { "id": "recherche", "block": "t1-b2", "titel": "Websuche und Deep Research", "typ": "vortrag", "minuten": 30, "pfad": "/intensiv/recherche", "folien": [17, 18] },
-    { "id": "tool-vergleich", "block": "t1-b2", "titel": "Gruppe: Tool-Vergleich", "typ": "gruppe", "minuten": 60, "pfad": "/intensiv/gruppen#tool-vergleich", "folien": [19, 21] },
+    { "id": "recherche", "block": "t1-b2", "titel": "Websuche und Deep Research", "typ": "vortrag", "minuten": 30, "pfad": "/intensiv/recherche", "folien": [19, 20] },
+    { "id": "tool-vergleich", "block": "t1-b2", "titel": "Gruppe: Tool-Vergleich", "typ": "gruppe", "minuten": 60, "pfad": "/intensiv/gruppen#tool-vergleich", "folien": [21, 23] },
 
-    { "id": "acta", "block": "t1-b3", "titel": "Fragen mit der ACTA-Methode", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/fragen-mit-acta", "folien": [22, 25] },
-    { "id": "prompt-labor", "block": "t1-b3", "titel": "Gruppe: Prompt-Labor", "typ": "gruppe", "minuten": 35, "pfad": "/intensiv/gruppen#prompt-labor", "folien": [26, 26] },
-    { "id": "grenzen", "block": "t1-b3", "titel": "Grenzen, Datenschutz und Recht", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/grenzen-und-recht", "folien": [27, 30] },
+    { "id": "acta", "block": "t1-b3", "titel": "Fragen mit der ACTA-Methode", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/fragen-mit-acta", "folien": [24, 27] },
+    { "id": "prompt-labor", "block": "t1-b3", "titel": "Gruppe: Prompt-Labor", "typ": "gruppe", "minuten": 35, "pfad": "/intensiv/gruppen#prompt-labor", "folien": [28, 28] },
+    { "id": "grenzen", "block": "t1-b3", "titel": "Grenzen, Datenschutz und Recht", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/grenzen-und-recht", "folien": [29, 32] },
 
-    { "id": "anwendungsfall", "block": "t1-b4", "titel": "Gruppe: Mein Anwendungsfall", "typ": "gruppe", "minuten": 70, "pfad": "/intensiv/gruppen#eigener-anwendungsfall", "folien": [31, 31] },
-    { "id": "check-1", "block": "t1-b4", "titel": "Wissenscheck Tag 1", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv/check", "folien": [32, 32] },
+    { "id": "anwendungsfall", "block": "t1-b4", "titel": "Gruppe: Mein Anwendungsfall", "typ": "gruppe", "minuten": 70, "pfad": "/intensiv/gruppen#eigener-anwendungsfall", "folien": [33, 33] },
+    { "id": "check-1", "block": "t1-b4", "titel": "Wissenscheck Tag 1", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv/check", "folien": [34, 34] },
 
-    { "id": "bilder", "block": "t2-b1", "titel": "Bilder im Dialog erstellen", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/bilder", "folien": [33, 37] },
-    { "id": "bilder-gezielt", "block": "t2-b1", "titel": "Bilder gezielt beschreiben", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/bilder-gezielt", "folien": [38, 39] },
-    { "id": "video", "block": "t2-b1", "titel": "Video aus Text und Bild", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/video", "folien": [40, 42] },
-    { "id": "musik-und-stimme", "block": "t2-b1", "titel": "Musik und Stimme", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/musik-und-stimme", "folien": [43, 45] },
+    { "id": "bilder", "block": "t2-b1", "titel": "Bilder im Dialog erstellen", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/bilder", "folien": [35, 39] },
+    { "id": "bilder-gezielt", "block": "t2-b1", "titel": "Bilder gezielt beschreiben", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/bilder-gezielt", "folien": [40, 41] },
+    { "id": "video", "block": "t2-b1", "titel": "Video aus Text und Bild", "typ": "uebung", "minuten": 25, "pfad": "/intensiv/video", "folien": [42, 44] },
+    { "id": "musik-und-stimme", "block": "t2-b1", "titel": "Musik und Stimme", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/musik-und-stimme", "folien": [45, 47] },
 
-    { "id": "gestalten", "block": "t2-b2", "titel": "Kontext gestalten", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/gestalten", "folien": [46, 48] },
-    { "id": "ki-assistent", "block": "t2-b2", "titel": "Gruppe: Mein KI-Assistent", "typ": "gruppe", "minuten": 50, "pfad": "/intensiv/gruppen#ki-assistent", "folien": [49, 50] },
-    { "id": "artefakte", "block": "t2-b2", "titel": "Artefakte: vom Chat zum fertigen Ergebnis", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/artefakte", "optional": true, "folien": [51, 52] },
+    { "id": "gestalten", "block": "t2-b2", "titel": "Kontext gestalten", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/gestalten", "folien": [48, 50] },
+    { "id": "ki-assistent", "block": "t2-b2", "titel": "Gruppe: Mein KI-Assistent", "typ": "gruppe", "minuten": 50, "pfad": "/intensiv/gruppen#ki-assistent", "folien": [51, 53] },
+    { "id": "artefakte", "block": "t2-b2", "titel": "Artefakte: vom Chat zum fertigen Ergebnis", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/artefakte", "optional": true, "folien": [54, 55] },
 
-    { "id": "tools-kombinieren", "block": "t2-b3", "titel": "Gruppe: Tools kombinieren", "typ": "gruppe", "minuten": 90, "pfad": "/intensiv/gruppen#tools-kombinieren", "folien": [53, 55] },
+    { "id": "tools-kombinieren", "block": "t2-b3", "titel": "Gruppe: Tools kombinieren", "typ": "gruppe", "minuten": 90, "pfad": "/intensiv/gruppen#tools-kombinieren", "folien": [56, 58] },
 
-    { "id": "steuern", "block": "t2-b4", "titel": "Steuern: klares Ziel statt Regeln", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/steuern", "folien": [56, 56] },
-    { "id": "ergebnisse-bewerten", "block": "t2-b4", "titel": "Gruppe: Ergebnisse bewerten", "typ": "gruppe", "minuten": 35, "pfad": "/intensiv/gruppen#ergebnisse-bewerten", "folien": [57, 57] },
-    { "id": "best-prompt", "block": "t2-b4", "titel": "Best-Prompt-Kür im Padlet", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv", "folien": [58, 58] },
-    { "id": "check-2", "block": "t2-b4", "titel": "Wissenscheck Tag 2", "typ": "gespraech", "minuten": 15, "pfad": "/intensiv/check", "folien": [59, 59] },
+    { "id": "steuern", "block": "t2-b4", "titel": "Steuern: klares Ziel statt Regeln", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/steuern", "folien": [59, 59] },
+    { "id": "ergebnisse-bewerten", "block": "t2-b4", "titel": "Gruppe: Ergebnisse bewerten", "typ": "gruppe", "minuten": 35, "pfad": "/intensiv/gruppen#ergebnisse-bewerten", "folien": [60, 60] },
+    { "id": "best-prompt", "block": "t2-b4", "titel": "Best-Prompt-Kür im Padlet", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv", "folien": [61, 61] },
+    { "id": "check-2", "block": "t2-b4", "titel": "Wissenscheck Tag 2", "typ": "gespraech", "minuten": 15, "pfad": "/intensiv/check", "folien": [62, 62] },
 
-    { "id": "delegieren", "block": "t3-b1", "titel": "Delegieren an KI-Agenten", "typ": "demo", "minuten": 20, "pfad": "/intensiv/delegieren", "folien": [60, 62] },
-    { "id": "spezifizieren", "block": "t3-b1", "titel": "Spezifizieren: Aufträge für Agenten", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/spezifizieren", "folien": [63, 63] },
-    { "id": "mini-app", "block": "t3-b1", "titel": "Eine Mini-App bauen", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/mini-app", "folien": [64, 65] },
-    { "id": "automatisieren", "block": "t3-b1", "titel": "Abläufe automatisieren (Vorführung)", "typ": "demo", "minuten": 15, "pfad": "/intensiv/automatisieren", "optional": true, "folien": [66, 67] },
+    { "id": "delegieren", "block": "t3-b1", "titel": "Delegieren an KI-Agenten", "typ": "demo", "minuten": 20, "pfad": "/intensiv/delegieren", "folien": [63, 65] },
+    { "id": "spezifizieren", "block": "t3-b1", "titel": "Spezifizieren: Aufträge für Agenten", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/spezifizieren", "folien": [66, 66] },
+    { "id": "mini-app", "block": "t3-b1", "titel": "Eine Mini-App bauen", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/mini-app", "folien": [67, 68] },
+    { "id": "automatisieren", "block": "t3-b1", "titel": "Abläufe automatisieren (Vorführung)", "typ": "demo", "minuten": 15, "pfad": "/intensiv/automatisieren", "optional": true, "folien": [69, 70] },
 
-    { "id": "projekt", "block": "t3-b2", "titel": "Projekt-Steckbrief", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/projekt", "folien": [68, 69] },
-    { "id": "agenten-aufgabe", "block": "t3-b2", "titel": "Gruppe: Agenten-Aufgabe", "typ": "gruppe", "minuten": 70, "pfad": "/intensiv/gruppen#agenten-aufgabe", "folien": [70, 70] },
+    { "id": "projekt", "block": "t3-b2", "titel": "Projekt-Steckbrief", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/projekt", "folien": [71, 72] },
+    { "id": "agenten-aufgabe", "block": "t3-b2", "titel": "Gruppe: Agenten-Aufgabe", "typ": "gruppe", "minuten": 70, "pfad": "/intensiv/gruppen#agenten-aufgabe", "folien": [73, 73] },
 
-    { "id": "projektphase", "block": "t3-b3", "titel": "Gruppe: Projektphase und Vorstellung", "typ": "gruppe", "minuten": 90, "pfad": "/intensiv/gruppen#projektphase", "folien": [71, 72] },
+    { "id": "projektphase", "block": "t3-b3", "titel": "Gruppe: Projektphase und Vorstellung", "typ": "gruppe", "minuten": 90, "pfad": "/intensiv/gruppen#projektphase", "folien": [74, 75] },
 
-    { "id": "ki-im-betrieb", "block": "t3-b4", "titel": "KI im Betrieb einführen", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/ki-im-betrieb", "optional": true, "folien": [73, 73] },
-    { "id": "transfer", "block": "t3-b4", "titel": "Meine nächsten 30 Tage", "typ": "uebung", "minuten": 30, "pfad": "/intensiv/transfer", "folien": [74, 74] },
-    { "id": "check-3", "block": "t3-b4", "titel": "Wissenscheck Tag 3", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv/check", "folien": [75, 75] },
-    { "id": "abschluss", "block": "t3-b4", "titel": "Feedback und Abschluss", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv", "folien": [76, 77] }
+    { "id": "ki-im-betrieb", "block": "t3-b4", "titel": "KI im Betrieb einführen", "typ": "vortrag", "minuten": 20, "pfad": "/intensiv/ki-im-betrieb", "optional": true, "folien": [76, 76] },
+    { "id": "transfer", "block": "t3-b4", "titel": "Meine nächsten 30 Tage", "typ": "uebung", "minuten": 30, "pfad": "/intensiv/transfer", "folien": [77, 77] },
+    { "id": "check-3", "block": "t3-b4", "titel": "Wissenscheck Tag 3", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv/check", "folien": [78, 78] },
+    { "id": "abschluss", "block": "t3-b4", "titel": "Feedback und Abschluss", "typ": "gespraech", "minuten": 20, "pfad": "/intensiv", "folien": [79, 80] }
   ],
   "links": {},
   "animationen": {
@@ -68,18 +68,18 @@
     "tokens": 12,
     "bedeutungsraum": 12,
     "aufmerksamkeit": 13,
-    "training": 14,
-    "temperatur": 15,
-    "reasoning": 16,
-    "diffusion": 35,
-    "websuche": 17,
-    "halluzination": 28,
-    "daten": 29,
-    "kennzeichnung": 30,
-    "bias": 37,
-    "kontext-stapel": 47,
-    "kontextfenster": 48,
-    "agenten-schleife": 62
+    "training": 16,
+    "temperatur": 17,
+    "reasoning": 18,
+    "diffusion": 37,
+    "websuche": 19,
+    "halluzination": 30,
+    "daten": 31,
+    "kennzeichnung": 32,
+    "bias": 39,
+    "kontext-stapel": 49,
+    "kontextfenster": 50,
+    "agenten-schleife": 65
   },
   "qr": []
 }
