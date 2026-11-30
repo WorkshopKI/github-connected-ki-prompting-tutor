@@ -47,13 +47,13 @@ Der Zustand wird aus der gespeicherten Position des offenen Kurses abgeleitet, o
 | Zustand | Bedingung | Statuskarte | Primäraktion |
 |---|---|---|---|
 | Erster Besuch | keine Position gespeichert | „Willkommen im Kurs“, drei Schritte | „Folien öffnen“ (zweiter Tab) |
-| Im Kurs | Position vorhanden, nicht die letzte Station | „Jetzt im Kurs“ | je nach Station: „Zur Gruppenarbeit“, „Zur Übung“, „Zum Modul“, „Zum Wissenscheck“ |
+| Im Kurs | Position vorhanden, nicht die letzte Station | keine, die Jetzt-Zeile in der Tageskarte von heute (§3.4, seit 30.11.2026) | je nach Station: „Zur Gruppenarbeit“, „Zur Übung“, „Zum Modul“, „Zum Wissenscheck“ |
 | Nach dem Kurs | Position = letzte Station des Fahrplans | „Weiterlernen“ | „Übung fortsetzen“ |
 
 Abgeleitet wird außerdem:
 
 - **Heute:** der Tag des Blocks der Station.
-- **Aktuelles Modul:** das letzte Modul im selben Block bis zur Station. Beim Steuern-Duell ist das „Steuern“; bei Stationen ohne Modul im Block gibt es keins.
+- **Jetzt-Modul** (seit 30.11.2026, vorher „aktuelles Modul“ = letztes Modul im Block): das Modul, dessen Seite die Station ist. Ohne eigenes Modul (Gruppenarbeit, Wissenscheck, Begrüßung) gilt stattdessen das **Modul davor**: das letzte Modul desselben Tages vor der Station. Nach dessen Zeile steht die Station als eigene Zeile; gibt es keins, ganz oben.
 - **Schritt des roten Fadens:** der höchste Faden-Schritt, dessen Disziplin ein Modul bis zur Station hatte. Beim ersten Besuch ist es 0, nach dem Kurs sind alle erledigt.
 
 Hat die Station keine eigene Seite (Pfad = Übersicht, z. B. Begrüßung), führt die Primäraktion zur nächsten Station mit eigener Seite („Weiter: …“).
@@ -72,12 +72,7 @@ Ein Ablaufdatum gibt es bewusst nicht. Ein Kurs kann über Wochen verteilt sein.
   1. „Folien im zweiten Tab öffnen“, mit der Primäraktion.
   2. „Bei Claude oder ChatGPT anmelden“: Ein vorhandenes Konto reicht. Der Link führt zu Modul 1 und den Einstellungen dort.
   3. „Übungen hier abhaken“: Der Stand bleibt in diesem Browser.
-- **Jetzt im Kurs** (rechts neben dem Titel, damit der 2-Tage-Kurs bei 1280×800 ohne Scrollen bleibt):
-  - Tag, Block x von n und Blocksegmente.
-  - Stationstyp und Titel, dazu Optional, falls zutreffend.
-  - Modul, Dauer und Folie (Link in den Folien-Tab).
-  - „Danach: …“.
-  - Die Primäraktion.
+- ~~**Jetzt im Kurs** (rechts neben dem Titel)~~: entfallen am 30.11.2026, siehe §7. Die Position steht nur noch in der Jetzt-Zeile der Tageskarte (§3.4).
 - **Weiterlernen** (am selben Platz):
   - Übungen x von n mit Balken.
   - Die nächste offene Übung mit ihrem Modul.
@@ -85,7 +80,7 @@ Ein Ablaufdatum gibt es bewusst nicht. Ein Kurs kann über Wochen verteilt sein.
   - Ein Link zu den Folien.
   - Sind alle Übungen erledigt, führt die Primäraktion zum Wissenscheck.
 
-Abweichung vom Entwurf: Dort stand die Jetzt-Karte über die ganze Breite. Rechts neben dem Titel spart sie etwa 80 px, und nur so passt die Seite weiter in 800 px.
+Abweichung vom Entwurf (bis 30.11.2026): Dort stand die Jetzt-Karte über die ganze Breite. Rechts neben dem Titel spart sie etwa 80 px, und nur so passt die Seite weiter in 800 px.
 
 ### 3.3 Roter Faden mit Stand
 
@@ -102,7 +97,12 @@ Ohne Prop sieht der Faden aus wie bisher.
 - **Tageskopf:** „n Module · Übungen x von y“ statt der abgeschnittenen Themenliste. Die Themenliste bleibt als Tooltip.
   - Im Zustand „Im Kurs“ trägt der heutige Tag die Marke „Heute“.
   - Unter `lg` steht der heutige Tag oben, die anderen Tage sind eingeklappt.
-- **Modulzeile:** etwas dichter (py-2), das aktuelle Modul mit gefülltem Nummernkreis und „jetzt“.
+- **Modulzeile:** etwas dichter (py-2, ab lg py-1.5), das Jetzt-Modul mit gefülltem Nummernkreis und „jetzt“.
+- **Jetzt-Zeile** (seit 30.11.2026, nur an der Karte von heute, `JetztZeile.tsx`): der eine Ort der Übersicht, der sagt, wo der Kurs steht.
+  - Ist die Station eine Modulseite, bekommt die Modulzeile eine zweite Zeile: Typ (mit Stationstitel, wenn er vom Modultitel abweicht), Folie als Link in den Folien-Tab, ggf. „danach …“, rechts die Primäraktion. Die Dauer steht nur einmal (die des Moduls).
+  - Sonst steht die Station als eigene Zeile nach dem Modul davor: Ortsmarke statt Nummer, Titel, Optional, „jetzt“, darunter Typ · Minuten · Folie, rechts die Primäraktion.
+  - Ist die nächste Station ein Modul dieser Karte, trägt seine Zeile „als Nächstes“; sonst nennt die Jetzt-Zeile „danach …“ (gekürzt, voller Text im Tooltip). Führt der Knopf schon zur nächsten Station („Weiter: …“), entfällt beides.
+  - Mobil steht der Knopf über die volle Breite unter den Angaben.
 - **Übungs-Chip** statt umrandetem Knopf:
   - leise Fläche; offen in Ziegel-Soft, alles erledigt in Grün mit Haken;
   - Text nur „1/3“, damit Modultitel einzeilig bleiben. Das Wort „Übungen“ steht im Tageskopf, im Tooltip und für Screenreader.
@@ -122,7 +122,7 @@ Neuer Ordner `src/components/kurs/start/`, jede Datei unter 250 Zeilen:
 
 - `useKursStand.ts`
 - `WillkommenKarte.tsx`
-- `JetztKarte.tsx`
+- `JetztZeile.tsx` (bis 30.11.2026 `JetztKarte.tsx`)
 - `WeiterlernenKarte.tsx`
 - `TagesKarte.tsx` (mit Modulzeile)
 - `StartKacheln.tsx`
@@ -149,12 +149,12 @@ Es gibt keine Test-Infrastruktur (kein Test-Runner im Gate), daher kein S0 mit r
 
 1. `/kurs` ohne gespeicherte Position · öffnen · Karte „Willkommen im Kurs“ mit drei Schritten. Schritt 2 heißt „Bei Claude oder ChatGPT anmelden“ und sagt, dass ein vorhandenes Konto reicht. Auf der Seite gibt es genau einen Knopf in Ziegel: „Folien öffnen“.
 2. `/kurs` mit Position `steuern-duell` · öffnen:
-   - Die Karte „Jetzt im Kurs“ zeigt „Tag 2 · Block 3 von 7“ mit sieben Segmenten, „Gruppenarbeit“, „Steuern-Duell“, „Optional“ und „Folie 44“.
-   - „Danach“ nennt „Delegieren“.
-   - Die Primäraktion „Zur Gruppenarbeit“ führt zu `/kurs/gruppen#steuern-duell`.
-3. Wie 2 · Roter Faden: Schritte 1–2 erledigt, Schritt 3 mit „jetzt“, Schritt 4 offen. Tag 2 trägt „Heute“, Modul 10 („Steuern…“) trägt „jetzt“.
-4. Wie 2, bei 1280×800 · ohne Scrollen sichtbar: Kopf mit Statuskarte, roter Faden, alle 14 Module und „Üben und wiederholen“. Die Seite ist höchstens 800 px hoch.
-5. `/intensiv` mit Position `ki-assistent` · öffnen · „Tag 2 · Block 2 von 4“ mit vier Segmenten. Tag 2 trägt „Heute“, „Danach“ nennt „Artefakte“, drei Tageskarten.
+   - (seit 30.11.2026) In Tag 2 steht nach Modul 10 die Zeile „Steuern-Duell“ mit „Optional“, „jetzt“, „Gruppenarbeit · 25 Min · Folie 44“.
+   - Modul 11 („Delegieren…“) trägt „als Nächstes“.
+   - Die Primäraktion „Zur Gruppenarbeit“ führt zu `/kurs/gruppen#steuern-duell`. Sie ist der einzige Knopf in Ziegel, eine Jetzt-Karte im Kopf gibt es nicht.
+3. Wie 2 · Roter Faden: Schritte 1–2 erledigt, Schritt 3 mit „jetzt“, Schritt 4 offen. Tag 2 trägt „Heute“. Nur die Zeile „Steuern-Duell“ trägt „jetzt“.
+4. Wie 2, bei 1280×800 · ohne Scrollen sichtbar: Kopf, roter Faden, alle 14 Module mit Jetzt-Zeile und „Üben und wiederholen“. Die Seite ist höchstens 800 px hoch. Ebenso mit Position `start`, `lern-app` und `steuern`.
+5. `/intensiv` mit Position `ki-assistent` · öffnen · Tag 2 trägt „Heute“, nach Modul 10 steht die Zeile „Mein KI-Assistent“ mit „jetzt“, Modul 11 („Artefakte…“) trägt „als Nächstes“, drei Tageskarten.
 6. `/kurs` mit Position `abschluss` · öffnen:
    - Karte „Weiterlernen“ mit „x von 17 Übungen erledigt“, Primäraktion „Übung fortsetzen“ zum Modul der ersten offenen Übung.
    - Der Filter „Mit offenen Übungen“ ist aktiv und blendet Module ohne offene Übung aus.
@@ -179,3 +179,12 @@ Es gibt keine Test-Infrastruktur (kein Test-Runner im Gate), daher kein S0 mit r
 ## 7. Offene Fakten
 
 Keine.
+
+## 8. Nachtrag 30.11.2026: Position an einem Ort
+
+> „als user sehe ich ich bin in modul 1 an tag 1 (screen 2) aber oben rechts (screen 3) wird steht folie 7, dann danach ...., dann der button zur übung — sollte der user nicht nur einen ort haben (die übersicht) wo er sieht an welcher stelle er ist, wie es weiter geht etc.“ — freigegeben mit „Ja, so umbauen“.
+
+- Die Übersicht zeigte die Position dreimal: Jetzt-Karte im Kopf (mit dem Modultitel zweimal), „Heute“ am Tag, „jetzt“ an der Modulzeile.
+- Jetzt steht sie nur noch in der Jetzt-Zeile der Tageskarte (§3.4). Die Jetzt-Karte ist entfallen, der Kopf zeigt im Kurs nur Titel und Kennzahlen. „Heute“ bleibt.
+- Stationen ohne Modul (im 3-Tage-Kurs 14 von 33) bekommen eine eigene Zeile an ihrer Stelle im Ablauf; vorher markierte die Übersicht dann das letzte Modul im Block.
+- Damit der 2-Tage-Kurs mit der zusätzlichen Zeile in 800 px bleibt, sind die Modulzeilen ab lg 4 px flacher (py-1.5) und die Angaben der Jetzt-Zeile einzeilig.

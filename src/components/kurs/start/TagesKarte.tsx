@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { OptionalBadge } from "@/components/kurs/OptionalBadge";
@@ -7,12 +7,17 @@ import { useKurs } from "@/contexts/KursContext";
 import { DISZIPLIN_LABEL } from "@/data/kurs/lernpfad";
 import type { ModulImKurs } from "@/data/kurs/kursInhalt";
 import type { KursTag } from "@/data/kurs/kurse";
+import type { Station } from "@/data/kurs/fahrplan";
 import { cn } from "@/lib/utils";
+import { JetztInfo, JetztKnopf, StationZeile, useNaechstesModul, type JetztImKurs } from "./JetztZeile";
 import { KARTE } from "./stil";
 
 interface ZeileProps {
   x: ModulImKurs;
-  jetzt: boolean;
+  /** Station, wenn diese Zeile die Jetzt-Zeile ist. */
+  jetzt?: Station;
+  naechstes: boolean;
+  naechsteMarkiert: boolean;
   offen: boolean;
   umschalten: () => void;
   kompakt: boolean;
@@ -23,7 +28,7 @@ interface ZeileProps {
  * und klappt die Übungen des Moduls direkt unter der Zeile auf. Im 3-Tage-Kurs (`kompakt`) stehen Chip, Dauer und
  * Pfeil unter dem Titel, damit er die ganze Breite hat.
  */
-function ModulZeile({ x, jetzt, offen, umschalten, kompakt }: ZeileProps) {
+function ModulZeile({ x, jetzt, naechstes, naechsteMarkiert, offen, umschalten, kompakt }: ZeileProps) {
   const { kursPfad } = useKurs();
   const { modul: m, nr } = x;
   const panelId = `uebungen-${m.id}`;
@@ -35,7 +40,7 @@ function ModulZeile({ x, jetzt, offen, umschalten, kompakt }: ZeileProps) {
           oder drei Tageskarten nebeneinander) rutscht die dritte Zelle in eine zweite Zeile unter den Titel. */}
       <div
         className={cn(
-          "group relative grid items-center gap-x-3 gap-y-1 px-4 py-2 transition-colors duration-100 hover:bg-accent",
+          "group relative grid items-center gap-x-3 gap-y-1 px-4 py-2 transition-colors duration-100 lg:py-1.5 hover:bg-accent",
           kompakt ? "grid-cols-[1.75rem_minmax(0,1fr)]" : "grid-cols-[1.75rem_minmax(0,1fr)] sm:grid-cols-[1.75rem_minmax(0,1fr)_auto]",
           jetzt && "bg-brand-soft hover:bg-brand-soft",
         )}
@@ -65,12 +70,19 @@ function ModulZeile({ x, jetzt, offen, umschalten, kompakt }: ZeileProps) {
             </span>
           )}
           {jetzt && <span className="text-xs font-semibold text-brand-soft-ink">jetzt</span>}
+          {naechstes && <span className="text-xs text-ink-subtle">als Nächstes</span>}
         </span>
         <span className={cn("col-start-2 flex items-center gap-3 whitespace-nowrap text-xs text-ink-subtle", !kompakt && "sm:col-start-auto")}>
           {knopf}
           {m.dauer}
           <span className={cn("ml-auto", !kompakt && "sm:ml-0")}>{pfeil}</span>
         </span>
+        {jetzt && (
+          <div className="col-[2/-1] flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+            <JetztInfo station={jetzt} zeilenTitel={m.titel} naechsteMarkiert={naechsteMarkiert} />
+            <JetztKnopf station={jetzt} />
+          </div>
+        )}
       </div>
       {offen && <UebungsPanel modulId={m.id} id={panelId} />}
     </li>
@@ -87,19 +99,27 @@ interface TagesKarteProps {
   heute?: boolean;
   /** Unter lg eingeklappt (im Kurs: alle Tage außer heute). */
   klappbar?: boolean;
-  aktuellesModul?: string;
+  /** Nur an der Karte von heute: wo der Kurs steht. */
+  jetzt?: JetztImKurs;
   offen: string | null;
   setOffen: (id: string | null) => void;
 }
 
 /**
- * Tageskarte der Übersicht: Kopf mit Zahl der Module und eigenem Übungsstand, im Kurs die Marke „Heute“.
+ * Tageskarte der Übersicht: Kopf mit Zahl der Module und eigenem Übungsstand, im Kurs die Marke „Heute“ und die
+ * Jetzt-Zeile (der einzige Ort der Übersicht, der sagt, wo der Kurs steht, mit Folie, Danach und Primäraktion).
  * Unter lg steht der heutige Tag oben, die anderen sind eingeklappt. Spec: docs/specs/2026-11-29-kurs-startseite.md §3.4
  */
-export function TagesKarte({ tag: t, module, sichtbar, kompakt, heute, klappbar, aktuellesModul, offen, setOffen }: TagesKarteProps) {
+export function TagesKarte({ tag: t, module, sichtbar, kompakt, heute, klappbar, jetzt, offen, setOffen }: TagesKarteProps) {
   const stand = useUebungsStand(module.map((x) => x.modul.id));
   const [auf, setAuf] = useState(false);
   const listeId = `module-tag-${t.tag}`;
+  const inListe = (id?: string) => !!id && sichtbar.some((x) => x.modul.id === id);
+  const naechstesModul = useNaechstesModul(jetzt?.station);
+  const naechsteMarkiert = inListe(naechstesModul) && naechstesModul !== jetzt?.modul;
+  // Station ohne Modulzeile in dieser Karte: eigene Zeile nach dem Modul davor (-1 → ganz oben).
+  const stationsZeile = jetzt && !inListe(jetzt.modul) && <StationZeile station={jetzt.station} naechsteMarkiert={naechsteMarkiert} />;
+  const nachIndex = stationsZeile ? sichtbar.findIndex((x) => x.modul.id === jetzt.nach) : -1;
   return (
     <section aria-labelledby={`t${t.tag}`} className={cn(KARTE, "overflow-hidden", heute && "order-first lg:order-none")}>
       {/* Drei Karten nebeneinander: Kopf immer zweizeilig, damit die Zeilen aller Tage auf gleicher Höhe beginnen. */}
@@ -129,15 +149,20 @@ export function TagesKarte({ tag: t, module, sichtbar, kompakt, heute, klappbar,
         </button>
       )}
       <ol id={listeId} className={cn("divide-y divide-border", klappbar && !auf && "hidden lg:block", klappbar && "border-t border-border lg:border-t-0")}>
-        {sichtbar.map((x) => (
-          <ModulZeile
-            key={x.modul.id}
-            x={x}
-            jetzt={x.modul.id === aktuellesModul}
-            offen={offen === x.modul.id}
-            umschalten={() => setOffen(offen === x.modul.id ? null : x.modul.id)}
-            kompakt={kompakt}
-          />
+        {nachIndex === -1 && stationsZeile}
+        {sichtbar.map((x, i) => (
+          <Fragment key={x.modul.id}>
+            <ModulZeile
+              x={x}
+              jetzt={jetzt && x.modul.id === jetzt.modul ? jetzt.station : undefined}
+              naechstes={naechsteMarkiert && x.modul.id === naechstesModul}
+              naechsteMarkiert={naechsteMarkiert}
+              offen={offen === x.modul.id}
+              umschalten={() => setOffen(offen === x.modul.id ? null : x.modul.id)}
+              kompakt={kompakt}
+            />
+            {i === nachIndex && stationsZeile}
+          </Fragment>
         ))}
       </ol>
       {sichtbar.length === 0 && <p className="px-4 py-3 text-sm text-muted-foreground">Alle Übungen dieses Tages erledigt.</p>}

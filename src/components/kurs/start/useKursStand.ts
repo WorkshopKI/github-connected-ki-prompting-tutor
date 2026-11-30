@@ -16,8 +16,11 @@ export interface KursStand {
   station?: Station;
   /** Tag der Station, nur im Zustand „live“. */
   heute?: number;
-  /** Letztes Modul im Block der Station bis zu ihr, nur im Zustand „live“. */
-  aktuellesModul?: string;
+  /** Modul, dessen Seite die Station ist; dann ist seine Zeile in der Tageskarte die Jetzt-Zeile. Nur „live“. */
+  jetztModul?: string;
+  /** Station ohne eigenes Modul: Modul, nach dessen Zeile die Station als eigene Zeile steht
+   *  (letztes Modul desselben Tages davor; fehlt → ganz oben). Nur „live“. */
+  nachModul?: string;
   /** 0 = noch kein Schritt erreicht, 1…n = aktueller Schritt, n + 1 = alle erledigt. */
   fadenSchritt: number;
 }
@@ -37,15 +40,16 @@ export function useKursStand(): KursStand {
   const index = fp.stationIndex(station);
   if (index === fp.stationen.length - 1) return { zustand: "danach", station, fadenSchritt: kurs.faden.length + 1 };
 
-  const bisher = fp.stationen.slice(0, index + 1);
+  const heute = fp.blockById(station.block).tag;
   let fadenSchritt = 0;
-  let aktuellesModul: string | undefined;
-  for (const s of bisher) {
+  let nachModul: string | undefined;
+  for (const s of fp.stationen.slice(0, index + 1)) {
     const id = modulDerStation(kurs.basis, s.pfad);
     if (!id) continue;
     const schritt = kurs.faden.find((f) => f.id === modulById(id)?.disziplin);
     if (schritt) fadenSchritt = Math.max(fadenSchritt, schritt.nr);
-    if (s.block === station.block) aktuellesModul = id;
+    if (s !== station && fp.blockById(s.block).tag === heute) nachModul = id;
   }
-  return { zustand: "live", station, heute: fp.blockById(station.block).tag, aktuellesModul, fadenSchritt };
+  const jetztModul = modulDerStation(kurs.basis, station.pfad);
+  return { zustand: "live", station, heute, jetztModul, nachModul: jetztModul ? undefined : nachModul, fadenSchritt };
 }

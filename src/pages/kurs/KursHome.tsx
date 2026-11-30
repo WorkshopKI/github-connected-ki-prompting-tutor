@@ -3,7 +3,6 @@ import { KursLayout } from "@/components/kurs/KursLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { RoterFaden } from "@/components/kurs/RoterFaden";
 import { useErledigt } from "@/components/kurs/uebung/useErledigt";
-import { JetztKarte } from "@/components/kurs/start/JetztKarte";
 import { StartKacheln } from "@/components/kurs/start/StartKacheln";
 import { TagesKarte } from "@/components/kurs/start/TagesKarte";
 import { WeiterlernenKarte } from "@/components/kurs/start/WeiterlernenKarte";
@@ -34,8 +33,9 @@ function ModulFilter({ nurOffen, setNurOffen, gesamt, mitOffenen }: { nurOffen: 
 }
 
 /**
- * Kursübersicht `/kurs` bzw. `/intensiv` in drei Zuständen (erster Besuch, im Kurs, nach dem Kurs): eine Statuskarte
- * mit der einen Primäraktion, der rote Faden mit Stand, die Tageskarten und „Üben und wiederholen“.
+ * Kursübersicht `/kurs` bzw. `/intensiv` in drei Zuständen (erster Besuch, im Kurs, nach dem Kurs): die eine
+ * Primäraktion (Willkommens- bzw. Weiterlernen-Karte, im Kurs die Jetzt-Zeile in der Tageskarte von heute),
+ * der rote Faden mit Stand, die Tageskarten und „Üben und wiederholen“.
  * Im Kurs passt der 2-Tage-Kurs bei 1280 × 800 px ohne Scrollen auf den Bildschirm.
  * Spec: docs/specs/2026-11-29-kurs-startseite.md
  */
@@ -72,11 +72,14 @@ export default function KursHome() {
             {kopf}
             <WillkommenKarte />
           </>
+        ) : live ? (
+          // Im Kurs steht die Position nur in der Tageskarte von heute (Jetzt-Zeile), nicht noch einmal im Kopf.
+          <div className="border-b border-border pb-4">{kopf}</div>
         ) : (
           // grid-cols-1 (minmax(0,1fr)): sonst wächst die Spalte schmal auf die Breite der einzeiligen Texte in der Karte.
           <div className="grid grid-cols-1 gap-4 border-b border-border pb-4 xl:grid-cols-[minmax(0,1fr)_36rem] xl:items-end">
             {kopf}
-            {live && stand.station ? <JetztKarte station={stand.station} aktuellesModul={stand.aktuellesModul} /> : <WeiterlernenKarte />}
+            <WeiterlernenKarte />
           </div>
         )}
 
@@ -97,7 +100,7 @@ export default function KursHome() {
                 kompakt={kompakt}
                 heute={live && stand.heute === t.tag}
                 klappbar={live && stand.heute !== t.tag}
-                aktuellesModul={stand.aktuellesModul}
+                jetzt={live && stand.heute === t.tag && stand.station ? { station: stand.station, modul: stand.jetztModul, nach: stand.nachModul } : undefined}
                 offen={offen}
                 setOffen={setOffen}
               />
