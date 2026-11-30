@@ -1,5 +1,5 @@
 /* ── Wissenscheck am Ende jedes Kurstags ──
- * Je Tag sechs Fragen mit einer richtigen Antwort und kurzer Erklärung.
+ * Je Tag mindestens sechs Fragen mit einer richtigen Antwort und kurzer Erklärung.
  * Läuft offline; Ergebnis bleibt nur im Browser.
  */
 
@@ -17,6 +17,12 @@ export const WISSENSCHECK: Record<1 | 2, CheckFrage[]> = {
       antworten: ["Sie wird aus einer Datenbank mit fertigen Antworten geholt.", "Das Modell berechnet Wort für Wort, was wahrscheinlich folgt.", "Ein Mensch im Hintergrund schreibt mit."],
       richtig: 1,
       erklaerung: "Sprachmodelle hängen immer das nächste wahrscheinliche Wort an. Darum wirkt Kontext im Prompt so stark.",
+    },
+    {
+      frage: "„Der Pokal passt nicht in den Koffer, weil er zu klein ist.“ Woran erkennt das Modell, dass „er“ der Koffer ist?",
+      antworten: ["An der Grammatik: „er“ meint immer das letzte Hauptwort.", "Es achtet auf die anderen Wörter im Satz, hier vor allem auf „klein“.", "Gar nicht, es rät zufällig."],
+      richtig: 1,
+      erklaerung: "Aufmerksamkeit: Jedes Wort holt sich Bedeutung von den anderen. Mit „groß“ statt „klein“ wäre „er“ der Pokal. Was nicht im Text steht, kann das Modell nicht beachten.",
     },
     {
       frage: "Wofür steht das C in ACTA?",

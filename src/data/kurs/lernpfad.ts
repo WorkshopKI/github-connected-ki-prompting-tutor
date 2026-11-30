@@ -131,7 +131,7 @@ const MODULE_BASIS: KursModul[] = [
     kernpunkte: [
       "Ein Sprachmodell sagt immer nur das nächste Wort (genauer: Token) vorher, auf Grundlage des gesamten bisherigen Textes.",
       "Die Wahrscheinlichkeiten hat es aus sehr vielen Texten gelernt. Es schlägt nichts nach, solange es nicht im Web sucht.",
-      "Aufmerksamkeit (Attention) sorgt dafür, dass „Bank“ im Park etwas anderes bedeutet als „Bank“ beim Geld.",
+      "Aufmerksamkeit (Attention): Jedes Wort fragt alle anderen, welche ihm seine Bedeutung klären. So ist „Bank“ im Park etwas anderes als beim Geld, und „er“ ist mal der Pokal, mal der Koffer.",
       "Kontext im Prompt verschiebt die Wahrscheinlichkeiten. Darum wirkt gutes Prompting.",
       "Seit 2024 denken viele Modelle vor der Antwort in Zwischenschritten (Reasoning). Das Grundprinzip bleibt gleich.",
     ],

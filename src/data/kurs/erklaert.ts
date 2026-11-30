@@ -19,7 +19,7 @@ export interface ErklaerEintrag {
 export const ERKLAERT: ErklaerEintrag[] = [
   { slug: "naechstes-wort", nr: 1, titel: "Das nächste Wort", frage: "Wie schreibt ein Sprachmodell?", gruppe: "Wie KI rechnet", komponente: lazy(() => import("@/components/erklaert/animations/NaechstesWort")) },
   { slug: "tokens", nr: 2, titel: "Tokens", frage: "Wie sieht ein Modell Text?", gruppe: "Wie KI rechnet", komponente: lazy(() => import("@/components/erklaert/animations/Tokens")) },
-  { slug: "aufmerksamkeit", nr: 3, titel: "Aufmerksamkeit", frage: "Woher weiß das Modell, welche „Bank“ gemeint ist?", gruppe: "Wie KI rechnet", komponente: lazy(() => import("@/components/erklaert/animations/Aufmerksamkeit")) },
+  { slug: "aufmerksamkeit", nr: 3, titel: "Aufmerksamkeit", frage: "Woher weiß das Modell, was „Bank“ oder „er“ meint?", gruppe: "Wie KI rechnet", komponente: lazy(() => import("@/components/erklaert/animations/Aufmerksamkeit")) },
   { slug: "kontext-stapel", nr: 11, titel: "Was das Modell sieht", frage: "Was liest die KI außer meiner Frage?", gruppe: "Wie KI rechnet", komponente: lazy(() => import("@/components/erklaert/animations/KontextStapel")) },
   { slug: "halluzination", nr: 12, titel: "Halluzination", frage: "Warum klingt auch Falsches so überzeugend?", gruppe: "Sicher arbeiten", komponente: lazy(() => import("@/components/erklaert/animations/Halluzination")) },
   { slug: "daten", nr: 15, titel: "Wohin gehen meine Daten?", frage: "Was passiert mit dem, was ich eintippe?", gruppe: "Sicher arbeiten", komponente: lazy(() => import("@/components/erklaert/animations/DatenWeg")) },
