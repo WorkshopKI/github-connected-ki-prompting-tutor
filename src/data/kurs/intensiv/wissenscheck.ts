@@ -1,6 +1,6 @@
 /* ── Wissenscheck des 3-Tage-Kurses ──
  * Tag 1 übernimmt die Fragen des 2-Tage-Kurses. Tag 2 (Bild, Video, Musik, Assistent, Bewerten) und
- * Tag 3 (Agenten, Mini-App, Projekt, Transfer) bekommen je mindestens sechs eigene Fragen (S4, S5);
+ * Tag 3 (Agenten, NotebookLM, Mini-App, Projekt, Transfer) bekommen je mindestens sechs eigene Fragen (S4, S5);
  * passende Fragen aus Tag 2 des 2-Tage-Kurses (Steuern, Agenten) werden übernommen, nicht kopiert.
  * Ergebnis bleibt nur im Browser, je Kurs getrennt (`kursSchluessel(LS_KEYS.KURS_CHECK)`).
  * Spec: docs/specs/2026-11-29-kurs-intensiv.md (§3.2, §3.6)
@@ -56,6 +56,12 @@ const TAG3: CheckFrage[] = [
     antworten: ["Der Workflow folgt festen Schritten, der Agent wählt seine Schritte selbst.", "Ein Workflow nutzt nie KI.", "Ein Agent braucht keinen Auftrag."],
     richtig: 0,
     erklaerung: "Workflows sind vorhersehbar und gut prüfbar. Agenten sind flexibel, brauchen aber klare Grenzen und Freigaben.",
+  },
+  {
+    frage: "NotebookLM hat dir aus deinen Unterlagen eine Antwort mit Belegnummern gegeben. Was gilt?",
+    antworten: ["Mit Belegen ist die Antwort sicher richtig.", "Wichtige Aussagen prüfst du, indem du den Beleg anklickst und die Stelle liest.", "Belege braucht man nur bei der Websuche."],
+    richtig: 1,
+    erklaerung: "NotebookLM stützt sich auf deine Quellen, kann sie aber verkürzen oder falsch zusammenfassen. Der Beleg führt dich direkt zur Stelle.",
   },
   {
     frage: "In Lovable hast du nur wenige Credits am Tag. Wie gehst du vor?",

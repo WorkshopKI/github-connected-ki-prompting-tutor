@@ -1,6 +1,6 @@
 # Folienliste: 3-Tage-Kurs „Generative KI in Beruf und Alltag“
 
-Stand 30.11.2026. Der Foliensatz ist gebaut: **`KI Kurs 3 Tage Intensiv-v15.pptx`** im Materialordner `3 Tage KI Intensiv Kurs` (Spec `docs/specs/2026-11-29-kurs-intensiv.md`, §3.4, Q6 und Q12).
+Stand 30.11.2026. Der Foliensatz ist gebaut: **`KI Kurs 3 Tage Intensiv-v16.pptx`** im Materialordner `3 Tage KI Intensiv Kurs` (Spec `docs/specs/2026-11-29-kurs-intensiv.md`, §3.4, Q6 und Q12).
 
 - 80 Folien: 44 aus v33, 11 davon angepasst, und 36 neue Folien im Stil von v33, jeweils nach einer v33-Folie als Muster. v15 ergänzt drei Folien (14, 15, 51), angeregt durch den NotebookLM-Satz „Decoding the Glass Box“; aus ihm ist kein Bild übernommen.
 - Die Folienbereiche je Station stehen als `"folien": [von, bis]` in `src/data/kurs/intensiv/fahrplan.json`, die Animationen als Foliennummern unter `animationen`.
@@ -8,14 +8,14 @@ Stand 30.11.2026. Der Foliensatz ist gebaut: **`KI Kurs 3 Tage Intensiv-v15.pptx
 - **v33** = `Kurs-ChatGPT-Einführung-und-Fortgeschrittene-Nov2026-v33.pptx` (2-Tage-Kurs). Aus v11 (`KI Kurs 3 Tage Intensiv-v11.pptx`) ist keine Folie übernommen.
 - Keine QR-Codes, keine Kurzlinks, kein Live-Code (Q13). Adresse der Lern-App: `prompting-studio.kilab.org/intensiv`.
 
-**Neu bauen und exportieren** (im Repo-Ordner, der Satz `v15` ist schon gebaut):
+**Neu bauen und exportieren** (im Repo-Ordner, der Satz `v16` ist schon gebaut):
 
 ```
-python scripts/folien/folien.py bauen  --kurs intensiv --ein <Satz ohne Aufbau>.pptx --aus "KI Kurs 3 Tage Intensiv-v15.pptx"
-python scripts/folien/folien.py export --kurs intensiv --pptx "KI Kurs 3 Tage Intensiv-v15.pptx"
+python scripts/folien/folien.py bauen  --kurs intensiv --ein <Satz ohne Aufbau>.pptx --aus "KI Kurs 3 Tage Intensiv-v16.pptx"
+python scripts/folien/folien.py export --kurs intensiv --pptx "KI Kurs 3 Tage Intensiv-v16.pptx"
 ```
 
-`bauen` setzt Fußzeile, Schrittleiste, Abschnitte je Block und den Aufbau. Kleine Korrekturen gehen direkt in v15. `export` braucht LibreOffice und Poppler (`pdftoppm`).
+`bauen` setzt Fußzeile, Schrittleiste, Abschnitte je Block und den Aufbau. Kleine Korrekturen gehen direkt in v16. `export` braucht LibreOffice und Poppler (`pdftoppm`).
 
 Wer Folien einfügt oder löscht, muss `folien` und `animationen` in `intensiv/fahrplan.json` und die Nummern in `aufbau-intensiv.json` nachziehen.
 
@@ -132,7 +132,7 @@ Wer Folien einfügt oder löscht, muss `folien` und `animationen` in `intensiv/f
 | 63 | `delegieren` | neu nach v33 F37 | Vom Auftrag zum eigenen Projekt |
 | 64 |  | v33 F45 | Agenten arbeiten allein, freigeben tust du |
 | 65 |  | v33 F46 | Webseiten können Agenten austricksen |
-| 66 | `spezifizieren` | v33 F47 | Ein Auftrag, den ein Agent allein erledigen kann |
+| 66 | `notebooklm` | v15 F66, umgeschrieben | Fragen an die eigenen Unterlagen |
 | 67 | `mini-app` | neu nach v33 F41 | Aus einer Beschreibung wird eine Web-App |
 | 68 |  | neu nach v33 F25 | Der erste Auftrag an den App-Baukasten |
 | 69 | `automatisieren` | neu nach v33 F41 | Fester Ablauf oder Agent? |
@@ -179,6 +179,7 @@ Wer Folien einfügt oder löscht, muss `folien` und `animationen` in `intensiv/f
 - **Projektphase I:** Steckbrief 20 Minuten, Agenten-Aufgabe 70 (so viel ergeben ihre Phasen); der Block bleibt bei 90.
 - **Folienbilder:** mit `export --renderer powerpoint` erzeugt (`public/folien/intensiv/`).
 - **v15 (30.11.2026):** Folie 14 (Pokal und Koffer) gibt Aufmerksamkeit ein zweites Beispiel, weil „Bank“ im letzten Durchgang nicht gereicht hat; die Notizen enthalten Live-Test und eine Übung ohne Technik. Folie 15 fasst Tokens, Bedeutungsraum, Aufmerksamkeit und nächstes Wort als Schleife zusammen. Folie 51 stellt Prompt, Projekt mit Dateien (RAG) und Fine-Tuning gegenüber. Das Training hat schon Folie 16 (vier Phasen), dafür keine neue Folie. Folie 13 hat einen neuen Screenshot (Prozentzahlen stehen jetzt am Wort, vorher wirkten sie wie Werte des Worts darüber) und als dritten Satz denselben wie die Animation („Flussufer“ statt „Marktplatz“); die Animation „Aufmerksamkeit“ zeigt nach „Bank“ auch Pokal und Koffer (7 Schritte). Im 2-Tage-Satz v33 (F14) steht noch der alte Screenshot.
+- **v16 (30.11.2026):** Tag 3 ohne Modul `spezifizieren`. Folie 66 zeigt statt der Agenten-Vorlage eine Vorlage für NotebookLM (Station und Modul `notebooklm`, 20 Minuten, gleicher Platz im Block), Nummerierung und Fußzeilen bleiben. Im 2-Tage-Kurs bleibt `spezifizieren`.
 
 ## v11: was nicht übernommen wird
 

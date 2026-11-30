@@ -111,7 +111,7 @@ export const TOOL_ATLAS: AtlasTool[] = [
     gratis: "100 Notebooks mit je 50 Quellen; Audio- und Video-Überblicke mit Tageslimit (laut Hilfe je 3)",
     abo: "über Google AI Plus 4,99 €/Monat",
     wofuer: "eigene Unterlagen als Podcast, Erklärvideo oder Folien zusammenfassen; Audio-Überblick auf Deutsch",
-    url: "https://notebooklm.google", kurstage: { "mit-ki-arbeiten": [2], intensiv: [1, 2] },
+    url: "https://notebooklm.google", kurstage: { "mit-ki-arbeiten": [2], intensiv: [1, 2, 3] },
   },
   {
     name: "Elicit", kategorie: "recherche", anbieter: "Elicit Research", sitz: "USA", konto: "google",

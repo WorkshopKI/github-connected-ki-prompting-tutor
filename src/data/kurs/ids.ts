@@ -25,6 +25,7 @@ export const MODUL_IDS = [
   "bilder-gezielt",
   "video",
   "musik-und-stimme",
+  "notebooklm",
   "mini-app",
   "automatisieren",
   "projekt",

@@ -282,6 +282,50 @@ export const KURS_UEBUNGEN: KursUebung[] = [
     muster: "Wir planen ein Sommerfest für 120 Beschäftigte und Familien am {Datum}, Budget {Betrag}, auf unserem Firmengelände.\nSchritt 1: Zerlege die Planung in Teilaufgaben (z. B. Essen, Programm für Kinder, Technik, Genehmigungen) und schätze für jede Aufwand und Kosten. Stell mir dann Rückfragen und warte auf meine Freigabe.\nSchritt 2 (nach Freigabe): Erstelle für jede Teilaufgabe eine Checkliste mit Verantwortlichen und Terminen.\nFertig, wenn: Alle Teilaufgaben eine Checkliste haben und die Summe im Budget liegt.",
     warum: "Ein Plan zum Freigeben verhindert, dass die KI eine Stunde in die falsche Richtung arbeitet.",
   },
+  // ── NotebookLM (3-Tage-Kurs)
+  {
+    typ: "finden", id: "nblm-stimmt", modul: "notebooklm",
+    titel: "Was NotebookLM kann",
+    lage: "Eine Kollegin hat von NotebookLM gehört und fragt dich, worauf sie sich verlassen kann.",
+    frage: "Kreuz alle Aussagen an, die stimmen.",
+    aussagen: [
+      { text: "NotebookLM antwortet aus den Quellen, die du in das Notizbuch lädst.", richtig: true, erklaerung: "Darum passt es für eigene Unterlagen. Für Aktuelles aus dem Netz nimmst du die Websuche eines Assistenten." },
+      { text: "Weil es nur aus Quellen antwortet, muss man die Antworten nicht mehr prüfen.", richtig: false, erklaerung: "Auch mit Quellen kann eine Zusammenfassung verkürzen oder etwas falsch verbinden. Die Belegnummer führt dich zur Stelle." },
+      { text: "Ein Klick auf die Belegnummer zeigt die Stelle in der Quelle.", richtig: true, erklaerung: "So prüfst du eine Aussage in Sekunden, statt das ganze Dokument zu durchsuchen." },
+      { text: "Der Audio-Überblick kann auf Deutsch und für eine bestimmte Zielgruppe erzeugt werden.", richtig: true, erklaerung: "Unter „Anpassen“ legst du Zielgruppe und Schwerpunkt fest, die Sprache in den Einstellungen." },
+      { text: "Bewerbungsunterlagen von Kundinnen und Kunden gehören problemlos ins private Google-Konto.", richtig: false, erklaerung: "Personenbezogene und vertrauliche Unterlagen nur in einem Konto, das deine Organisation dafür freigegeben hat." },
+    ],
+  },
+  {
+    typ: "verbessern", id: "nblm-frage", modul: "notebooklm",
+    titel: "Eine Frage, die man nachprüfen kann",
+    lage: "Du hast die Satzung deines Vereins, die Beitragsordnung und das Protokoll der letzten Mitgliederversammlung in ein Notizbuch geladen. Du willst wissen, ob der Vorstand den Beitrag allein erhöhen darf.",
+    schwach: "Darf der Vorstand den Beitrag erhöhen?",
+    aufgabe: "Formuliere die Frage so, dass du eine belegte Antwort bekommst, die du prüfen kannst.",
+    kriterien: [
+      "Die Antwort soll sich nur auf die Quellen stützen",
+      "Zu jeder Aussage wird die Stelle genannt",
+      "Wenn die Quellen die Frage nicht klären, soll das dastehen",
+      "Widersprüche zwischen den Dokumenten sollen sichtbar werden",
+    ],
+    muster: "Darf laut unseren Unterlagen der Vorstand den Mitgliedsbeitrag allein erhöhen, oder muss die Mitgliederversammlung zustimmen?\nAntworte nur aus den Quellen und nenne zu jeder Aussage die Stelle. Wenn Satzung, Beitragsordnung und Protokoll sich widersprechen, zeig die Stellen nebeneinander. Wenn die Quellen die Frage nicht klären, schreib das ausdrücklich.",
+    warum: "Mit Belegen wird die Antwort prüfbar, und „steht nicht drin“ ist ausdrücklich erlaubt. So füllt das Modell keine Lücke mit einer Regel, die in vielen Satzungen steht, aber nicht in deiner.",
+  },
+  {
+    typ: "verbessern", id: "nblm-audio", modul: "notebooklm",
+    titel: "Ein Audio-Überblick für neue Nachbarn",
+    lage: "Du hast drei Merkblätter deiner Stadt zur Mülltrennung in ein Notizbuch geladen. Daraus soll ein kurzer Audio-Überblick für neue Nachbarn werden, die erst seit Kurzem in Deutschland leben.",
+    schwach: "Mach einen Podcast daraus.",
+    aufgabe: "Schreib die Anweisung für „Audio-Überblick anpassen“ so, dass das Ergebnis zur Zielgruppe passt.",
+    kriterien: [
+      "Zielgruppe und ihr Vorwissen sind beschrieben",
+      "Der Schwerpunkt sagt, was die Hörer danach können sollen",
+      "Sprache und Ton passen zur Zielgruppe (einfach, Fachwörter erklärt)",
+      "Es ist gesagt, was wegfallen darf",
+    ],
+    muster: "Zielgruppe: neue Nachbarn, die erst seit Kurzem in Deutschland leben und einfaches Deutsch verstehen.\nSchwerpunkt: welche Tonne wofür ist, wann abgeholt wird und wohin Sperrmüll und Elektrogeräte kommen.\nSprache: kurze Sätze, jedes Fachwort (z. B. Wertstoffhof) beim ersten Mal mit einem Alltagsbeispiel erklären.\nWeglassen: Gebühren und Rechtsgrundlagen.",
+    warum: "NotebookLM richtet das Gespräch an deiner Beschreibung aus. Ohne Zielgruppe entsteht ein allgemeiner Überblick, der für alle ein bisschen und für niemanden ganz passt. Sprache Deutsch und Länge „Kürzer“ stellst du im selben Fenster ein.",
+  },
   // ── Bilder gezielt beschreiben (3-Tage-Kurs)
   {
     typ: "verbessern", id: "bildg-einladung", modul: "bilder-gezielt",

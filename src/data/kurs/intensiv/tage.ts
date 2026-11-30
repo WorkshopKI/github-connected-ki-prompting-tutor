@@ -24,8 +24,8 @@ export const TAGE_INTENSIV: readonly KursTag[] = [
   {
     tag: 3,
     titel: "Spezifizieren und Anwenden",
-    text: "Agenten, Mini-App, eigenes Projekt, Transfer",
-    module: ["delegieren", "spezifizieren", "mini-app", "automatisieren", "projekt", "ki-im-betrieb", "transfer"],
+    text: "Agenten, NotebookLM, Mini-App, eigenes Projekt, Transfer",
+    module: ["delegieren", "notebooklm", "mini-app", "automatisieren", "projekt", "ki-im-betrieb", "transfer"],
     gruppen: ["agenten-aufgabe", "projektphase"],
     optional: ["automatisieren", "ki-im-betrieb"],
   },

@@ -3,7 +3,7 @@
  * Je Modul: Ziel, Kernpunkte, Prompts, Übung, jeweils mit Plan B ohne Abo. Tool-Stand 29.11.2026:
  * docs/specs/2026-11-29-kurs-intensiv-tools.md (Zahlen dort mit Quellen; hier nur, was im Kurs zählt).
  *   Tag 2 (S4): bilder-gezielt (mit BildPromptBaukasten), video, musik-und-stimme
- *   Tag 3 (S5): mini-app, automatisieren (optional, n8n-Vorführung), projekt (mit ProjektSteckbrief), transfer
+ *   Tag 3 (S5): notebooklm (statt spezifizieren, Nachtrag 30.11.2026), mini-app, automatisieren (optional, n8n-Vorführung), projekt (mit ProjektSteckbrief), transfer
  * Links kursneutral als „/kurs/…“ (siehe `kursLink`). Kurs-Übungen zu den Modulen: uebungen.ts.
  * Spec: docs/specs/2026-11-29-kurs-intensiv.md (§3.6)
  */
@@ -116,6 +116,44 @@ const MODULE_TAG2: KursModul[] = [
 ];
 
 const MODULE_TAG3: KursModul[] = [
+  {
+    id: "notebooklm",
+    disziplin: "anwenden",
+    titel: "NotebookLM: Fragen an eigene Unterlagen",
+    dauer: "20 Min",
+    ziel: "Du lädst eigene Unterlagen in NotebookLM, bekommst Antworten mit Belegen und machst daraus einen Audio-Überblick, eine Mindmap oder ein Quiz.",
+    kernpunkte: [
+      "NotebookLM (Google) antwortet aus den Quellen, die du in ein Notizbuch lädst: PDFs, Websites, YouTube-Videos, Google-Dokumente oder eingefügter Text.",
+      "Zu jeder Aussage steht eine Belegnummer. Ein Klick zeigt die Stelle in der Quelle. Das macht Antworten prüfbar, ersetzt das Prüfen aber nicht: Auch NotebookLM kann verkürzen oder falsch zusammenfassen.",
+      "Was nicht in den Quellen steht, weiß NotebookLM nicht. „Steht nicht drin“ ist dann die richtige Antwort, frag ausdrücklich danach.",
+      "Das Studio macht aus denselben Quellen einen Audio-Überblick (Gespräch zweier Stimmen, auch auf Deutsch), einen Video-Überblick, eine Mindmap, Lernkarten oder ein Quiz. Unter „Anpassen“ legst du Zielgruppe und Schwerpunkt fest.",
+      "Gratis mit Google-Konto: 100 Notizbücher mit je 50 Quellen. Audio- und Video-Überblicke haben ein Tageslimit, darum erst im Chat prüfen, dann erzeugen.",
+      "Gut für: lange Unterlagen verstehen, mehrere Dokumente vergleichen, Prüfungen vorbereiten, Material für dein Projekt sammeln.",
+      "Keine vertraulichen Unterlagen ins private Konto. Für Dienstliches nur, wenn deine Organisation NotebookLM freigegeben hat.",
+    ],
+    prompts: [
+      {
+        titel: "Belegte Antwort",
+        text: "{Frage}\nAntworte nur aus den Quellen und nenne zu jeder Aussage die Stelle. Wenn die Quellen dazu nichts sagen, schreib das ausdrücklich.",
+        hinweis: "Im Chat des Notizbuchs. Danach zwei Belege anklicken und die Stelle lesen.",
+      },
+      {
+        titel: "Quellen vergleichen",
+        text: "Wo sagen die Quellen zu {Thema} Unterschiedliches? Stell es in einer Tabelle gegenüber: Quelle, Aussage, Stelle. Markiere, was nur in einer Quelle steht.",
+      },
+      {
+        titel: "Audio-Überblick anpassen",
+        text: "Zielgruppe: {wer, mit welchem Vorwissen}.\nSchwerpunkt: {was sie danach wissen oder tun können sollen}.\nSprache: einfach, Fachwörter beim ersten Vorkommen erklären.\nWeglassen: {was nicht wichtig ist}.",
+        hinweis: "Im Studio beim Audio-Überblick auf „Anpassen“, Sprache Deutsch, Länge „Kürzer“.",
+      },
+      {
+        titel: "Abfragen lassen",
+        text: "Stell mir fünf Verständnisfragen zu den Quellen, eine nach der anderen. Sag mir nach jeder Antwort, ob sie stimmt, und zeig die Stelle.",
+      },
+    ],
+    uebung: { aufgabe: "Leg ein Notizbuch zu einem Thema an, das dich gerade beschäftigt, etwa für dein Projekt: zwei bis drei Quellen, drei Fragen, zwei Belege nachgelesen. Erzeuge dann einen Audio-Überblick oder eine Mindmap und prüf eine Aussage daraus an der Quelle." },
+    mehr: [{ label: "Recherche-Tools im Tool-Atlas", link: "/kurs/tools?k=recherche" }],
+  },
   {
     id: "mini-app",
     disziplin: "spezifizieren",

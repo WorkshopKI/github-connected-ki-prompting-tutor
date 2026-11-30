@@ -153,7 +153,7 @@ Je Tag 4 Blöcke zu 90 Minuten. Stationen sind entweder vorhanden oder **neu**.
 | 2 · 2 Mein KI-Assistent | `gestalten` · **Gruppe `ki-assistent`** · `artefakte` (optional) |
 | 2 · 3 Tools kombinieren | **Gruppe `tools-kombinieren`** (Musikvideo · Podcast · Produktvorstellung) |
 | 2 · 4 Reflexion, Grenzen, Best Prompt | `steuern` · **Gruppe `ergebnisse-bewerten`** · Best-Prompt-Kür im Padlet · Wissenscheck Tag 2 |
-| 3 · 1 Agenten und Automatisierung | `delegieren` · `spezifizieren` · **`mini-app`** · **`automatisieren`** (optional, n8n-Vorführung) |
+| 3 · 1 Agenten und Automatisierung | `delegieren` · **`notebooklm`** (seit 30.11.2026 statt `spezifizieren`) · **`mini-app`** · **`automatisieren`** (optional, n8n-Vorführung) |
 | 3 · 2 Projektphase I | **`projekt`** mit Projekt-Steckbrief · Gruppe `agenten-aufgabe` als möglicher Projekttyp |
 | 3 · 3 Projektphase II und Präsentationen | **Gruppe `projektphase`** · Vorstellung |
 | 3 · 4 Reflexion und Transfer | `ki-im-betrieb` (optional) · **`transfer`** · Wissenscheck Tag 3 · Feedback |
@@ -167,7 +167,8 @@ Je Tag 4 Blöcke zu 90 Minuten. Stationen sind entweder vorhanden oder **neu**.
 | `bilder-gezielt` | Bilder beschreiben mit Subjekt, Szene, Setting und Stil, dazu Licht, Farbe, Stimmung und Komposition. Mit dem Baukasten `BildPromptBaukasten.tsx`: Felder füllen, Prompt zum Kopieren. |
 | `video` | Text zu Video und Bild zu Video; Kamera, Bewegung, Dauer; Kennzeichnung nach Art. 50 (Verweis auf `grenzen-und-recht`). Mit Google-Konto über Google Flow, ohne über Kling oder Runway (Q20). |
 | `musik-und-stimme` | Den Songtext mit ChatGPT oder Claude schreiben, den Song mit Suno erzeugen; wer die Datei braucht und ein Google-Konto hat, nimmt die Gemini-App (Lyria 3.5, Download als MP3 oder MP4 mit Cover). Stimme und Podcast mit ElevenLabs oder NotebookLM. Rechte: Suno Free ist nicht kommerziell und erlaubt seit 03.09.2026 keinen Download; Udio und ElevenLabs Music erlauben gratis ebenfalls keinen Download; Gemini-Tracks tragen ein SynthID-Wasserzeichen; das GEMA-Urteil ist nicht rechtskräftig. |
-| `mini-app` | Eine Mini-App aus einer Beschreibung bauen, mit dem Auftrag aus `spezifizieren`. Hauptweg ist Lovable mit 5 Gratis-Credits am Tag, also mit sparsamen, gut vorbereiteten Aufträgen. Alternativen sind Claude Artifacts und Google AI Studio Build (Q19). Grenzen: keine echten Daten, keine Logins. |
+| `mini-app` | Eine Mini-App aus einer Beschreibung bauen; den Auftrag schärfen die Teilnehmenden vorher im Chat. Hauptweg ist Lovable mit 5 Gratis-Credits am Tag, also mit sparsamen, gut vorbereiteten Aufträgen. Alternativen sind Claude Artifacts und Google AI Studio Build (Q19). Grenzen: keine echten Daten, keine Logins. |
+| `notebooklm` | Nachtrag 30.11.2026: Fragen an eigene Unterlagen mit Belegen, Quellen vergleichen, Audio-Überblick anpassen, Mindmap und Quiz. Drei Kurs-Übungen (`nblm-stimmt`, `nblm-frage`, `nblm-audio`), eine Frage im Wissenscheck Tag 3. Folie 66 (v16). |
 | `automatisieren` | Workflow gegen Agent; n8n-Vorführung; als optional markiert. |
 | `projekt` | Projekt-Steckbrief (`ProjektSteckbrief.tsx`). Abschnitte: Problem, Ziel, Werkzeuge, Ablauf Eingabe → KI → Ergebnis, Prüfung durch Menschen, Datenschutz und Risiken, Dos und Don'ts, nächste Schritte. Er speichert in `KURS_PROJEKT` und lässt sich drucken. |
 | `transfer` | Meine nächsten 30 Tage: drei Vorhaben, eine eigene Regel, ein Termin. Druckbar. |
@@ -285,7 +286,7 @@ Verifikation:
 ## 7. Offene Fakten
 
 - **Tool-Stand:** Er ist mit Quellen geklärt (Anhang). Unklar bleiben die Punkte in Abschnitt 4 des Anhangs, etwa Gratis-Limits für Bilder, Kling und Hedra, NotebookLM-Tageslimits und einige Preise. Im Tool-Atlas stehen sie als „ohne feste Zahl“ und mit Stand-Datum. Gepflegt wird monatlich, wie `stand.ts`.
-- **Foliensatz:** gebaut (v14, 77 Folien; seit 30.11.2026 v15 mit 80 Folien, siehe Folienliste). Ohne Poppler rendert `folien.py export` die Bilder mit PowerPoint.
+- **Foliensatz:** gebaut (v14, 77 Folien; seit 30.11.2026 v16 mit 80 Folien, siehe Folienliste). Ohne Poppler rendert `folien.py export` die Bilder mit PowerPoint.
 - **Agenten-Aufgabe:** Die Phasen ergeben 70 Minuten, die Station hatte 60. Geklärt: `agenten-aufgabe` 70 Minuten, `projekt` (Steckbrief) 20, Block 3 · 2 bleibt bei 90.
 - **Padlet des 3-Tage-Kurses:** geklärt, `t1p.de/ki-pad` (`KURS_PADLET_INTENSIV`, Folie 2).
 - **„KI erklärt“ ohne Folien:** Im 2-Tage-Kurs ordnet `animationen` jede Animation einer Foliennummer zu, daraus folgt der Block. Bis der 3-Tage-Satz steht (S6), gibt es keine Foliennummern; S2 ordnet die Animationen deshalb vorerst den Stationen zu. Erledigt: Seit dem Foliensatz stehen dort Foliennummern; `diffusion` wandert dabei von den Grundlagen zu `bilder` (Tag 2).

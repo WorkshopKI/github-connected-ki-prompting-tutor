@@ -1,7 +1,7 @@
 {
   "_hinweis": "Fahrplan des 3-Tage-Kurses „Generative KI in Beruf und Alltag“: Blöcke und Stationen, eine Quelle für App und Folien (scripts/folien/folien.py --kurs intensiv). Welche Module und Gruppenaufgaben an welchem Tag dran sind, steht in tage.ts. Folienbereiche (\"folien\") gehören zum Foliensatz unter \"foliensatz\". Kein Live-Code, keine QR-Codes, keine Kurzlinks. Spec: docs/specs/2026-11-29-kurs-intensiv.md",
   "stand": "30.11.2026",
-  "foliensatz": "KI Kurs 3 Tage Intensiv-v15",
+  "foliensatz": "KI Kurs 3 Tage Intensiv-v16",
   "bloecke": [
     { "id": "t1-b1", "tag": 1, "nr": 1, "titel": "Was ist generative KI?" },
     { "id": "t1-b2", "tag": 1, "nr": 2, "titel": "Text-KI im Vergleich" },
@@ -48,7 +48,7 @@
     { "id": "check-2", "block": "t2-b4", "titel": "Wissenscheck Tag 2", "typ": "gespraech", "minuten": 15, "pfad": "/intensiv/check", "folien": [62, 62] },
 
     { "id": "delegieren", "block": "t3-b1", "titel": "Delegieren an KI-Agenten", "typ": "demo", "minuten": 20, "pfad": "/intensiv/delegieren", "folien": [63, 65] },
-    { "id": "spezifizieren", "block": "t3-b1", "titel": "Spezifizieren: Aufträge für Agenten", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/spezifizieren", "folien": [66, 66] },
+    { "id": "notebooklm", "block": "t3-b1", "titel": "NotebookLM: Fragen an eigene Unterlagen", "typ": "uebung", "minuten": 20, "pfad": "/intensiv/notebooklm", "folien": [66, 66] },
     { "id": "mini-app", "block": "t3-b1", "titel": "Eine Mini-App bauen", "typ": "uebung", "minuten": 35, "pfad": "/intensiv/mini-app", "folien": [67, 68] },
     { "id": "automatisieren", "block": "t3-b1", "titel": "Abläufe automatisieren (Vorführung)", "typ": "demo", "minuten": 15, "pfad": "/intensiv/automatisieren", "optional": true, "folien": [69, 70] },
 

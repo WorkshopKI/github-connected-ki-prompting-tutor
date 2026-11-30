@@ -1,7 +1,7 @@
 {
  "_hinweis": "Generiert von scripts/folien/folien.py export — nicht von Hand ändern.",
- "quelle": "KI Kurs 3 Tage Intensiv-v15.pptx",
- "version": "e6c21520",
+ "quelle": "KI Kurs 3 Tage Intensiv-v16.pptx",
+ "version": "8bac0105",
  "folien": [
   {
    "nr": 1,
@@ -395,8 +395,8 @@
   },
   {
    "nr": 66,
-   "ueberzeile": "SPEZIFIZIEREN",
-   "titel": "Ein Auftrag, den ein Agent allein erledigen kann",
+   "ueberzeile": "NOTEBOOKLM",
+   "titel": "Fragen an die eigenen Unterlagen",
    "schritte": 1
   },
   {
