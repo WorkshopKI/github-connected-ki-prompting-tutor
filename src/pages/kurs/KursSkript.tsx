@@ -11,7 +11,7 @@ import { OptionalBadge } from "@/components/kurs/OptionalBadge";
 import { useKurs } from "@/contexts/KursContext";
 import { moduleImKurs, type ModulImKurs } from "@/data/kurs/kursInhalt";
 import { DISZIPLIN_LABEL } from "@/data/kurs/lernpfad";
-import { TagKlappKnopf } from "@/components/kurs/TagKlappKnopf";
+import { KOPF_KNOPF, TagChevron } from "@/components/kurs/TagKopf";
 import { useTageZu } from "@/hooks/useTageZu";
 import { cn } from "@/lib/utils";
 
@@ -71,9 +71,14 @@ export default function KursSkript() {
       <div className="grid gap-10 print:gap-6">
         {kurs.tage.map((t, i) => (
           <section key={t.tag} className={i > 0 ? "print:break-before-page" : undefined} aria-labelledby={`skript-tag-${t.tag}`}>
-            <div className="mb-1 flex items-baseline justify-between gap-3">
-              <h2 id={`skript-tag-${t.tag}`} className="font-serif text-2xl font-semibold">Tag {t.tag} · {t.titel}</h2>
-              <TagKlappKnopf tag={t.tag} zu={istZu(t.tag)} umschalten={() => umschalten(t.tag)} />
+            {/* Klick auf die Überschrift blendet den Tag am Bildschirm aus und ein. */}
+            <div className="group relative mb-1 flex items-center justify-between gap-3">
+              <h2 id={`skript-tag-${t.tag}`} className="font-serif text-2xl font-semibold">
+                <button type="button" aria-expanded={!istZu(t.tag)} onClick={() => umschalten(t.tag)} className={KOPF_KNOPF}>
+                  Tag {t.tag} · {t.titel}
+                </button>
+              </h2>
+              <TagChevron zu={istZu(t.tag)} className="h-5 w-5" />
             </div>
             <p className={cn("text-sm text-muted-foreground", !istZu(t.tag) && "mb-4", istZu(t.tag) && "print:mb-4")}>{t.text}</p>
             {/* Ausgeblendet nur am Bildschirm; gedruckt wird immer das ganze Skript. */}

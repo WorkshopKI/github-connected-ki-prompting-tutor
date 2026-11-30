@@ -7,7 +7,7 @@ import { useKurs } from "@/contexts/KursContext";
 import { LS_KEYS } from "@/lib/constants";
 import { loadFromStorage, saveToStorage } from "@/lib/storage";
 import { cn } from "@/lib/utils";
-import { TagKlappKnopf } from "@/components/kurs/TagKlappKnopf";
+import { TagKopf } from "@/components/kurs/TagKopf";
 import { useTageZu } from "@/hooks/useTageZu";
 import { Check, X } from "lucide-react";
 
@@ -95,11 +95,7 @@ function Check1Tag({ t, fragen, zu, umschalten }: { t: KursTag; fragen: CheckFra
   return (
     <section id={`tag${t.tag}`} aria-labelledby={`t${t.tag}`} className={cn("grid scroll-mt-28 gap-x-8 gap-y-3 lg:grid-cols-[13rem_minmax(0,1fr)]", zu ? "py-3" : "py-5")}>
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="mb-0.5 flex items-center justify-between gap-2">
-          <p className="eyebrow">Tag {t.tag}</p>
-          <TagKlappKnopf tag={t.tag} zu={zu} umschalten={umschalten} />
-        </div>
-        <h2 id={`t${t.tag}`} className="font-semibold leading-snug">{t.titel}</h2>
+        <TagKopf tag={t.tag} titel={t.titel} zu={zu} umschalten={umschalten} id={`t${t.tag}`} />
         {bisher !== undefined && <p className="mt-1 text-sm tabular-nums text-muted-foreground">Bisher bestes Ergebnis: {bisher} von {fragen.length}</p>}
         {!zu && aktion("mt-3 hidden lg:flex")}
       </div>

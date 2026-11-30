@@ -10,7 +10,7 @@ import { gruppenImKurs, gruppeImKurs, type GruppeImKurs } from "@/data/kurs/kurs
 import type { KursTag } from "@/data/kurs/kurse";
 import { useKurs } from "@/contexts/KursContext";
 import { OptionalBadge } from "@/components/kurs/OptionalBadge";
-import { TagKlappKnopf } from "@/components/kurs/TagKlappKnopf";
+import { TagKopf } from "@/components/kurs/TagKopf";
 import { useTageZu } from "@/hooks/useTageZu";
 import { useZuletzt } from "@/lib/kursPosition";
 import { cn } from "@/lib/utils";
@@ -91,11 +91,7 @@ function TagAbschnitt({ t, aufgaben, heute, offen, waehle, zu, umschalten }: Tag
   return (
     <section aria-labelledby={`tag${t.tag}`} className={cn("grid gap-x-8 gap-y-3 lg:grid-cols-[13rem_minmax(0,1fr)]", zu ? "py-3" : "py-5")}>
       <div>
-        <div className="mb-0.5 flex items-center justify-between gap-2">
-          <p className="eyebrow">Tag {t.tag}</p>
-          <TagKlappKnopf tag={t.tag} zu={zu} umschalten={umschalten} />
-        </div>
-        <h2 id={`tag${t.tag}`} className="font-semibold leading-snug">{t.titel}</h2>
+        <TagKopf tag={t.tag} titel={t.titel} zu={zu} umschalten={umschalten} id={`tag${t.tag}`} />
         <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           {anzahlText(aufgaben.map((x) => x.aufgabe))}
           {heute && (

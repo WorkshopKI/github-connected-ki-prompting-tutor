@@ -9,7 +9,7 @@ import type { ModulImKurs } from "@/data/kurs/kursInhalt";
 import type { KursTag } from "@/data/kurs/kurse";
 import type { Station } from "@/data/kurs/fahrplan";
 import { cn } from "@/lib/utils";
-import { TagKlappKnopf } from "@/components/kurs/TagKlappKnopf";
+import { KOPF_KNOPF, TagChevron } from "@/components/kurs/TagKopf";
 import { JetztInfo, JetztKnopf, StationZeile, useNaechstesModul, type JetztImKurs } from "./JetztZeile";
 import { KARTE } from "./stil";
 
@@ -128,13 +128,20 @@ export function TagesKarte({ tag: t, module, sichtbar, kompakt, heute, klappbar,
   return (
     <section aria-labelledby={`t${t.tag}`} className={cn(KARTE, "overflow-hidden", heute && "order-first lg:order-none")}>
       {/* Drei Karten nebeneinander: Kopf immer zweizeilig, damit die Zeilen aller Tage auf gleicher Höhe beginnen. */}
-      <div className={cn("flex items-start gap-2 px-4 py-2.5", !zu && "border-b border-border")}>
+      {/* Ausblendbar (nicht der heutige Tag, dort steht die Jetzt-Zeile): der ganze Kopf ist Klickfläche, rechts der Pfeil. */}
+      <div className={cn("group relative flex items-start gap-2 px-4 py-2.5", !zu && "border-b border-border", umschalten && "hover:bg-accent")}>
         <div
           className={cn("min-w-0 flex-1", kompakt ? "space-y-0.5" : "flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5")}
           title={t.text}
         >
           <h2 id={`t${t.tag}`} className="flex items-center gap-2 font-semibold">
-            Tag {t.tag} · {t.titel}
+            {umschalten ? (
+              <button type="button" aria-expanded={!zu} onClick={umschalten} title={t.text} className={KOPF_KNOPF}>
+                Tag {t.tag} · {t.titel}
+              </button>
+            ) : (
+              <>Tag {t.tag} · {t.titel}</>
+            )}
             {heute && <span className="rounded bg-brand-soft px-1.5 py-0.5 text-xs font-semibold text-brand-soft-ink">Heute</span>}
           </h2>
           <p className="text-xs tabular-nums text-muted-foreground">
@@ -142,8 +149,7 @@ export function TagesKarte({ tag: t, module, sichtbar, kompakt, heute, klappbar,
             {stand.gesamt > 0 && ` · Übungen ${stand.fertig} von ${stand.gesamt}`}
           </p>
         </div>
-        {/* Der heutige Tag bleibt offen: Dort steht die Jetzt-Zeile. */}
-        {umschalten && <TagKlappKnopf tag={t.tag} zu={zu} umschalten={umschalten} nurSymbol className={cn(!kompakt && "-my-0.5")} />}
+        {umschalten && <TagChevron zu={zu} className="mt-1" />}
       </div>
       {zu ? null : <>
       {klappbar && (
