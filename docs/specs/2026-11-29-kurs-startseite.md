@@ -115,6 +115,7 @@ Ohne Prop sieht der Faden aus wie bisher.
 - Der Fortschrittsbalken ist in Ziegel (`bg-primary`).
 - Der Wissenscheck zeigt die Bestwerte je Tag („Tag 1: 5/6 · Tag 2 offen“).
 - Nach dem Kurs ersetzt „Prompt-Vorlagen“ den Übungsstand, der dann in der Statuskarte steht.
+- Spickzettel und Kursskript teilen sich eine Karte „Nachlesen“ mit zwei Links (Nachtrag 01.12.2026), es bleiben drei Kacheln.
 
 ### 3.6 Bausteine
 

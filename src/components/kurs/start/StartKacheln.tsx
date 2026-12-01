@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, ClipboardCheck, FileText, GraduationCap, ScrollText, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, GraduationCap, ScrollText, type LucideIcon } from "lucide-react";
 import { UebungsFortschritt } from "@/components/kurs/uebung/UebungenAufUebersicht";
 import { useKurs } from "@/contexts/KursContext";
 import { LS_KEYS } from "@/lib/constants";
 import { loadFromStorage } from "@/lib/storage";
-import { KARTE } from "./stil";
+import { KARTE, LINK_LEISE } from "./stil";
 
 interface Kachel {
   to: string;
@@ -28,22 +28,20 @@ function useCheckText(): string {
 
 /**
  * „Üben und wiederholen“ unter den Tageskarten: Übungsstand (nach dem Kurs stattdessen die Prompt-Vorlagen, der Stand
- * steht dann in der Karte „Weiterlernen“), Wissenscheck mit Bestwerten, Spickzettel, Kursskript.
+ * steht dann in der Karte „Weiterlernen“), Wissenscheck mit Bestwerten und eine Karte „Nachlesen“ mit Spickzettel und Kursskript.
  * Spec: docs/specs/2026-11-29-kurs-startseite.md §3.5
  */
 export function StartKacheln({ danach }: { danach: boolean }) {
   const { kursPfad } = useKurs();
   const kacheln: Kachel[] = [
     { to: "check", icon: ClipboardCheck, titel: "Wissenscheck", text: useCheckText() },
-    { to: "spickzettel", icon: FileText, titel: "Spickzettel", text: "eine Seite zum Ausdrucken" },
-    { to: "skript", icon: ScrollText, titel: "Kursskript", text: "alle Module zum Nachlesen" },
   ];
   if (danach) kacheln.unshift({ to: "vorlagen", icon: BookOpen, titel: "Prompt-Vorlagen", text: "Prompts für den Alltag danach" });
 
   return (
     <section aria-labelledby="mehr" className="space-y-2">
       <h2 id="mehr" className="eyebrow">Üben und wiederholen</h2>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {!danach && (
           <li className={`flex items-center gap-3 px-4 py-3 ${KARTE}`}>
             <GraduationCap className="h-5 w-5 shrink-0 text-brand-ink" strokeWidth={1.75} />
@@ -62,6 +60,17 @@ export function StartKacheln({ danach }: { danach: boolean }) {
             </Link>
           </li>
         ))}
+        <li className={`flex items-center gap-3 px-4 py-3 ${KARTE}`}>
+          <ScrollText className="h-5 w-5 shrink-0 text-brand-ink" strokeWidth={1.75} />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Nachlesen</span>
+            <span className="block text-sm text-muted-foreground">
+              <Link to={kursPfad("spickzettel")} className={LINK_LEISE}>Spickzettel</Link> (eine Seite)
+              {" · "}
+              <Link to={kursPfad("skript")} className={LINK_LEISE}>Kursskript</Link> (alle Module)
+            </span>
+          </span>
+        </li>
       </ul>
     </section>
   );
