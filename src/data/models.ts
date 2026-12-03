@@ -55,6 +55,9 @@ export const OPEN_SOURCE_MODELS: ModelOption[] = [
   { value: "mistralai/mistral-large-4-0", label: "Mistral Large 4 (Open Weights, EU)", isOpenSource: true, tier: "external" },
   { value: "mistralai/mistral-small-2603", label: "Mistral Small 4 (EU)", isOpenSource: true, tier: "external" },
   { value: "deepseek/deepseek-v4.1-flash", label: "DeepSeek V4.1 Flash", isOpenSource: true, tier: "external" },
+  { value: "moonshotai/kimi-k3.1-pro", label: "Kimi K3.1 Pro (Open Weights, stark)", isOpenSource: true, tier: "external" },
+  { value: "qwen/qwen3.8-27b", label: "Qwen3.8 27B (lokal betreibbar)", isOpenSource: true, tier: "external" },
+  { value: "google/gemma-4-31b-it", label: "Gemma 4 31B (lokal betreibbar)", isOpenSource: true, tier: "external" },
 ];
 
 export { DEFAULT_MODEL } from "@/lib/constants";

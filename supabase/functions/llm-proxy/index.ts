@@ -30,6 +30,9 @@ const MODEL_COSTS: Record<string, { input: number; output: number }> = {
   "mistralai/mistral-large-4-0":      { input: 0.70, output: 2.10 },
   "mistralai/mistral-small-2603":     { input: 0.15, output: 0.60 },
   "deepseek/deepseek-v4.1-flash":     { input: 0.05, output: 0.48 },
+  "moonshotai/kimi-k3.1-pro":         { input: 0.25, output: 8.80 },
+  "qwen/qwen3.8-27b":                 { input: 0.06, output: 1.96 },
+  "google/gemma-4-31b-it":            { input: 0.20, output: 0.40 },
   // Altmodelle, solange sie noch in Profilen gespeichert sein können
   "google/gemini-3-flash-preview":    { input: 0.50, output: 3.00 },
   "google/gemini-3.1-pro-preview":    { input: 2.00, output: 12.00 },

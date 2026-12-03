@@ -17,6 +17,31 @@ export const MODELL_KLASSEN: ModellKlasse[] = [
   { klasse: "Stark", wofuer: "Schwierige Analysen, lange Recherchen und Agenten-Aufgaben", beispiele: ["GPT-6.2 Astra", "Claude Opus 5.5", "Claude Fable 5.2", "Gemini 4 Neon"] },
 ];
 
+/* ── Offene Modelle (Open Weights) ──
+ * Rangliste: artificialwatch.com/open-weights (Stand 30.11.2026); kleine Modelle: morphllm.com/best-open-source-llm.
+ * Lizenzen laut Rangliste bzw. Hugging Face. IDs für die Werkstatt in src/data/models.ts (OPEN_SOURCE_MODELS).
+ */
+
+export interface OffenesModell {
+  name: string;
+  anbieter: string;
+  sitz: string;
+  lizenz: string;
+  wofuer: string;
+  betrieb: string;
+}
+
+export const OFFENE_MODELLE_QUELLE = "https://artificialwatch.com/open-weights";
+
+export const OFFENE_MODELLE: OffenesModell[] = [
+  { name: "Kimi K3.1 Pro", anbieter: "Moonshot AI", sitz: "China", lizenz: "eigene Lizenz", wofuer: "Stärkstes offenes Modell in der aktuellen Rangliste.", betrieb: "Nur im Rechenzentrum (2,8 Bio. Parameter)" },
+  { name: "DeepSeek V4.1 Flash", anbieter: "DeepSeek", sitz: "China", lizenz: "MIT", wofuer: "Stark und sehr günstig, freie Lizenz.", betrieb: "Rechenzentrum oder großer Server" },
+  { name: "Mistral Large 4", anbieter: "Mistral AI", sitz: "Frankreich (EU)", lizenz: "eigene Lizenz", wofuer: "Starkes offenes Modell aus Europa.", betrieb: "Rechenzentrum oder großer Server" },
+  { name: "GPT-OSS 120B", anbieter: "OpenAI", sitz: "USA", lizenz: "Apache 2.0", wofuer: "Solides Allround-Modell, freie Lizenz.", betrieb: "Ein Server mit großer Grafikkarte" },
+  { name: "Qwen3.8 27B", anbieter: "Alibaba", sitz: "China", lizenz: "Apache 2.0", wofuer: "Bestes Modell für eine einzelne Grafikkarte.", betrieb: "Eigener PC mit 16–20 GB Grafikspeicher" },
+  { name: "Gemma 4", anbieter: "Google", sitz: "USA", lizenz: "Apache 2.0", wofuer: "Viele Größen, vom Handy bis zur Grafikkarte.", betrieb: "Laptop (12B) oder sogar Smartphone (E2B, E4B)" },
+];
+
 /* Die Tools (Gratis-Umfang, Konto, Sitz) stehen im Tool-Atlas: src/data/kurs/tools.ts. */
 
 export interface Neuigkeit {
