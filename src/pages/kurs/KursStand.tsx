@@ -2,6 +2,7 @@ import { KursLayout } from "@/components/kurs/KursLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Link } from "react-router-dom";
 import { MODELL_KLASSEN, NEUIGKEITEN, STAND_DATUM } from "@/data/kurs/stand";
+import { OffeneModelle } from "@/components/kurs/OffeneModelle";
 import { TOOL_ATLAS, TOOL_STAND_DATUM } from "@/data/kurs/tools";
 import { useKurs } from "@/contexts/KursContext";
 import { ArrowRight, Wrench } from "lucide-react";
@@ -32,6 +33,8 @@ export default function KursStand() {
         </div>
         <p className="mt-3 text-sm text-muted-foreground">Faustregel: mit „schnell“ beginnen und nur bei Bedarf eine Stufe höher gehen.</p>
       </section>
+
+      <OffeneModelle />
 
       <section className="mb-10">
         <h2 className="mb-4 text-lg font-semibold">KI-Tools</h2>

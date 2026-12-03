@@ -15,7 +15,7 @@ const DEFAULT_BUDGET_USD = 1.15;
 
 /* ── Grobe Kosten-Schätzung pro 1M Tokens (input/output) ── */
 const MODEL_COSTS: Record<string, { input: number; output: number }> = {
-  // USD pro 1 Mio. Tokens, Listenpreise OpenRouter, Stand 22.11.2026
+  // USD pro 1 Mio. Tokens, Listenpreise OpenRouter, Stand 03.12.2026
   "openai/gpt-6-luna":                { input: 0.10, output: 0.50 },
   "anthropic/claude-haiku-5.5":       { input: 0.10, output: 0.50 },
   "google/gemini-3.8-flash":          { input: 0.83, output: 4.13 },
@@ -26,10 +26,13 @@ const MODEL_COSTS: Record<string, { input: number; output: number }> = {
   "openai/gpt-6.2-astra":             { input: 8.00, output: 40.00 },
   "anthropic/claude-opus-5.5":        { input: 4.00, output: 20.00 },
   "google/gemini-4-neon":             { input: 3.00, output: 15.00 },
-  "openai/gpt-oss-120b":              { input: 0.09, output: 0.36 },
+  "openai/gpt-oss-120b":              { input: 0.03, output: 0.19 },
   "mistralai/mistral-large-4-0":      { input: 0.70, output: 2.10 },
   "mistralai/mistral-small-2603":     { input: 0.15, output: 0.60 },
-  "deepseek/deepseek-v4.1-flash":     { input: 0.05, output: 0.20 },
+  "deepseek/deepseek-v4.1-flash":     { input: 0.05, output: 0.48 },
+  "moonshotai/kimi-k3.1-pro":         { input: 0.25, output: 8.80 },
+  "qwen/qwen3.8-27b":                 { input: 0.06, output: 1.96 },
+  "google/gemma-4-31b-it":            { input: 0.20, output: 0.40 },
   // Altmodelle, solange sie noch in Profilen gespeichert sein können
   "google/gemini-3-flash-preview":    { input: 0.50, output: 3.00 },
   "google/gemini-3.1-pro-preview":    { input: 2.00, output: 12.00 },

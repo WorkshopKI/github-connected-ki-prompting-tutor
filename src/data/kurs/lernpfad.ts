@@ -196,7 +196,7 @@ const MODULE_BASIS: KursModul[] = [
       "Verzerrungen: Muster aus den Trainingsdaten tauchen in Texten und Bildern wieder auf.",
       "Keine personenbezogenen oder vertraulichen Daten in private KI-Konten. Im Beruf nur freigegebene Tarife nutzen.",
       "EU-KI-Verordnung: Pflicht zur KI-Kompetenz seit 02/2025, durch den KI-Omnibus (in Kraft seit 27.07.2026) als Handlungspflicht gefasst.",
-      "Seit 02.08.2026 gelten Kennzeichnungspflichten (Art. 50): Chatbots geben sich zu erkennen, Deepfakes werden gekennzeichnet. Ältere KI-Systeme müssen ihre Inhalte bis 02.12.2026 technisch markieren.",
+      "Seit 02.08.2026 gelten Kennzeichnungspflichten (Art. 50): Chatbots geben sich zu erkennen, Deepfakes werden gekennzeichnet. Seit 02.12.2026 müssen auch ältere KI-Systeme ihre Inhalte technisch markieren, und KI für Nacktbilder echter Personen ohne Einwilligung ist verboten.",
     ],
     erklaert: ["halluzination", "daten", "bias", "kennzeichnung"],
     uebung: { aufgabe: "Erkenne in Beispiel-Prompts die sensiblen Daten und schwärze sie.", link: "/onboarding", linkLabel: "Datenschutz-Übung starten" },
