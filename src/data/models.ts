@@ -25,7 +25,7 @@ export function saveAIRouting(config: AIRoutingConfig) {
 }
 
 /**
- * Modellklassen (Stand: 22.11.2026, IDs geprüft gegen openrouter.ai/api/v1/models).
+ * Modellklassen (Stand: 03.12.2026, IDs geprüft gegen openrouter.ai/api/v1/models).
  * Im Kurs werden Klassen gelehrt, nicht Namen: schnell & günstig · ausgewogen · stark.
  * Bei neuen Releases hier die Model-IDs aktualisieren und MODEL_COSTS in
  * supabase/functions/llm-proxy/index.ts mitziehen.

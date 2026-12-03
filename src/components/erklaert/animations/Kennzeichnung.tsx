@@ -29,7 +29,7 @@ export default function Kennzeichnung() {
     <>
       <p>Darum setzt die EU auf <strong>Pflichten</strong> (KI-Verordnung, Artikel 50, gilt seit 2. August 2026):</p>
       <ul className="ml-5 list-disc space-y-1">
-        <li>Anbieter markieren KI-Inhalte maschinenlesbar. Ältere Systeme haben bis 2. Dezember 2026 Zeit.</li>
+        <li>Anbieter markieren KI-Inhalte maschinenlesbar. Seit 2. Dezember 2026 gilt das auch für ältere Systeme.</li>
         <li>Chatbots müssen sich als KI zu erkennen geben.</li>
         <li>Wer Deepfakes veröffentlicht, muss sie kennzeichnen.</li>
       </ul>
